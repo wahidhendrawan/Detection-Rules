@@ -2,7 +2,7 @@
 # Versions are pinned; update them deliberately.
 
 # Core
-pyyaml==6.0.3
+pyyaml==6.0.4
 
 # Testing
 pytest==9.2.0

@@ -9,6 +9,11 @@ versioning mengikuti [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- **Rule effectiveness scoring** — `detection_rules effectiveness` builds a deterministic per-rule TP/FP score from SOC triage feedback. Includes adapters for normalised JSONL, ThreatDock alert/security-findings exports, and GolekThreat hunt sessions, plus `--check --strict` CI verification and generated `effectiveness.json` / `docs/effectiveness-report.md`.
+- **Per-SIEM deployment packs** — `detection_rules pack` bundles native rules per platform into versioned, reproducible archives with `manifest.json`, `SHA256SUMS`, and `index.json`; `--verify` checks every checksum and archive hash.
+- CI jobs for effectiveness report verification and deployment pack build/verify/determinism.
+
 ## [v1.5.0] - 2026-08-01
 
 ### Added

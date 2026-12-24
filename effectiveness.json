@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1",
+  "as_of": null,
+  "window": {
+    "days": 30,
+    "start": null,
+    "end": null
+  },
+  "parameters": {
+    "min_sample_size": 20,
+    "window_days": 30,
+    "technique_fallback": true
+  },
+  "summary": {
+    "records_parsed": 0,
+    "records_scored": 0,
+    "tp": 0,
+    "fp": 0,
+    "ignored": 0,
+    "unresolved": 0,
+    "superseded": 0,
+    "out_of_window": 0,
+    "undated": 0,
+    "rules_with_feedback": 0,
+    "by_rating": {
+      "excellent": 0,
+      "acceptable": 0,
+      "poor": 0,
+      "critical": 0,
+      "insufficient_data": 0
+    },
+    "declared_metadata_rules": 5,
+    "issues": 0
+  },
+  "rules": [],
+  "declared": [
+    {
+      "rule": "sigma/windows/win_lsass_dump_via_procdump.yml",
+      "platform": "sigma",
+      "title": "LSASS Dumping via ProcDump",
+      "effectiveness": 0.91,
+      "fp_rate": 0.09,
+      "last_tuned": "2026-05-01",
+      "alert_volume": "low"
+    },
+    {
+      "rule": "sigma/windows/win_office_macro_spawn_process.yml",
+      "platform": "sigma",
+      "title": "Office Application Spawning Suspicious Child Process",
+      "effectiveness": 0.88,
+      "fp_rate": 0.12,
+      "last_tuned": "2026-06-01",
+      "alert_volume": "medium"
+    },
+    {
+      "rule": "sigma/windows/win_powershell_suspicious_encoded_command.yml",
+      "platform": "sigma",
+      "title": "Suspicious PowerShell EncodedCommand",
+      "effectiveness": 0.82,
+      "fp_rate": 0.18,
+      "last_tuned": "2026-05-15",
+      "alert_volume": "high"
+    },
+    {
+      "rule": "sigma/windows/win_shadow_copies_deletion.yml",
+      "platform": "sigma",
+      "title": "Shadow Copies Deletion",
+      "effectiveness": 0.95,
+      "fp_rate": 0.05,
+      "last_tuned": "2026-04-20",
+      "alert_volume": "low"
+    },
+    {
+      "rule": "sigma/windows/win_suspicious_certutil_download.yml",
+      "platform": "sigma",
+      "title": "Suspicious Certutil Download",
+      "effectiveness": 0.74,
+      "fp_rate": 0.26,
+      "last_tuned": "2026-05-10",
+      "alert_volume": "medium"
+    }
+  ],
+  "unresolved": [],
+  "issues": []
+}

@@ -213,6 +213,34 @@ jq '.query' carbonblack/rules/cb_childproc_creation_7z_exe.json
 
 Or bulk via API `POST /api/watchlists/{watchlist_id}/queries`.
 
+### Per-SIEM Deployment Packs
+
+Build versioned, checksummed packs for every platform (or select with
+`--platform`):
+
+```bash
+PYTHONPATH=scripts python3 -m detection_rules pack --version v1.2.0
+PYTHONPATH=scripts python3 -m detection_rules pack --verify dist/packs
+```
+
+Output: `dist/packs/<version>/<platform>/` with the rules, `manifest.json`,
+`SHA256SUMS`, and `README.md`, plus deterministic zip archives and
+`index.json`. See [`docs/deployment-packs.md`](docs/deployment-packs.md).
+
+### Rule Effectiveness Scoring
+
+Score rules from SOC triage feedback (ThreatDock exports, GolekThreat hunt
+sessions, or normalised JSONL):
+
+```bash
+PYTHONPATH=scripts python3 -m detection_rules effectiveness
+PYTHONPATH=scripts python3 -m detection_rules effectiveness --check --strict
+```
+
+See [`docs/effectiveness-scoring.md`](docs/effectiveness-scoring.md) for the
+input contract and formula, and [`docs/effectiveness-report.md`](docs/effectiveness-report.md)
+for the current report.
+
 ### CrowdStrike Falcon
 
 Import via Console → *Detections* → *Search* or use the API:
@@ -307,6 +335,8 @@ Per-platform boilerplate is available under [`templates/`](templates/).
 - ⬜ CTI-driven tagging (link rules to threat actors / campaigns).
 - ⬜ Automated rule generation from CISA KEV / CVE feeds.
 - ⬜ Elastic Agents / Fleet integration packages.
+- ✅ Rule effectiveness scoring from SOC triage feedback — `detection_rules effectiveness`.
+- ✅ Versioned per-SIEM deployment packs with manifests/checksums — `detection_rules pack`.
 
 ---
 

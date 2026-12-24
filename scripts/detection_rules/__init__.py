@@ -21,6 +21,8 @@ Available commands:
   gap         Report top ATT&CK techniques NOT yet covered.
   cti         Tag rules with threat actor / campaign references.
   atomic      Map rules to Atomic Red Team tests for end-to-end verification.
+  effectiveness  Score rule effectiveness from SOC triage feedback (TP/FP).
+  pack        Build/verify versioned per-SIEM deployment packs with manifests.
   test        Run rule unit tests (event fixture based).
   badges      Emit shields.io endpoint JSONs for live README badges.
   heatmap     Generate standalone accessible ATT&CK coverage heatmap HTML/JSON.

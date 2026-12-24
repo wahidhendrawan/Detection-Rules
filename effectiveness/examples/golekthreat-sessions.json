@@ -1,0 +1,63 @@
+[
+  {
+    "id": 501,
+    "title": "Hunt shadow copy deletion",
+    "analyst": "analyst",
+    "scope": "Windows endpoints, last 24h",
+    "status": "completed",
+    "started_at": "2026-11-21T10:00:00Z",
+    "playbook": {
+      "id": 11,
+      "slug": "dr-9ad69c92-652b-4d0a-96ea-46dd429a8979",
+      "title": "Shadow Copies Deletion",
+      "technique": "ATT&CK T1490",
+      "technique_id": "T1490"
+    },
+    "steps": [
+      {"id": 1001, "position": 1, "title": "Run the detection query", "instruction": "Run the Sigma rule over the hunt window and review every hit.", "status": "evidence_found", "notes": "Three hosts deleted shadow copies."},
+      {"id": 1002, "position": 2, "title": "Triage the matches", "instruction": "Classify each hit as evidence, false positive or no finding.", "status": "evidence_found", "notes": "Confirmed ransomware precursor."}
+    ],
+    "evidence": [
+      {"id": 1, "title": "vssadmin command lines", "note": "vssadmin delete shadows /all /quiet on 3 hosts", "artifact_ref": "kibana://search/shadow-copy-hunt"}
+    ]
+  },
+  {
+    "id": 502,
+    "title": "Hunt certutil download",
+    "analyst": "analyst",
+    "scope": "Windows endpoints, last 24h",
+    "status": "completed",
+    "started_at": "2026-11-21T11:00:00Z",
+    "playbook": {
+      "id": 12,
+      "slug": "dr-57643b0c-9828-4447-9753-29471553530c",
+      "title": "Suspicious Certutil Download",
+      "technique": "ATT&CK T1105",
+      "technique_id": "T1105"
+    },
+    "steps": [
+      {"id": 1003, "position": 1, "title": "Run the detection query", "instruction": "Run the Sigma rule over the hunt window and review every hit.", "status": "false_positive", "notes": "Software deployment tool uses certutil with the same flags."},
+      {"id": 1004, "position": 2, "title": "Triage the matches", "instruction": "Classify each hit as evidence, false positive or no finding.", "status": "no_finding", "notes": "No additional hits."}
+    ],
+    "evidence": []
+  },
+  {
+    "id": 503,
+    "title": "Hunt LSASS dumping",
+    "analyst": "analyst",
+    "scope": "Windows endpoints, last 24h",
+    "status": "archived",
+    "started_at": "2026-11-21T12:00:00Z",
+    "playbook": {
+      "id": 13,
+      "slug": "dr-2f4f0f85-4b4f-4cf2-b6c3-9ee858f4e4f1",
+      "title": "LSASS Dumping via ProcDump",
+      "technique": "ATT&CK T1003.001",
+      "technique_id": "T1003.001"
+    },
+    "steps": [
+      {"id": 1005, "position": 1, "title": "Run the detection query", "instruction": "Run the Sigma rule over the hunt window and review every hit.", "status": "no_finding", "notes": "No hits."}
+    ],
+    "evidence": []
+  }
+]

@@ -39,6 +39,8 @@ A unified Python CLI (`python -m detection_rules <command>`) orchestrates all re
 | `new` | Creates a new rule from a boilerplate template. | `commands/new.py` |
 | `fix` | Applies automated fixes to rule files (e.g., MITRE tag correction). | `commands/fix.py` |
 | `metrics` | Calculates repository-wide quality and performance metrics. | `commands/metrics.py` |
+| `effectiveness` | Scores rules from SOC TP/FP feedback (ThreatDock, GolekThreat, or normalised JSONL) and refreshes `effectiveness.json` + `docs/effectiveness-report.md`. | `commands/effectiveness.py` |
+| `pack` | Builds and verifies versioned per-SIEM deployment packs with manifests, checksums, and reproducible archives. | `commands/pack.py` |
 
 The entry point (`__main__.py`) uses `argparse` to dispatch to `run(args)` functions in each command module.
 

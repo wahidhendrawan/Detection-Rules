@@ -447,7 +447,8 @@ def verify_output(target: Path | str) -> list[str]:
             try:
                 manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
             except (OSError, json.JSONDecodeError):
-                pass
+                # Missing or invalid manifests are already reported by verify_pack_dir.
+                manifest = None
             if isinstance(manifest, dict) and manifest.get("version") != version:
                 errors.append(
                     f"{pack_dir}: manifest version {manifest.get('version')} != index version {version}"

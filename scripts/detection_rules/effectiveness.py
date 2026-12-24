@@ -183,6 +183,19 @@ def _normalize_identifier(value: Any) -> str:
     return text.casefold()
 
 
+def _relative_to_repo(raw: str) -> str:
+    """Convert an absolute path inside the repository to a relative POSIX path."""
+    candidate = Path(raw)
+    if not candidate.is_absolute():
+        return raw
+    try:
+        return candidate.resolve().relative_to(ROOT.resolve()).as_posix()
+    except (ValueError, OSError):
+        # An absolute path outside the repository is kept as-is and reported
+        # as an unresolved reference later.
+        return raw
+
+
 # ---------------------------------------------------------------------------
 # Rule catalogue
 # ---------------------------------------------------------------------------
@@ -241,16 +254,9 @@ class Catalog:
         while raw.startswith("./"):
             raw = raw[2:]
         # Absolute paths inside the repository are accepted and converted.
-        try:
-            candidate_path = Path(raw)
-            if candidate_path.is_absolute():
-                raw = candidate_path.resolve().relative_to(ROOT.resolve()).as_posix()
-        except (ValueError, OSError):
-            pass
+        raw = _relative_to_repo(raw)
         candidates.append(_normalize_identifier(raw))
-        if raw.endswith((".yml", ".yaml")):
-            pass
-        else:
+        if not raw.endswith((".yml", ".yaml")):
             candidates.append(_normalize_identifier(raw + ".yml"))
 
         for candidate in candidates:

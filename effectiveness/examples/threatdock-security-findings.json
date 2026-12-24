@@ -1,0 +1,37 @@
+{
+  "schema_version": "0.1",
+  "generated_at": "2026-11-22T00:00:00Z",
+  "source": {"tool": "ThreatDock", "version": "1.0.0", "url": "https://github.com/wahidhendrawan/ThreatDock"},
+  "findings": [
+    {
+      "schema_version": "0.1",
+      "id": "threatdock:alert:0001",
+      "source": {"tool": "ThreatDock", "version": "1.0.0", "url": "https://github.com/wahidhendrawan/ThreatDock"},
+      "title": "Shadow Copies Deletion",
+      "severity": "critical",
+      "status": "resolved",
+      "category": "alert",
+      "created_at": "2026-11-18T09:12:00Z",
+      "updated_at": "2026-11-18T12:00:00Z",
+      "asset": {"type": "other", "id": "elastic-alert-0001", "name": "elastic"},
+      "identifiers": {"rule_id": "9ad69c92-652b-4d0a-96ea-46dd429a8979", "alert_id": "elastic-alert-0001"},
+      "attributes": {"tags": ["attack.t1490", "rule:sigma/windows/win_shadow_copies_deletion.yml"]}
+    },
+    {
+      "schema_version": "0.1",
+      "id": "threatdock:alert:0002",
+      "source": {"tool": "ThreatDock", "version": "1.0.0", "url": "https://github.com/wahidhendrawan/ThreatDock"},
+      "title": "Suspicious PowerShell EncodedCommand",
+      "severity": "high",
+      "status": "false_positive",
+      "category": "alert",
+      "created_at": "2026-11-19T14:05:00Z",
+      "updated_at": "2026-11-19T15:30:00Z",
+      "asset": {"type": "other", "id": "elastic-alert-0002", "name": "elastic"},
+      "identifiers": {"rule_id": "sigma/windows/win_powershell_suspicious_encoded_command.yml", "alert_id": "elastic-alert-0002"},
+      "attributes": {"tags": ["attack.t1059.001"]}
+    }
+  ],
+  "evidence": [],
+  "summary": {"total": 2}
+}

@@ -1,0 +1,3 @@
+{"schema_version":"0.1","rule":"sigma/windows/win_shadow_copies_deletion.yml","verdict":"tp","source":"manual","alert_id":"manual-0001","observed_at":"2026-11-18T09:12:00Z"}
+{"schema_version":"0.1","rule":"62408344-0c4d-4dfa-b82d-5b2ee3a4590c","verdict":"fp","source":"manual","alert_id":"manual-0002","observed_at":"2026-11-19T14:05:00Z"}
+{"schema_version":"0.1","rule":"sigma/windows/win_office_macro_spawn_process.yml","verdict":"ignore","source":"manual","alert_id":"manual-0003","observed_at":"2026-11-20T08:30:00Z"}

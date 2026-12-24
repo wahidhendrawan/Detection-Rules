@@ -1,6 +1,8 @@
 # Python / tooling
 __pycache__/
 .pytest_cache/
+.coverage
+coverage.xml
 .venv/
 venv/
 .idea/
@@ -9,5 +11,6 @@ venv/
 # Output / temp
 out/
 tmp/
+dist/
 *.log
 *.tmp

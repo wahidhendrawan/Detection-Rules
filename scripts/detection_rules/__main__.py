@@ -17,6 +17,7 @@ from .commands import (
     badges,
     coverage,
     cti,
+    effectiveness,
     fix,
     gap,
     heatmap,
@@ -26,6 +27,7 @@ from .commands import (
     metrics,
     navigator,
     new,
+    pack,
     test,
 )
 
@@ -41,6 +43,8 @@ COMMANDS = {
     "gap":            gap,
     "cti":            cti,
     "atomic":         atomic,
+    "effectiveness":  effectiveness,
+    "pack":           pack,
     "test":           test,
     "badges":         badges,
     "heatmap":        heatmap,

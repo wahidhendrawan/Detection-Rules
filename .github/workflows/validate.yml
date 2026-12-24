@@ -187,6 +187,53 @@ jobs:
           flags: unittests
           fail_ci_if_error: false
 
+  effectiveness:
+    name: Rule effectiveness report
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install pyyaml==6.0.4
+      - name: Verify committed effectiveness report and feedback references
+        run: PYTHONPATH=scripts python3 -m detection_rules effectiveness --check --strict
+      - name: Smoke-test feedback adapters on example exports
+        run: |
+          for f in effectiveness/examples/*; do
+            echo "::group::${f}"
+            PYTHONPATH=scripts python3 -m detection_rules effectiveness \
+              --input "$f" --out-json /tmp/effectiveness.json --out-md /tmp/effectiveness.md --strict
+            echo "::endgroup::"
+          done
+
+  deployment-packs:
+    name: Per-SIEM deployment packs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.11'
+      - name: Install deps
+        run: pip install pyyaml==6.0.4
+      - name: Build per-SIEM packs
+        run: PYTHONPATH=scripts python3 -m detection_rules pack --version ci --out dist/packs-ci
+      - name: Verify manifests, checksums, and archives
+        run: PYTHONPATH=scripts python3 -m detection_rules pack --verify dist/packs-ci
+      - name: Rebuild and confirm deterministic output
+        run: |
+          PYTHONPATH=scripts python3 -m detection_rules pack --version ci --out dist/packs-ci-2
+          diff -r dist/packs-ci dist/packs-ci-2
+      - name: Upload deployment packs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: deployment-packs
+          path: |
+            dist/packs-ci/
+          if-no-files-found: error
+
   coverage:
     name: MITRE coverage (informational)
     runs-on: ubuntu-latest

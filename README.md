@@ -200,6 +200,35 @@ jq '.query' carbonblack/rules/cb_childproc_creation_7z_exe.json
 
 Atau bulk via API `POST /api/watchlists/{watchlist_id}/queries`.
 
+### Paket Deployment per SIEM
+
+Buat bundle berversi + manifest/checksum untuk semua platform (atau pilih
+dengan `--platform`):
+
+```bash
+PYTHONPATH=scripts python3 -m detection_rules pack --version v1.2.0
+PYTHONPATH=scripts python3 -m detection_rules pack --verify dist/packs
+```
+
+Output: `dist/packs/<version>/<platform>/` berisi rule + `manifest.json` +
+`SHA256SUMS` + `README.md`, plus arsip zip deterministik dan `index.json`.
+Detail format, layout, dan integrasi rilis ada di
+[`docs/deployment-packs.md`](docs/deployment-packs.md).
+
+### Skor Efektivitas Rule
+
+Hitung efektivitas rule dari feedback triage SOC (export ThreatDock,
+GolekThreat, atau JSONL normal):
+
+```bash
+PYTHONPATH=scripts python3 -m detection_rules effectiveness
+PYTHONPATH=scripts python3 -m detection_rules effectiveness --check --strict
+```
+
+Formula, format input, dan cara mengisi dari ThreatDock/GolekThreat dijelaskan
+di [`docs/effectiveness-scoring.md`](docs/effectiveness-scoring.md); laporan
+terbaru ada di [`docs/effectiveness-report.md`](docs/effectiveness-report.md).
+
 ---
 
 ## MITRE ATT&CK Coverage
@@ -268,7 +297,8 @@ Boilerplate per platform tersedia di [`templates/`](templates/).
 - ⬜ Sigma correlation rules end-to-end (pending pySigma correlation support).
 - ⬜ CI integration test dengan Elastic docker (end-to-end alert verification).
 - ⬜ Deploy workflow ke production SIEM (Elastic/Splunk/Sentinel).
-- ⬜ Rule effectiveness scoring dari real SOC feedback.
+- ✅ Rule effectiveness scoring dari real SOC feedback — `detection_rules effectiveness`.
+- ✅ Paket deployment per SIEM + manifest/checksum — `detection_rules pack`.
 - ⬜ Community monthly rule sprint program.
 
 ---

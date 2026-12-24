@@ -1,0 +1,59 @@
+[
+  {
+    "id": 9101,
+    "source": "elastic",
+    "externalId": "elastic-alert-0001",
+    "title": "Shadow Copies Deletion",
+    "severity": "Critical",
+    "status": "Resolved",
+    "date": "2026-11-18T09:12:00Z",
+    "updated_at": "2026-11-18T12:00:00Z",
+    "url": "https://kibana.example.com/app/security/alerts/elastic-alert-0001",
+    "tags": ["rule:sigma/windows/win_shadow_copies_deletion.yml", "attack.t1490"]
+  },
+  {
+    "id": 9102,
+    "source": "elastic",
+    "externalId": "elastic-alert-0002",
+    "title": "Suspicious PowerShell EncodedCommand",
+    "severity": "High",
+    "status": "False Positive",
+    "date": "2026-11-19T14:05:00Z",
+    "updated_at": "2026-11-19T15:30:00Z",
+    "url": "https://kibana.example.com/app/security/alerts/elastic-alert-0002",
+    "tags": ["rule:62408344-0c4d-4dfa-b82d-5b2ee3a4590c", "attack.t1059.001"]
+  },
+  {
+    "id": 9103,
+    "source": "elastic",
+    "externalId": "elastic-alert-0003",
+    "title": "LSASS Dumping via ProcDump",
+    "severity": "High",
+    "status": "Accepted Risk",
+    "date": "2026-11-20T08:00:00Z",
+    "updated_at": "2026-11-20T08:30:00Z",
+    "tags": ["attack.t1003.001"]
+  },
+  {
+    "id": 9104,
+    "source": "elastic",
+    "externalId": "elastic-alert-0004",
+    "title": "Suspicious Certutil Download",
+    "severity": "Medium",
+    "status": "In Progress",
+    "date": "2026-11-20T09:00:00Z",
+    "updated_at": "2026-11-20T09:15:00Z",
+    "tags": ["rule:sigma/windows/win_suspicious_certutil_download.yml"]
+  },
+  {
+    "id": 9105,
+    "source": "suricata",
+    "externalId": "suricata-alert-0005",
+    "title": "Shadow Copies Deletion",
+    "severity": "Critical",
+    "status": "Resolved",
+    "date": "2026-11-21T10:12:00Z",
+    "updated_at": "2026-11-21T11:00:00Z",
+    "tags": ["attack.t1490"]
+  }
+]

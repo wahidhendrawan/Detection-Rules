@@ -6,12 +6,14 @@ on:
     paths:
       - 'scripts/**'
       - 'tests/**'
+      - 'requirements-dev.txt'
       - '.github/workflows/security.yml'
   pull_request:
     branches: [main]
     paths:
       - 'scripts/**'
       - 'tests/**'
+      - 'requirements-dev.txt'
       - '.github/workflows/security.yml'
   schedule:
     # Weekly run for drift detection

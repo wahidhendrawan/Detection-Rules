@@ -31,7 +31,7 @@ jobs:
           python-version: '3.11'
       - name: Install sigma-cli
         # keep in sync with requirements-dev.txt; 1.0.4 (pySigma 0.11) breaks on pyparsing 3.3
-        run: pip install sigma-cli==3.1.0
+        run: pip install sigma-cli==4.2.0
       - name: Validate Sigma rules
         run: |
           find sigma/ -name '*.yml' -not -path '*/correlations/*' -print0 | \

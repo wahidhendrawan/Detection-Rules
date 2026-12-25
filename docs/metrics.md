@@ -5,35 +5,38 @@
 
 ## Summary
 
-- Total rules                : **533**
-- Average quality score      : **58.9/100**
-- Rules with ATT&CK mapping  : **451**
-- Rules WITHOUT ATT&CK       : **82**
+- Total rules                : **938**
+- Average quality score      : **66.8/100**
+- Rules with ATT&CK mapping  : **938**
+- Rules WITHOUT ATT&CK       : **0**
 - High FP-risk (score ≥ 3)   : **0**
 
 ## Per Platform
 
 | Platform | Rules | Avg quality |
 |---|---:|---:|
-| sigma | 105 | 58.9 |
-| elastic | 58 | 34.1 |
-| splunk | 18 | 64.7 |
-| microsoft-sentinel | 102 | 70.3 |
-| wazuh | 140 | 77.6 |
-| carbonblack | 110 | 36.5 |
+| sigma | 251 | 77.5 |
+| elastic | 66 | 41.5 |
+| splunk | 74 | 74.9 |
+| microsoft-sentinel | 166 | 73.4 |
+| wazuh | 203 | 77.5 |
+| carbonblack | 142 | 33.8 |
+| falcon | 12 | 76.3 |
+| sentinelone | 12 | 76.5 |
+| falco | 12 | 35.3 |
 
 ## Bottom-10 Rules (lowest quality, prioritize for review)
 
 | Score | Platform | File | Issues |
 |---:|---|---|---|
-| 10.0 | elastic | `elastic/endpoint/general/Cloud Accounts.ndjson` | no ATT&CK mapping, no severity |
-| 10.0 | elastic | `elastic/endpoint/general/Defense-Evasion-Timestomp-Suspect.ndjson` | no ATT&CK mapping, no severity |
-| 10.0 | elastic | `elastic/endpoint/general/IOCs (ip) to detect UNC3944 Targets SaaS Applications.ndjson` | no ATT&CK mapping, no severity |
 | 30.0 | carbonblack | `carbonblack/rules/cb_process_creation_cmd_exe.json` | — |
 | 30.0 | carbonblack | `carbonblack/rules/cb_process_creation_powershell_exe.json` | — |
 | 30.0 | carbonblack | `carbonblack/rules/cb_process_creation_regsvr32_exe.json` | — |
 | 30.0 | carbonblack | `carbonblack/rules/cb_process_creation_rundll32_exe.json` | — |
 | 30.0 | carbonblack | `carbonblack/rules/cb_process_creation_schtasks_exe.json` | — |
+| 30.0 | carbonblack | `carbonblack/rules/cb_process_creation_wmic_exe.json` | — |
 | 32.0 | elastic | `elastic/endpoint/general/Defense Evasion – Encoded PowerShell Command.ndjson` | no severity |
 | 32.0 | elastic | `elastic/endpoint/general/Potential PowerShell Console History Access Attempt via History File.ndjson` | no severity |
+| 32.0 | elastic | `elastic/endpoint/windows/win_suspicious_wmic_process.ndjson` | no severity |
+| 32.0 | carbonblack | `carbonblack/rules/cb_childproc_creation_cmd_exe.json` | — |
 

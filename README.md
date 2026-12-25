@@ -46,13 +46,13 @@
 | **Sigma** | `.yml` | 251 | windows: 127 · linux: 36 · macos: 8 · network: 22 · cloud: 55 · correlations: 3 |
 | **Elastic** | `.ndjson` | 66 | endpoint/general: 45 · endpoint/windows: 7 · endpoint/linux: 3 · endpoint/macos: 8 · endpoint/network: 2 · network: 1 |
 | **Splunk** | `.spl` | 74 | windows: 58 · linux: 4 · macos: 8 · network: 3 · cloud: 1 |
-| **Microsoft Sentinel** | `.kql` | 158 | hunting + analytics |
-| **Wazuh** | `.xml` | 195 | rules attack group |
+| **Microsoft Sentinel** | `.kql` | 166 | hunting + analytics |
+| **Wazuh** | `.xml` | 203 | rules attack group |
 | **Carbon Black** | `.json` | 142 | EDR queries (generated from `tools.yml`) |
 | **CrowdStrike Falcon** | `.fql` | 12 | Falcon Query Language |
 | **SentinelOne** | `.s1ql` | 12 | Deep Visibility queries |
 | **Falco** | `.yaml` | 12 | K8s/container runtime rules |
-| **TOTAL** | — | **922** | — |
+| **TOTAL** | — | **938** | 9 platform · 165 teknik MITRE ATT&CK |
 
 Lihat [`COVERAGE.md`](COVERAGE.md) untuk pemetaan ke MITRE ATT&CK.
 

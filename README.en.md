@@ -20,7 +20,7 @@
 > A cross-platform collection of **detection rules** and **hunting queries**
 > across **9 platforms** (Sigma, Elastic, Splunk, Microsoft Sentinel, Wazuh,
 > Carbon Black, CrowdStrike Falcon, SentinelOne, and Falco) with MITRE ATT&CK
-> mapping — **836 rules, 152 techniques, zero single-platform gaps**. The
+> mapping — **938 rules, 165 techniques, zero single-platform gaps**. The
 > repository is intended as a *starter pack* for *blue teams* and *detection
 > engineers*.
 
@@ -46,16 +46,16 @@
 
 | Platform | Format | Total | Detail |
 |---|---|---:|---|
-| **Sigma** | `.yml` | 105 | windows: 51 · linux: 28 · network: 13 · cloud: 13 |
-| **Elastic** | `.ndjson` | 58 | endpoint/general: 45 · endpoint/windows: 7 · endpoint/linux: 3 · endpoint/network: 2 · network: 1 |
-| **Splunk** | `.spl` | 18 | windows: 10 · linux: 4 · network: 3 · cloud: 1 |
-| **Microsoft Sentinel** | `.kql` | 102 | hunting + analytics |
-| **Wazuh** | `.xml` | 140 | rules in `attack` group |
-| **Carbon Black** | `.json` | 110 | EDR queries |
-| **CrowdStrike Falcon** | `.esf` | 85 | endpoint detection + scheduled queries |
-| **SentinelOne** | `.s1ql` | 95 | Deep Visibility + threat hunting |
-| **Falco** | `.falco` | 123 | syscall rules · container/k8s/cloud |
-| **TOTAL** | — | **836** | 9 platforms · 152 MITRE ATT&CK techniques |
+| **Sigma** | `.yml` | 251 | windows: 127 · linux: 36 · macos: 8 · network: 22 · cloud: 55 · correlations: 3 |
+| **Elastic** | `.ndjson` | 66 | endpoint/general: 45 · endpoint/windows: 7 · endpoint/linux: 3 · endpoint/macos: 8 · endpoint/network: 2 · network: 1 |
+| **Splunk** | `.spl` | 74 | windows: 58 · linux: 4 · macos: 8 · network: 3 · cloud: 1 |
+| **Microsoft Sentinel** | `.kql` | 166 | hunting + analytics |
+| **Wazuh** | `.xml` | 203 | rules in `attack` group |
+| **Carbon Black** | `.json` | 142 | EDR queries (generated from `tools.yml`) |
+| **CrowdStrike Falcon** | `.fql` | 12 | Falcon Query Language |
+| **SentinelOne** | `.s1ql` | 12 | Deep Visibility queries |
+| **Falco** | `.yaml` | 12 | K8s/container runtime rules |
+| **TOTAL** | — | **938** | 9 platforms · 165 MITRE ATT&CK techniques |
 
 See [`COVERAGE.md`](COVERAGE.md) for the full MITRE ATT&CK mapping.
 
@@ -328,7 +328,7 @@ Per-platform boilerplate is available under [`templates/`](templates/).
 - ✅ Auto-translate Sigma → all backends (Elastic / Splunk / Kusto / CrowdStrike) on release.
 - ✅ ATT&CK Navigator JSON published per release.
 - ✅ 9-platform coverage (Sigma, Elastic, Splunk, Sentinel, Wazuh, Carbon Black, Falcon, SentinelOne, Falco).
-- ✅ 152 MITRE ATT&CK techniques mapped across all platforms.
+- ✅ 165 MITRE ATT&CK techniques mapped across all platforms.
 - ⬜ Coverage badge per tactic.
 - ⬜ Atomic Red Team mapping for end-to-end rule verification.
 - ⬜ Cross-platform rule severity normalization.

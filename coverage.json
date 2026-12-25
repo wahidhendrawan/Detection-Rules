@@ -26,8 +26,8 @@
   "techniques": [
     {
       "techniqueID": "T1003",
-      "score": 2,
-      "comment": "Covered by: microsoft-sentinel, sigma",
+      "score": 5,
+      "comment": "Covered by: falco, falcon, microsoft-sentinel, sentinelone, sigma",
       "enabled": true
     },
     {
@@ -50,8 +50,8 @@
     },
     {
       "techniqueID": "T1003.008",
-      "score": 3,
-      "comment": "Covered by: sigma, splunk, wazuh",
+      "score": 4,
+      "comment": "Covered by: falco, sigma, splunk, wazuh",
       "enabled": true
     },
     {
@@ -74,8 +74,8 @@
     },
     {
       "techniqueID": "T1021",
-      "score": 2,
-      "comment": "Covered by: microsoft-sentinel, sigma",
+      "score": 4,
+      "comment": "Covered by: falcon, microsoft-sentinel, sentinelone, sigma",
       "enabled": true
     },
     {
@@ -146,8 +146,8 @@
     },
     {
       "techniqueID": "T1053",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 5,
+      "comment": "Covered by: falcon, microsoft-sentinel, sentinelone, splunk, wazuh",
       "enabled": true
     },
     {
@@ -164,14 +164,14 @@
     },
     {
       "techniqueID": "T1053.005",
-      "score": 4,
-      "comment": "Covered by: carbonblack, microsoft-sentinel, sigma, wazuh",
+      "score": 6,
+      "comment": "Covered by: carbonblack, falcon, microsoft-sentinel, sentinelone, sigma, wazuh",
       "enabled": true
     },
     {
       "techniqueID": "T1055",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 6,
+      "comment": "Covered by: falcon, microsoft-sentinel, sentinelone, sigma, splunk, wazuh",
       "enabled": true
     },
     {
@@ -182,8 +182,8 @@
     },
     {
       "techniqueID": "T1056",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 3,
+      "comment": "Covered by: microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
@@ -194,14 +194,20 @@
     },
     {
       "techniqueID": "T1059",
-      "score": 6,
-      "comment": "Covered by: carbonblack, elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 9,
+      "comment": "Covered by: carbonblack, elastic, falco, falcon, microsoft-sentinel, sentinelone, sigma, splunk, wazuh",
       "enabled": true
     },
     {
       "techniqueID": "T1059.001",
       "score": 7,
       "comment": "Covered by: carbonblack, elastic, falcon, microsoft-sentinel, sigma, splunk, wazuh",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1059.002",
+      "score": 5,
+      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
       "enabled": true
     },
     {
@@ -242,8 +248,8 @@
     },
     {
       "techniqueID": "T1070",
-      "score": 5,
-      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 4,
+      "comment": "Covered by: elastic, microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
@@ -266,14 +272,14 @@
     },
     {
       "techniqueID": "T1071",
-      "score": 5,
-      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 7,
+      "comment": "Covered by: elastic, falcon, microsoft-sentinel, sentinelone, sigma, splunk, wazuh",
       "enabled": true
     },
     {
       "techniqueID": "T1071.001",
-      "score": 5,
-      "comment": "Covered by: carbonblack, microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 7,
+      "comment": "Covered by: carbonblack, falcon, microsoft-sentinel, sentinelone, sigma, splunk, wazuh",
       "enabled": true
     },
     {
@@ -296,8 +302,8 @@
     },
     {
       "techniqueID": "T1078",
-      "score": 3,
-      "comment": "Covered by: microsoft-sentinel, sigma, wazuh",
+      "score": 5,
+      "comment": "Covered by: falcon, microsoft-sentinel, sentinelone, sigma, wazuh",
       "enabled": true
     },
     {
@@ -356,14 +362,14 @@
     },
     {
       "techniqueID": "T1098",
-      "score": 5,
-      "comment": "Covered by: carbonblack, microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 7,
+      "comment": "Covered by: carbonblack, falcon, microsoft-sentinel, sentinelone, sigma, splunk, wazuh",
       "enabled": true
     },
     {
       "techniqueID": "T1098.001",
-      "score": 2,
-      "comment": "Covered by: microsoft-sentinel, sigma",
+      "score": 3,
+      "comment": "Covered by: microsoft-sentinel, sigma, wazuh",
       "enabled": true
     },
     {
@@ -380,8 +386,8 @@
     },
     {
       "techniqueID": "T1098.007",
-      "score": 3,
-      "comment": "Covered by: microsoft-sentinel, sigma, wazuh",
+      "score": 2,
+      "comment": "Covered by: microsoft-sentinel, wazuh",
       "enabled": true
     },
     {
@@ -404,8 +410,8 @@
     },
     {
       "techniqueID": "T1112",
-      "score": 4,
-      "comment": "Covered by: carbonblack, elastic, microsoft-sentinel, sigma",
+      "score": 5,
+      "comment": "Covered by: carbonblack, elastic, microsoft-sentinel, sigma, splunk",
       "enabled": true
     },
     {
@@ -416,8 +422,8 @@
     },
     {
       "techniqueID": "T1127",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 3,
+      "comment": "Covered by: microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
@@ -434,14 +440,14 @@
     },
     {
       "techniqueID": "T1136",
-      "score": 4,
-      "comment": "Covered by: carbonblack, microsoft-sentinel, sigma, splunk",
+      "score": 5,
+      "comment": "Covered by: carbonblack, falcon, microsoft-sentinel, sentinelone, splunk",
       "enabled": true
     },
     {
       "techniqueID": "T1136.001",
-      "score": 3,
-      "comment": "Covered by: microsoft-sentinel, sigma, wazuh",
+      "score": 5,
+      "comment": "Covered by: falcon, microsoft-sentinel, sentinelone, sigma, wazuh",
       "enabled": true
     },
     {
@@ -489,7 +495,7 @@
     {
       "techniqueID": "T1218",
       "score": 3,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk",
+      "comment": "Covered by: microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
@@ -524,8 +530,8 @@
     },
     {
       "techniqueID": "T1484",
-      "score": 2,
-      "comment": "Covered by: microsoft-sentinel, sigma",
+      "score": 1,
+      "comment": "Covered by: microsoft-sentinel",
       "enabled": true
     },
     {
@@ -536,8 +542,8 @@
     },
     {
       "techniqueID": "T1486",
-      "score": 5,
-      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 7,
+      "comment": "Covered by: elastic, falcon, microsoft-sentinel, sentinelone, sigma, splunk, wazuh",
       "enabled": true
     },
     {
@@ -584,14 +590,20 @@
     },
     {
       "techniqueID": "T1505",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 3,
+      "comment": "Covered by: microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
       "techniqueID": "T1505.003",
       "score": 3,
       "comment": "Covered by: elastic, sigma, wazuh",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1528",
+      "score": 4,
+      "comment": "Covered by: falco, microsoft-sentinel, sigma, wazuh",
       "enabled": true
     },
     {
@@ -608,8 +620,14 @@
     },
     {
       "techniqueID": "T1543",
-      "score": 3,
-      "comment": "Covered by: microsoft-sentinel, sigma, wazuh",
+      "score": 5,
+      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1543.001",
+      "score": 5,
+      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
       "enabled": true
     },
     {
@@ -619,9 +637,15 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1543.004",
+      "score": 5,
+      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1547",
-      "score": 2,
-      "comment": "Covered by: microsoft-sentinel, sigma",
+      "score": 1,
+      "comment": "Covered by: microsoft-sentinel",
       "enabled": true
     },
     {
@@ -644,8 +668,8 @@
     },
     {
       "techniqueID": "T1548",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 3,
+      "comment": "Covered by: microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
@@ -661,6 +685,24 @@
       "enabled": true
     },
     {
+      "techniqueID": "T1550",
+      "score": 1,
+      "comment": "Covered by: microsoft-sentinel",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1550.001",
+      "score": 2,
+      "comment": "Covered by: microsoft-sentinel, sigma",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1550.004",
+      "score": 2,
+      "comment": "Covered by: microsoft-sentinel, sigma",
+      "enabled": true
+    },
+    {
       "techniqueID": "T1552",
       "score": 4,
       "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
@@ -668,6 +710,30 @@
     },
     {
       "techniqueID": "T1552.001",
+      "score": 5,
+      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1553",
+      "score": 2,
+      "comment": "Covered by: elastic, splunk",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1553.001",
+      "score": 5,
+      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1555",
+      "score": 2,
+      "comment": "Covered by: elastic, splunk",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1555.001",
       "score": 5,
       "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
       "enabled": true
@@ -686,8 +752,8 @@
     },
     {
       "techniqueID": "T1560",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 3,
+      "comment": "Covered by: microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
@@ -698,14 +764,14 @@
     },
     {
       "techniqueID": "T1562",
-      "score": 4,
-      "comment": "Covered by: microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 5,
+      "comment": "Covered by: elastic, falco, microsoft-sentinel, splunk, wazuh",
       "enabled": true
     },
     {
       "techniqueID": "T1562.001",
-      "score": 5,
-      "comment": "Covered by: elastic, microsoft-sentinel, sigma, splunk, wazuh",
+      "score": 6,
+      "comment": "Covered by: elastic, falco, microsoft-sentinel, sigma, splunk, wazuh",
       "enabled": true
     },
     {
@@ -728,8 +794,8 @@
     },
     {
       "techniqueID": "T1564",
-      "score": 2,
-      "comment": "Covered by: microsoft-sentinel, sigma",
+      "score": 1,
+      "comment": "Covered by: microsoft-sentinel",
       "enabled": true
     },
     {
@@ -752,8 +818,8 @@
     },
     {
       "techniqueID": "T1566",
-      "score": 2,
-      "comment": "Covered by: elastic, sigma",
+      "score": 1,
+      "comment": "Covered by: elastic",
       "enabled": true
     },
     {
@@ -770,8 +836,8 @@
     },
     {
       "techniqueID": "T1567",
-      "score": 2,
-      "comment": "Covered by: elastic, sigma",
+      "score": 1,
+      "comment": "Covered by: elastic",
       "enabled": true
     },
     {
@@ -818,8 +884,8 @@
     },
     {
       "techniqueID": "T1574.002",
-      "score": 3,
-      "comment": "Covered by: carbonblack, microsoft-sentinel, sigma",
+      "score": 2,
+      "comment": "Covered by: carbonblack, microsoft-sentinel",
       "enabled": true
     },
     {
@@ -919,9 +985,21 @@
       "enabled": true
     },
     {
-      "techniqueID": "T1611",
+      "techniqueID": "T1606",
       "score": 2,
-      "comment": "Covered by: falco, sigma",
+      "comment": "Covered by: microsoft-sentinel, wazuh",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1606.002",
+      "score": 3,
+      "comment": "Covered by: microsoft-sentinel, sigma, wazuh",
+      "enabled": true
+    },
+    {
+      "techniqueID": "T1611",
+      "score": 3,
+      "comment": "Covered by: falco, sigma, wazuh",
       "enabled": true
     },
     {

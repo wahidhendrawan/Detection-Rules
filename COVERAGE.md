@@ -5,18 +5,18 @@
 
 ## Ringkasan
 
-- Total file rule         : **836**
-- Total teknik unik       : **152**
+- Total file rule         : **938**
+- Total teknik unik       : **165**
 
 ### Per Platform
 
 | Platform | Rule | Teknik unik |
 |---|---:|---:|
-| sigma | 227 | 152 |
-| elastic | 58 | 55 |
-| splunk | 66 | 68 |
-| microsoft-sentinel | 150 | 113 |
-| wazuh | 187 | 89 |
+| sigma | 251 | 144 |
+| elastic | 66 | 64 |
+| splunk | 74 | 77 |
+| microsoft-sentinel | 166 | 124 |
+| wazuh | 203 | 100 |
 | carbonblack | 142 | 30 |
 
 ## Coverage Matrix
@@ -45,23 +45,24 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1046` | ✅ | · | · | · | ✅ | · |
 | `T1047` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `T1048` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
-| `T1053` | ✅ | · | ✅ | ✅ | ✅ | · |
+| `T1053` | · | · | ✅ | ✅ | ✅ | · |
 | `T1053.002` | ✅ | · | · | ✅ | · | ✅ |
 | `T1053.003` | ✅ | · | ✅ | · | ✅ | · |
 | `T1053.005` | ✅ | · | · | ✅ | ✅ | ✅ |
 | `T1055` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1055.012` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
-| `T1056` | ✅ | · | ✅ | ✅ | ✅ | · |
+| `T1056` | · | · | ✅ | ✅ | ✅ | · |
 | `T1056.001` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1059` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `T1059.001` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| `T1059.002` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 | `T1059.003` | ✅ | ✅ | · | ✅ | ✅ | ✅ |
 | `T1059.004` | ✅ | ✅ | · | · | ✅ | · |
 | `T1059.005` | ✅ | · | · | ✅ | · | ✅ |
 | `T1059.006` | ✅ | · | ✅ | ✅ | ✅ | ✅ |
 | `T1059.007` | ✅ | · | · | ✅ | · | · |
 | `T1068` | ✅ | ✅ | ✅ | · | · | · |
-| `T1070` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
+| `T1070` | · | ✅ | ✅ | ✅ | ✅ | · |
 | `T1070.001` | ✅ | ✅ | · | ✅ | · | · |
 | `T1070.003` | ✅ | · | · | · | ✅ | · |
 | `T1070.006` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
@@ -81,19 +82,19 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1090.003` | ✅ | · | · | ✅ | · | · |
 | `T1095` | ✅ | · | ✅ | ✅ | ✅ | ✅ |
 | `T1098` | ✅ | · | ✅ | ✅ | ✅ | ✅ |
-| `T1098.001` | ✅ | · | · | ✅ | · | · |
+| `T1098.001` | ✅ | · | · | ✅ | ✅ | · |
 | `T1098.003` | ✅ | · | · | ✅ | · | · |
 | `T1098.004` | ✅ | · | · | · | ✅ | · |
-| `T1098.007` | ✅ | · | · | ✅ | ✅ | · |
+| `T1098.007` | · | · | · | ✅ | ✅ | · |
 | `T1105` | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | `T1110` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1110.001` | ✅ | · | ✅ | ✅ | ✅ | · |
-| `T1112` | ✅ | ✅ | · | ✅ | · | ✅ |
+| `T1112` | ✅ | ✅ | ✅ | ✅ | · | ✅ |
 | `T1124` | ✅ | · | ✅ | ✅ | ✅ | · |
-| `T1127` | ✅ | · | ✅ | ✅ | ✅ | · |
+| `T1127` | · | · | ✅ | ✅ | ✅ | · |
 | `T1127.001` | ✅ | · | ✅ | ✅ | ✅ | ✅ |
 | `T1133` | ✅ | · | ✅ | ✅ | ✅ | · |
-| `T1136` | ✅ | · | ✅ | ✅ | · | ✅ |
+| `T1136` | · | · | ✅ | ✅ | · | ✅ |
 | `T1136.001` | ✅ | · | · | ✅ | ✅ | · |
 | `T1136.002` | ✅ | · | · | · | ✅ | · |
 | `T1136.003` | ✅ | · | ✅ | ✅ | ✅ | · |
@@ -102,13 +103,13 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1197` | ✅ | ✅ | · | ✅ | · | ✅ |
 | `T1205` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1205.002` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
-| `T1218` | ✅ | · | ✅ | ✅ | · | · |
+| `T1218` | · | · | ✅ | ✅ | ✅ | · |
 | `T1218.004` | ✅ | · | ✅ | ✅ | ✅ | ✅ |
 | `T1218.005` | ✅ | · | ✅ | · | · | ✅ |
 | `T1218.010` | ✅ | · | ✅ | ✅ | · | ✅ |
 | `T1218.011` | ✅ | · | ✅ | ✅ | · | ✅ |
 | `T1219` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
-| `T1484` | ✅ | · | · | ✅ | · | · |
+| `T1484` | · | · | · | ✅ | · | · |
 | `T1484.001` | ✅ | · | · | · | ✅ | · |
 | `T1486` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 | `T1489` | ✅ | · | · | ✅ | ✅ | · |
@@ -118,38 +119,48 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1497.002` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 | `T1497.003` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 | `T1499` | ✅ | · | · | ✅ | ✅ | · |
-| `T1505` | ✅ | · | ✅ | ✅ | ✅ | · |
+| `T1505` | · | · | ✅ | ✅ | ✅ | · |
 | `T1505.003` | ✅ | ✅ | · | · | ✅ | · |
+| `T1528` | ✅ | · | · | ✅ | ✅ | · |
 | `T1530` | ✅ | · | · | ✅ | · | · |
 | `T1531` | ✅ | · | · | ✅ | ✅ | · |
-| `T1543` | ✅ | · | · | ✅ | ✅ | · |
+| `T1543` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
+| `T1543.001` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 | `T1543.003` | ✅ | · | ✅ | ✅ | ✅ | · |
-| `T1547` | ✅ | · | · | ✅ | · | · |
+| `T1543.004` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
+| `T1547` | · | · | · | ✅ | · | · |
 | `T1547.001` | ✅ | · | · | ✅ | ✅ | · |
 | `T1547.005` | ✅ | · | · | ✅ | · | · |
 | `T1547.006` | ✅ | · | · | · | ✅ | · |
-| `T1548` | ✅ | · | ✅ | ✅ | ✅ | · |
+| `T1548` | · | · | ✅ | ✅ | ✅ | · |
 | `T1548.002` | ✅ | ✅ | · | ✅ | · | · |
 | `T1548.003` | ✅ | · | · | · | ✅ | · |
+| `T1550` | · | · | · | ✅ | · | · |
+| `T1550.001` | ✅ | · | · | ✅ | · | · |
+| `T1550.004` | ✅ | · | · | ✅ | · | · |
 | `T1552` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1552.001` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
+| `T1553` | · | ✅ | ✅ | · | · | · |
+| `T1553.001` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
+| `T1555` | · | ✅ | ✅ | · | · | · |
+| `T1555.001` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 | `T1556` | ✅ | · | · | ✅ | ✅ | · |
 | `T1556.006` | ✅ | · | · | ✅ | · | · |
-| `T1560` | ✅ | · | ✅ | ✅ | ✅ | · |
+| `T1560` | · | · | ✅ | ✅ | ✅ | · |
 | `T1560.001` | ✅ | · | ✅ | ✅ | ✅ | ✅ |
-| `T1562` | ✅ | · | ✅ | ✅ | ✅ | · |
+| `T1562` | · | ✅ | ✅ | ✅ | ✅ | · |
 | `T1562.001` | ✅ | ✅ | ✅ | ✅ | ✅ | · |
 | `T1562.002` | ✅ | · | · | ✅ | · | · |
 | `T1562.004` | ✅ | · | · | ✅ | ✅ | · |
 | `T1562.008` | ✅ | · | ✅ | ✅ | ✅ | · |
-| `T1564` | ✅ | · | · | ✅ | · | · |
+| `T1564` | · | · | · | ✅ | · | · |
 | `T1564.001` | ✅ | · | ✅ | · | · | · |
 | `T1565` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1565.001` | ✅ | · | · | ✅ | · | · |
-| `T1566` | ✅ | ✅ | · | · | · | · |
+| `T1566` | · | ✅ | · | · | · | · |
 | `T1566.001` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1566.002` | ✅ | · | ✅ | ✅ | ✅ | · |
-| `T1567` | ✅ | ✅ | · | · | · | · |
+| `T1567` | · | ✅ | · | · | · | · |
 | `T1567.002` | ✅ | · | · | · | · | ✅ |
 | `T1569` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1569.002` | ✅ | · | · | · | ✅ | · |
@@ -157,7 +168,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1572` | ✅ | · | · | ✅ | ✅ | ✅ |
 | `T1574` | ✅ | ✅ | · | · | · | · |
 | `T1574.001` | ✅ | ✅ | · | · | · | · |
-| `T1574.002` | ✅ | · | · | ✅ | · | ✅ |
+| `T1574.002` | · | · | · | ✅ | · | ✅ |
 | `T1578` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1578.002` | ✅ | · | · | ✅ | · | · |
 | `T1578.003` | ✅ | · | · | ✅ | · | · |
@@ -174,7 +185,9 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1596` | ✅ | ✅ | · | · | · | · |
 | `T1597` | ✅ | ✅ | · | · | · | · |
 | `T1598` | ✅ | ✅ | · | · | · | · |
-| `T1611` | ✅ | · | · | · | · | · |
+| `T1606` | · | · | · | ✅ | ✅ | · |
+| `T1606.002` | ✅ | · | · | ✅ | ✅ | · |
+| `T1611` | ✅ | · | · | · | ✅ | · |
 | `T1621` | ✅ | · | ✅ | ✅ | ✅ | · |
 | `T1650` | ✅ | ✅ | · | · | · | · |
 
@@ -184,7 +197,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 
 | Technique | Rule files |
 |---|---|
-| `T1003` | `sigma/linux/lnx_access_to__etc_shadow_or__etc_passwd_for_credential_har.yml`, `sigma/windows/win_credential_dump_indicators.yml`, `sigma/windows/win_ntds_dit_access.yml`, `sigma/windows/win_sam_registry_dump.yml` |
+| `T1003` | `sigma/windows/win_credential_dump_indicators.yml` |
 | `T1003.001` | `sigma/windows/win_credential_dump_indicators.yml`, `sigma/windows/win_lsass_dump_via_procdump.yml`, `sigma/windows/win_mimikatz_command.yml`, `sigma/windows/win_suspicious_comsvcs_lsass_dump.yml` |
 | `T1003.002` | `sigma/windows/win_sam_registry_dump.yml` |
 | `T1003.003` | `sigma/windows/win_ntds_dit_access.yml` |
@@ -192,7 +205,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1005` | `sigma/windows/win_sensitive_file_access.yml` |
 | `T1012` | `sigma/windows/win_query_registry_for_system_information.yml` |
 | `T1016` | `sigma/windows/win_system_network_configuration_discovery.yml` |
-| `T1021` | `sigma/correlations/lateral_movement_spray.yml`, `sigma/linux/lnx_ssh_lateral_movement.yml`, `sigma/windows/win_smb_windows_admin_share_access.yml` |
+| `T1021` | `sigma/correlations/lateral_movement_spray.yml` |
 | `T1021.001` | `sigma/windows/win_plink_rdp_tunnel.yml` |
 | `T1021.002` | `sigma/windows/win_smb_windows_admin_share_access.yml` |
 | `T1021.004` | `sigma/linux/lnx_ssh_lateral_movement.yml` |
@@ -204,123 +217,114 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1046` | `sigma/network/net_nmap_scan_pattern.yml` |
 | `T1047` | `sigma/windows/win_wmi_process_creation.yml` |
 | `T1048` | `sigma/network/win_exfiltration_over_alternative_protocol.yml` |
-| `T1053` | `sigma/windows/win_at_job_creation.yml` |
 | `T1053.002` | `sigma/windows/win_at_job_creation.yml` |
 | `T1053.003` | `sigma/linux/lnx_suspicious_cron_modification.yml` |
 | `T1053.005` | `sigma/windows/win_schtasks_create.yml` |
-| `T1055` | `sigma/windows/win_process_hollowing_indicators.yml`, `sigma/windows/win_process_injection_createremotethread.yml` |
+| `T1055` | `sigma/windows/win_process_injection_createremotethread.yml` |
 | `T1055.012` | `sigma/windows/win_process_hollowing_indicators.yml` |
-| `T1056` | `sigma/windows/win_keylogger_setwindowshookex.yml` |
 | `T1056.001` | `sigma/windows/win_keylogger_setwindowshookex.yml` |
-| `T1059` | `sigma/linux/lnx_base64_decoding.yml`, `sigma/windows/win_powershell_suspicious_encoded_command.yml`, `sigma/windows/win_suspicious_cmd_execution_with_chained_commands.yml`, `sigma/windows/win_suspicious_python_execution.yml`, `sigma/windows/win_suspicious_vbscript_execution.yml` ... |
+| `T1059` | `sigma/cloud/cloud_susp_AuthorizeSecurityGroupIngress.yml`, `sigma/cloud/cloud_susp_CreateAccessKey.yml`, `sigma/cloud/cloud_susp_CreateBucket.yml`, `sigma/cloud/cloud_susp_CreateUser.yml`, `sigma/cloud/cloud_susp_DeleteAccessKey.yml` ... |
 | `T1059.001` | `sigma/windows/win_powershell_suspicious_download.yml`, `sigma/windows/win_powershell_suspicious_encoded_command.yml` |
+| `T1059.002` | `sigma/macos/macos_osascript_abuse.yml` |
 | `T1059.003` | `sigma/windows/win_suspicious_cmd_execution_with_chained_commands.yml` |
-| `T1059.004` | `sigma/linux/lnx_suspicious_curl_pipe_bash.yml` |
+| `T1059.004` | `sigma/cloud/kubernetes/k8s_kubectl_exec_anomaly.yml`, `sigma/linux/lnx_suspicious_curl_pipe_bash.yml` |
 | `T1059.005` | `sigma/windows/win_suspicious_vbscript_execution.yml` |
 | `T1059.006` | `sigma/windows/win_suspicious_python_execution.yml` |
 | `T1059.007` | `sigma/windows/win_suspicious_wscript_js.yml` |
 | `T1068` | `sigma/linux/lnx_suspicious_sudo_without_tty.yml` |
-| `T1070` | `sigma/linux/lnx_clear_command_history.yml`, `sigma/windows/win_timestomp_file_time_modification.yml` |
 | `T1070.001` | `sigma/windows/win_security_log_cleared.yml` |
 | `T1070.003` | `sigma/linux/lnx_clear_command_history.yml` |
 | `T1070.006` | `sigma/windows/win_timestomp_file_time_modification.yml` |
-| `T1071` | `sigma/network/net_dns_suspicious_tunnel.yml`, `sigma/network/win_ftp_connection_from_non_ftp_client.yml`, `sigma/network/win_suspicious_web_protocol_communication.yml` |
+| `T1071` | `sigma/network/net_dns_suspicious_tunnel.yml` |
 | `T1071.001` | `sigma/network/win_suspicious_web_protocol_communication.yml` |
 | `T1071.002` | `sigma/network/win_ftp_connection_from_non_ftp_client.yml` |
 | `T1071.004` | `sigma/network/net_dns_suspicious_tunnel.yml`, `sigma/network/net_susp_dns_many_nxdomain.yml` |
 | `T1072` | `sigma/windows/win_software_deployment_tool_execution.yml` |
-| `T1078` | `sigma/windows/win_local_account_authentication.yml`, `sigma/windows/win_valid_account_login_at_unusual_time.yml` |
+| `T1078` | `sigma/windows/win_valid_account_login_at_unusual_time.yml` |
 | `T1078.003` | `sigma/windows/win_local_account_authentication.yml` |
 | `T1078.004` | `sigma/cloud/cloud_aws_console_login_without_mfa.yml`, `sigma/cloud/cloud_azure_impossible_travel.yml` |
 | `T1082` | `sigma/windows/win_system_info_discovery.yml` |
-| `T1087` | `sigma/windows/win_account_discovery_net.yml`, `sigma/windows/win_domain_account_discovery.yml`, `sigma/windows/win_local_account_discovery.yml` |
+| `T1087` | `sigma/windows/win_account_discovery_net.yml` |
 | `T1087.001` | `sigma/windows/win_account_discovery_net.yml`, `sigma/windows/win_local_account_discovery.yml` |
 | `T1087.002` | `sigma/windows/win_account_discovery_net.yml`, `sigma/windows/win_domain_account_discovery.yml` |
-| `T1090` | `sigma/windows/win_multi_hop_proxy_via_ssh_tunnel.yml`, `sigma/windows/win_proxy_tool_execution.yml` |
+| `T1090` | `sigma/windows/win_proxy_tool_execution.yml` |
 | `T1090.003` | `sigma/windows/win_multi_hop_proxy_via_ssh_tunnel.yml` |
 | `T1095` | `sigma/network/win_non_application_layer_protocol_communication.yml` |
-| `T1098` | `sigma/cloud/cloud_aws_create_access_key.yml`, `sigma/cloud/cloud_cloud_admin_role_assigned.yml`, `sigma/cloud/cloud_gcp_iam_suspicious_role_grant.yml`, `sigma/windows/win_local_admin_group_add.yml`, `sigma/windows/win_user_added_to_privileged_group.yml` |
-| `T1098.001` | `sigma/cloud/cloud_gcp_service_account_key_created.yml` |
+| `T1098` | `sigma/cloud/cloud_aws_create_access_key.yml`, `sigma/cloud/cloud_gcp_iam_suspicious_role_grant.yml`, `sigma/windows/win_local_admin_group_add.yml`, `sigma/windows/win_user_added_to_privileged_group.yml` |
+| `T1098.001` | `sigma/cloud/cloud_gcp_service_account_key_created.yml`, `sigma/cloud/identity/cloud_service_principal_credential_added.yml` |
 | `T1098.003` | `sigma/cloud/cloud_cloud_admin_role_assigned.yml` |
 | `T1098.004` | `sigma/linux/lnx_ssh_authorized_keys_modification.yml` |
-| `T1098.007` | `sigma/windows/win_user_added_to_privileged_group.yml` |
 | `T1105` | `sigma/linux/lnx_suspicious_wget_curl_to_tmp.yml`, `sigma/windows/win_suspicious_certutil_download.yml` |
 | `T1110` | `sigma/windows/win_multiple_failed_login_attempts.yml` |
 | `T1110.001` | `sigma/correlations/brute_force_then_success.yml`, `sigma/windows/win_brute_force_failed_login.yml` |
-| `T1112` | `sigma/windows/win_suspicious_registry_modification.yml` |
+| `T1112` | `sigma/macos/macos_defaults_security_tampering.yml`, `sigma/windows/win_suspicious_registry_modification.yml` |
 | `T1124` | `sigma/windows/win_system_time_discovery.yml` |
-| `T1127` | `sigma/windows/win_msbuild_suspicious_execution.yml` |
 | `T1127.001` | `sigma/windows/win_msbuild_suspicious_execution.yml` |
 | `T1133` | `sigma/network/net_external_remote_services_anomalous.yml` |
-| `T1136` | `sigma/windows/win_domain_account_creation.yml` |
 | `T1136.001` | `sigma/linux/lnx_new_user_added.yml` |
 | `T1136.002` | `sigma/windows/win_domain_account_creation.yml` |
 | `T1136.003` | `sigma/cloud/cloud_github_org_member_added_external.yml` |
 | `T1140` | `sigma/windows/win_file_decode_deobfuscation_via_certutil_or_powershell.yml` |
 | `T1190` | `sigma/linux/lnx_web_application_exploit_indicators_in_logs.yml` |
 | `T1197` | `sigma/windows/win_bits_job_creation_for_download.yml` |
-| `T1205` | `sigma/linux/lnx_socket_filter___bpf_program_load.yml`, `sigma/network/lnx_traffic_signaling___port_knocking.yml` |
+| `T1205` | `sigma/network/lnx_traffic_signaling___port_knocking.yml` |
 | `T1205.002` | `sigma/linux/lnx_socket_filter___bpf_program_load.yml` |
-| `T1218` | `sigma/windows/win_installutil_suspicious.yml`, `sigma/windows/win_regsvr32_suspicious_network_or_script_load.yml`, `sigma/windows/win_rundll32_suspicious_execution_pattern.yml` |
 | `T1218.004` | `sigma/windows/win_installutil_suspicious.yml` |
 | `T1218.005` | `sigma/windows/win_suspicious_mshta_execution.yml` |
 | `T1218.010` | `sigma/windows/win_regsvr32_suspicious_network_or_script_load.yml` |
 | `T1218.011` | `sigma/windows/win_rundll32_suspicious_execution_pattern.yml` |
 | `T1219` | `sigma/windows/win_remote_access_tool_execution.yml` |
-| `T1484` | `sigma/windows/win_group_policy_modification.yml` |
 | `T1484.001` | `sigma/windows/win_group_policy_modification.yml` |
 | `T1486` | `sigma/windows/win_ransomware_mass_file_rename.yml` |
 | `T1489` | `sigma/windows/win_service_stop___critical_services.yml` |
 | `T1490` | `sigma/windows/win_shadow_copies_deletion.yml` |
-| `T1497` | `sigma/windows/win_sandbox_evasion_check.yml`, `sigma/windows/win_sandbox_evasion_system_checks.yml`, `sigma/windows/win_sandbox_evasion_time_based.yml`, `sigma/windows/win_sandbox_evasion_user_activity.yml` |
+| `T1497` | `sigma/windows/win_sandbox_evasion_check.yml` |
 | `T1497.001` | `sigma/windows/win_sandbox_evasion_system_checks.yml` |
 | `T1497.002` | `sigma/windows/win_sandbox_evasion_user_activity.yml` |
 | `T1497.003` | `sigma/windows/win_sandbox_evasion_time_based.yml` |
 | `T1499` | `sigma/windows/win_denial_of_service_indicators.yml` |
-| `T1505` | `sigma/windows/win_web_shell_file_creation.yml` |
 | `T1505.003` | `sigma/windows/win_web_shell_file_creation.yml` |
+| `T1528` | `sigma/cloud/identity/cloud_azure_illicit_consent_grant.yml`, `sigma/cloud/kubernetes/k8s_service_account_token_exfiltration.yml` |
 | `T1530` | `sigma/cloud/win_access_to_cloud_storage_buckets_via_cli.yml` |
 | `T1531` | `sigma/windows/win_account_deletion_or_disable.yml` |
-| `T1543` | `sigma/windows/win_new_system_service_created.yml`, `sigma/windows/win_windows_service_with_suspicious_binary_path.yml` |
+| `T1543` | `sigma/windows/win_new_system_service_created.yml` |
+| `T1543.001` | `sigma/macos/macos_launch_agent_creation.yml`, `sigma/macos/macos_xpc_service_abuse.yml` |
 | `T1543.003` | `sigma/windows/win_windows_service_with_suspicious_binary_path.yml` |
-| `T1547` | `sigma/linux/lnx_suspicious_kernel_module_load.yml`, `sigma/windows/win_registry_run_key_modification_via_command_line.yml`, `sigma/windows/win_security_support_provider_dll_registration.yml` |
+| `T1543.004` | `sigma/macos/macos_launch_daemon_creation.yml` |
 | `T1547.001` | `sigma/windows/win_registry_run_key_modification_via_command_line.yml` |
 | `T1547.005` | `sigma/windows/win_security_support_provider_dll_registration.yml` |
 | `T1547.006` | `sigma/linux/lnx_suspicious_kernel_module_load.yml` |
-| `T1548` | `sigma/windows/win_uac_bypass_via_fodhelper_or_eventviewer.yml` |
 | `T1548.002` | `sigma/windows/win_uac_bypass_via_fodhelper_or_eventviewer.yml` |
 | `T1548.003` | `sigma/linux/lnx_sudoers_modification.yml` |
-| `T1552` | `sigma/windows/win_credentials_in_files___config_file_access.yml`, `sigma/windows/win_search_for_credentials_in_files.yml` |
+| `T1550.001` | `sigma/cloud/identity/cloud_api_token_abuse.yml`, `sigma/cloud/identity/cloud_google_workspace_oauth_abuse.yml` |
+| `T1550.004` | `sigma/cloud/identity/cloud_okta_session_hijacking.yml` |
+| `T1552` | `sigma/windows/win_search_for_credentials_in_files.yml` |
 | `T1552.001` | `sigma/windows/win_credentials_in_files___config_file_access.yml` |
-| `T1556` | `sigma/cloud/win_mfa_configuration_disabled_or_modified.yml`, `sigma/linux/lnx_authentication_process_modification.yml` |
-| `T1556.006` | `sigma/cloud/win_mfa_configuration_disabled_or_modified.yml` |
-| `T1560` | `sigma/windows/win_archive_sensitive_data.yml` |
+| `T1553.001` | `sigma/macos/macos_gatekeeper_bypass.yml` |
+| `T1555.001` | `sigma/macos/macos_keychain_credential_access.yml` |
+| `T1556` | `sigma/linux/lnx_authentication_process_modification.yml` |
+| `T1556.006` | `sigma/cloud/identity/cloud_conditional_access_bypass.yml`, `sigma/cloud/win_mfa_configuration_disabled_or_modified.yml` |
 | `T1560.001` | `sigma/windows/win_archive_sensitive_data.yml` |
-| `T1562` | `sigma/cloud/cloud_disable_or_modify_cloud_logs.yml`, `sigma/windows/win_disable_event_logging.yml`, `sigma/windows/win_firewall_rule_disabled_or_modified.yml`, `sigma/windows/win_security_tool_disabled_or_killed.yml` |
-| `T1562.001` | `sigma/windows/win_security_tool_disabled_or_killed.yml` |
+| `T1562.001` | `sigma/cloud/kubernetes/k8s_admission_webhook_tampering.yml`, `sigma/macos/macos_tcc_database_modification.yml`, `sigma/windows/win_security_tool_disabled_or_killed.yml` |
 | `T1562.002` | `sigma/windows/win_disable_event_logging.yml` |
 | `T1562.004` | `sigma/windows/win_firewall_rule_disabled_or_modified.yml` |
 | `T1562.008` | `sigma/cloud/cloud_aws_suspicious_disable_cloudtrail.yml`, `sigma/cloud/cloud_disable_or_modify_cloud_logs.yml` |
-| `T1564` | `sigma/windows/win_hidden_file_or_directory_creation.yml` |
 | `T1564.001` | `sigma/windows/win_hidden_file_or_directory_creation.yml` |
-| `T1565` | `sigma/windows/win_data_manipulation.yml`, `sigma/windows/win_hosts_file_modification.yml` |
+| `T1565` | `sigma/windows/win_data_manipulation.yml` |
 | `T1565.001` | `sigma/windows/win_hosts_file_modification.yml` |
-| `T1566` | `sigma/network/net_proxy_newly_registered_domain.yml`, `sigma/windows/win_office_macro_spawn_process.yml`, `sigma/windows/win_spearphishing_attachment.yml`, `sigma/windows/win_spearphishing_link.yml` |
 | `T1566.001` | `sigma/windows/win_office_macro_spawn_process.yml`, `sigma/windows/win_spearphishing_attachment.yml` |
 | `T1566.002` | `sigma/network/net_proxy_newly_registered_domain.yml`, `sigma/windows/win_spearphishing_link.yml` |
-| `T1567` | `sigma/windows/win_exfil_cloud_storage_tool.yml` |
 | `T1567.002` | `sigma/windows/win_exfil_cloud_storage_tool.yml` |
-| `T1569` | `sigma/windows/win_service_execution_suspicious.yml`, `sigma/windows/win_system_services_execution.yml` |
+| `T1569` | `sigma/windows/win_system_services_execution.yml` |
 | `T1569.002` | `sigma/windows/win_service_execution_suspicious.yml` |
 | `T1571` | `sigma/network/win_connection_to_non_standard_port.yml` |
 | `T1572` | `sigma/network/win_protocol_tunneling_via_ssh_or_chisel.yml` |
-| `T1574` | `sigma/windows/win_dll_search_order_hijack.yml`, `sigma/windows/win_dll_side_loading_from_suspicious_directory.yml` |
+| `T1574` | `sigma/windows/win_dll_side_loading_from_suspicious_directory.yml` |
 | `T1574.001` | `sigma/windows/win_dll_search_order_hijack.yml` |
-| `T1574.002` | `sigma/windows/win_dll_side_loading_from_suspicious_directory.yml` |
-| `T1578` | `sigma/cloud/cloud_cloud_instance_created.yml`, `sigma/cloud/cloud_cloud_instance_deleted.yml`, `sigma/cloud/cloud_modify_cloud_compute_infrastructure.yml` |
+| `T1578` | `sigma/cloud/cloud_modify_cloud_compute_infrastructure.yml` |
 | `T1578.002` | `sigma/cloud/cloud_cloud_instance_created.yml` |
 | `T1578.003` | `sigma/cloud/cloud_cloud_instance_deleted.yml` |
-| `T1586` | `sigma/cloud/cloud_cloud_account_compromise.yml`, `sigma/cloud/cloud_compromise_accounts.yml`, `sigma/cloud/cloud_email_account_compromise.yml`, `sigma/cloud/cloud_social_media_account_compromise.yml` |
+| `T1586` | `sigma/cloud/cloud_compromise_accounts.yml` |
 | `T1586.001` | `sigma/cloud/cloud_social_media_account_compromise.yml` |
 | `T1586.002` | `sigma/cloud/cloud_email_account_compromise.yml` |
 | `T1586.003` | `sigma/cloud/cloud_cloud_account_compromise.yml` |
@@ -333,8 +337,9 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1596` | `sigma/cloud/cloud_search_open_technical_databases.yml` |
 | `T1597` | `sigma/cloud/cloud_search_closed_sources.yml` |
 | `T1598` | `sigma/cloud/cloud_phishing_for_information.yml` |
-| `T1611` | `sigma/linux/lnx_container_escape_host_access.yml` |
-| `T1621` | `sigma/cloud/cloud_okta_mfa_fatigue.yml`, `sigma/correlations/mfa_fatigue_correlation.yml`, `sigma/windows/win_mfa_fatigue___prompt_bombing.yml` |
+| `T1606.002` | `sigma/cloud/identity/cloud_saml_token_manipulation.yml` |
+| `T1611` | `sigma/cloud/kubernetes/k8s_cap_sys_admin_added.yml`, `sigma/cloud/kubernetes/k8s_docker_socket_mount.yml`, `sigma/cloud/kubernetes/k8s_hostpath_mount_abuse.yml`, `sigma/cloud/kubernetes/k8s_privileged_pod_creation.yml`, `sigma/cloud/kubernetes/k8s_proc_self_exe_escape.yml` ... |
+| `T1621` | `sigma/cloud/cloud_okta_mfa_fatigue.yml`, `sigma/cloud/identity/cloud_mfa_push_bombing.yml`, `sigma/correlations/mfa_fatigue_correlation.yml`, `sigma/windows/win_mfa_fatigue___prompt_bombing.yml` |
 | `T1650` | `sigma/cloud/cloud_acquire_access.yml` |
 
 ### elastic
@@ -350,8 +355,9 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1047` | `elastic/endpoint/general/Registry Manipulation via WMI Stdregprov.ndjson`, `elastic/endpoint/windows/win_suspicious_wmic_process.ndjson` |
 | `T1048` | `elastic/endpoint/general/IOCs (ip) to detect Curly COMrades A New Threat Actor Targeting Geopolitical Hotbeds.ndjson`, `elastic/endpoint/network/net_dns_tunneling_entropy.ndjson`, `elastic/network/network_rules.ndjson` |
 | `T1055.012` | `elastic/endpoint/general/HackTool - HollowReaper Execution.ndjson` |
-| `T1059` | `elastic/endpoint/general/Potential Exploitation of CrushFTP RCE Vulnerability (CVE-2025-54309).ndjson`, `elastic/endpoint/general/Suspicious Child Process of SAP NetWeaver - Linux.ndjson`, `elastic/endpoint/general/Suspicious Velociraptor Child Process.ndjson`, `elastic/endpoint/general/endpoint_rules.ndjson` |
+| `T1059` | `elastic/endpoint/general/Potential Exploitation of CrushFTP RCE Vulnerability (CVE-2025-54309).ndjson`, `elastic/endpoint/general/Suspicious Child Process of SAP NetWeaver - Linux.ndjson`, `elastic/endpoint/general/Suspicious Velociraptor Child Process.ndjson`, `elastic/endpoint/general/endpoint_rules.ndjson`, `elastic/endpoint/macos/macos_osascript_abuse.ndjson` |
 | `T1059.001` | `elastic/endpoint/general/Defense Evasion – Encoded PowerShell Command.ndjson`, `elastic/endpoint/general/Potential Exploitation of CrushFTP RCE Vulnerability (CVE-2025-54309).ndjson`, `elastic/endpoint/general/endpoint_rules.ndjson`, `elastic/endpoint/windows/win_suspicious_powershell_download.ndjson` |
+| `T1059.002` | `elastic/endpoint/macos/macos_osascript_abuse.ndjson` |
 | `T1059.003` | `elastic/endpoint/general/Potential Exploitation of CrushFTP RCE Vulnerability (CVE-2025-54309).ndjson`, `elastic/endpoint/general/Potential SAP NetWeaver Webshell Creation.ndjson`, `elastic/endpoint/general/Suspicious Child Process of SAP NetWeaver - Linux.ndjson` |
 | `T1059.004` | `elastic/endpoint/linux/lnx_suspicious_curl_wget.ndjson`, `elastic/endpoint/linux/lnx_suspicious_netcat.ndjson`, `elastic/endpoint/linux/lnx_suspicious_shell_meta.ndjson` |
 | `T1068` | `elastic/endpoint/general/Potential Exploitation of CrushFTP RCE Vulnerability (CVE-2025-54309).ndjson` |
@@ -364,7 +370,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1078.004` | `elastic/endpoint/general/Cloud Accounts.ndjson` |
 | `T1082` | `elastic/endpoint/general/System Information Discovery via Registry Queries.ndjson` |
 | `T1105` | `elastic/endpoint/general/IOCs (ip) to detect Curly COMrades A New Threat Actor Targeting Geopolitical Hotbeds.ndjson`, `elastic/endpoint/general/Remote Access Tool - TacticalRMM Agent Registration to Potentially Attacker-Controlled Server.ndjson`, `elastic/endpoint/linux/lnx_suspicious_curl_wget.ndjson`, `elastic/endpoint/windows/win_suspicious_certutil_download.ndjson`, `elastic/endpoint/windows/win_suspicious_powershell_download.ndjson` |
-| `T1112` | `elastic/endpoint/general/Registry Manipulation via WMI Stdregprov.ndjson` |
+| `T1112` | `elastic/endpoint/general/Registry Manipulation via WMI Stdregprov.ndjson`, `elastic/endpoint/macos/macos_defaults_security_tampering.ndjson` |
 | `T1190` | `elastic/endpoint/general/Potential Exploitation of CrushFTP RCE Vulnerability (CVE-2025-54309).ndjson`, `elastic/endpoint/general/Potential SAP NetWeaver Webshell Creation.ndjson`, `elastic/endpoint/general/Suspicious Child Process of SAP NetWeaver - Linux.ndjson` |
 | `T1197` | `elastic/endpoint/windows/win_suspicious_bitsadmin.ndjson` |
 | `T1205.002` | `elastic/endpoint/general/Port Knocking.ndjson` |
@@ -376,9 +382,17 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1497.002` | `elastic/endpoint/general/System Checks.ndjson` |
 | `T1497.003` | `elastic/endpoint/general/User Activity Based Checks.ndjson` |
 | `T1505.003` | `elastic/endpoint/general/Potential SAP NetWeaver Webshell Creation.ndjson` |
+| `T1543` | `elastic/endpoint/macos/macos_launch_agent_creation.ndjson`, `elastic/endpoint/macos/macos_launch_daemon_creation.ndjson`, `elastic/endpoint/macos/macos_xpc_service_abuse.ndjson` |
+| `T1543.001` | `elastic/endpoint/macos/macos_launch_agent_creation.ndjson`, `elastic/endpoint/macos/macos_xpc_service_abuse.ndjson` |
+| `T1543.004` | `elastic/endpoint/macos/macos_launch_daemon_creation.ndjson` |
 | `T1548.002` | `elastic/endpoint/windows/win_uac_bypass_fodhelper.ndjson` |
 | `T1552.001` | `elastic/endpoint/general/Potential PowerShell Console History Access Attempt via History File.ndjson` |
-| `T1562.001` | `elastic/endpoint/windows/win_reg_disable_defender.ndjson` |
+| `T1553` | `elastic/endpoint/macos/macos_gatekeeper_bypass.ndjson` |
+| `T1553.001` | `elastic/endpoint/macos/macos_gatekeeper_bypass.ndjson` |
+| `T1555` | `elastic/endpoint/macos/macos_keychain_credential_access.ndjson` |
+| `T1555.001` | `elastic/endpoint/macos/macos_keychain_credential_access.ndjson` |
+| `T1562` | `elastic/endpoint/macos/macos_tcc_database_modification.ndjson` |
+| `T1562.001` | `elastic/endpoint/macos/macos_tcc_database_modification.ndjson`, `elastic/endpoint/windows/win_reg_disable_defender.ndjson` |
 | `T1566` | `elastic/endpoint/general/IOCs (ip) to detect UNC3944 Targets SaaS Applications.ndjson` |
 | `T1567` | `elastic/endpoint/general/IOCs (ip) to detect Curly COMrades A New Threat Actor Targeting Geopolitical Hotbeds.ndjson` |
 | `T1574` | `elastic/endpoint/general/Possible DLL Hijacking of cnmpaui.dll.ndjson`, `elastic/endpoint/general/Possible DLL Hijacking of sentinelagentcore.dll.ndjson`, `elastic/endpoint/general/Possible DLL Hijacking of tsmsisrv.dll.ndjson`, `elastic/endpoint/general/Possible DLL Hijacking of tsvipsrv.dll.ndjson` |
@@ -414,8 +428,9 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1055.012` | `splunk/windows/win_process_hollowing.spl` |
 | `T1056` | `splunk/windows/win_input_capture.spl`, `splunk/windows/win_keylogging.spl` |
 | `T1056.001` | `splunk/windows/win_keylogging.spl` |
-| `T1059` | `splunk/windows/win_powershell_suspicious_encoded_command.spl`, `splunk/windows/win_python.spl` |
+| `T1059` | `splunk/macos/macos_osascript_abuse.spl`, `splunk/windows/win_powershell_suspicious_encoded_command.spl`, `splunk/windows/win_python.spl` |
 | `T1059.001` | `splunk/windows/win_powershell_suspicious_encoded_command.spl` |
+| `T1059.002` | `splunk/macos/macos_osascript_abuse.spl` |
 | `T1059.006` | `splunk/windows/win_python.spl` |
 | `T1068` | `splunk/linux/lnx_suspicious_sudo_without_tty.spl` |
 | `T1070` | `splunk/windows/win_indicator_removal.spl`, `splunk/windows/win_timestomp.spl` |
@@ -432,6 +447,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1105` | `splunk/linux/lnx_suspicious_wget_curl.spl`, `splunk/windows/win_suspicious_certutil_download.spl` |
 | `T1110` | `splunk/network/net_suspicious_ssh_brute.spl` |
 | `T1110.001` | `splunk/windows/win_brute_force_correlation.spl` |
+| `T1112` | `splunk/macos/macos_defaults_security_tampering.spl` |
 | `T1124` | `splunk/windows/win_system_time_discovery.spl` |
 | `T1127` | `splunk/windows/win_msbuild.spl`, `splunk/windows/win_trusted_developer_utilities_proxy_execution.spl` |
 | `T1127.001` | `splunk/windows/win_msbuild.spl` |
@@ -453,14 +469,21 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1497.002` | `splunk/windows/win_user_activity_based_checks.spl` |
 | `T1497.003` | `splunk/windows/win_time_based_evasion.spl` |
 | `T1505` | `splunk/windows/win_server_software_component.spl` |
+| `T1543` | `splunk/macos/macos_launch_agent_creation.spl`, `splunk/macos/macos_launch_daemon_creation.spl`, `splunk/macos/macos_xpc_service_abuse.spl` |
+| `T1543.001` | `splunk/macos/macos_launch_agent_creation.spl`, `splunk/macos/macos_xpc_service_abuse.spl` |
 | `T1543.003` | `splunk/windows/win_suspicious_sc_create.spl` |
+| `T1543.004` | `splunk/macos/macos_launch_daemon_creation.spl` |
 | `T1548` | `splunk/windows/win_abuse_elevation_control_mechanism.spl` |
 | `T1552` | `splunk/windows/win_credentials_in_files.spl`, `splunk/windows/win_unsecured_credentials.spl` |
 | `T1552.001` | `splunk/windows/win_credentials_in_files.spl` |
+| `T1553` | `splunk/macos/macos_gatekeeper_bypass.spl` |
+| `T1553.001` | `splunk/macos/macos_gatekeeper_bypass.spl` |
+| `T1555` | `splunk/macos/macos_keychain_credential_access.spl` |
+| `T1555.001` | `splunk/macos/macos_keychain_credential_access.spl` |
 | `T1560` | `splunk/windows/win_archive_collected_data.spl`, `splunk/windows/win_archive_via_utility.spl` |
 | `T1560.001` | `splunk/windows/win_archive_via_utility.spl` |
-| `T1562` | `splunk/windows/win_impair_defenses.spl` |
-| `T1562.001` | `splunk/windows/win_suspicious_taskkill.spl` |
+| `T1562` | `splunk/macos/macos_tcc_database_modification.spl`, `splunk/windows/win_impair_defenses.spl` |
+| `T1562.001` | `splunk/macos/macos_tcc_database_modification.spl`, `splunk/windows/win_suspicious_taskkill.spl` |
 | `T1562.008` | `splunk/windows/win_disable_or_modify_cloud_logs.spl` |
 | `T1564.001` | `splunk/windows/win_suspicious_attrib_hidden.spl` |
 | `T1565` | `splunk/windows/win_data_manipulation.spl` |
@@ -500,6 +523,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1056.001` | `microsoft-sentinel/kql_113_keylogging.kql` |
 | `T1059` | `microsoft-sentinel/kql_002_proc_exec_powershell.kql`, `microsoft-sentinel/kql_114_python.kql` |
 | `T1059.001` | `microsoft-sentinel/kql_002_proc_exec_powershell.kql`, `microsoft-sentinel/kql_034_file_create_ps1.kql`, `microsoft-sentinel/kql_endpoint_win_powershell_suspicious_encoded_command.kql` |
+| `T1059.002` | `microsoft-sentinel/kql_163_macos_osascript_abuse.kql` |
 | `T1059.003` | `microsoft-sentinel/kql_001_proc_exec_cmd.kql`, `microsoft-sentinel/kql_036_file_create_bat.kql` |
 | `T1059.005` | `microsoft-sentinel/kql_003_proc_exec_wscript.kql`, `microsoft-sentinel/kql_004_proc_exec_cscript.kql`, `microsoft-sentinel/kql_035_file_create_vbs.kql`, `microsoft-sentinel/kql_038_file_create_wsf.kql` |
 | `T1059.006` | `microsoft-sentinel/kql_114_python.kql` |
@@ -520,8 +544,8 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1090` | `microsoft-sentinel/kql_027_reg_mod_proxy.kql` |
 | `T1090.003` | `microsoft-sentinel/kql_019_net_conn_tor.kql`, `microsoft-sentinel/kql_020_net_conn_darkweb.kql` |
 | `T1095` | `microsoft-sentinel/kql_120_non_application_layer_protocol.kql` |
-| `T1098` | `microsoft-sentinel/kql_042_acct_mgr_user_enabled.kql`, `microsoft-sentinel/kql_043_acct_mgr_user_pwd_reset.kql`, `microsoft-sentinel/kql_059_logon_unlock.kql` |
-| `T1098.001` | `microsoft-sentinel/kql_099_misc_cloud_api_key_created.kql` |
+| `T1098` | `microsoft-sentinel/kql_042_acct_mgr_user_enabled.kql`, `microsoft-sentinel/kql_043_acct_mgr_user_pwd_reset.kql`, `microsoft-sentinel/kql_059_logon_unlock.kql`, `microsoft-sentinel/kql_156_cloud_service_principal_credential_added.kql` |
+| `T1098.001` | `microsoft-sentinel/kql_099_misc_cloud_api_key_created.kql`, `microsoft-sentinel/kql_156_cloud_service_principal_credential_added.kql` |
 | `T1098.003` | `microsoft-sentinel/kql_094_misc_cloud_admin_assigned.kql` |
 | `T1098.007` | `microsoft-sentinel/kql_045_acct_mgr_user_added_to_group.kql` |
 | `T1105` | `microsoft-sentinel/kql_007_proc_exec_certutil.kql`, `microsoft-sentinel/kql_008_proc_exec_bitsadmin.kql`, `microsoft-sentinel/kql_031_file_create_exe_temp.kql` |
@@ -539,7 +563,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1197` | `microsoft-sentinel/kql_008_proc_exec_bitsadmin.kql` |
 | `T1205` | `microsoft-sentinel/kql_126_traffic_signaling.kql`, `microsoft-sentinel/kql_127_socket_filters.kql` |
 | `T1205.002` | `microsoft-sentinel/kql_127_socket_filters.kql` |
-| `T1218` | `microsoft-sentinel/kql_005_proc_exec_rundll32.kql`, `microsoft-sentinel/kql_006_proc_exec_regsvr32.kql`, `microsoft-sentinel/kql_039_file_create_scr.kql`, `microsoft-sentinel/kql_128_installutil.kql` |
+| `T1218` | `microsoft-sentinel/kql_005_proc_exec_rundll32.kql`, `microsoft-sentinel/kql_006_proc_exec_regsvr32.kql`, `microsoft-sentinel/kql_039_file_create_scr.kql`, `microsoft-sentinel/kql_128_installutil.kql`, `microsoft-sentinel/kql_166_macos_xpc_service_abuse.kql` |
 | `T1218.004` | `microsoft-sentinel/kql_128_installutil.kql` |
 | `T1218.010` | `microsoft-sentinel/kql_006_proc_exec_regsvr32.kql` |
 | `T1218.011` | `microsoft-sentinel/kql_005_proc_exec_rundll32.kql` |
@@ -554,23 +578,31 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1497.003` | `microsoft-sentinel/kql_134_time_based_evasion.kql` |
 | `T1499` | `microsoft-sentinel/kql_074_service_failed.kql`, `microsoft-sentinel/kql_075_service_crashed.kql` |
 | `T1505` | `microsoft-sentinel/kql_135_server_software_component.kql` |
+| `T1528` | `microsoft-sentinel/kql_152_cloud_azure_illicit_consent_grant.kql` |
 | `T1530` | `microsoft-sentinel/kql_098_misc_cloud_storage_public.kql` |
 | `T1531` | `microsoft-sentinel/kql_044_acct_mgr_user_deleted.kql`, `microsoft-sentinel/kql_046_acct_mgr_user_removed_from_group.kql`, `microsoft-sentinel/kql_048_acct_mgr_group_deleted.kql` |
 | `T1543` | `microsoft-sentinel/kql_071_service_installed.kql` |
+| `T1543.001` | `microsoft-sentinel/kql_159_macos_launch_agent_creation.kql` |
 | `T1543.003` | `microsoft-sentinel/kql_023_reg_mod_services.kql`, `microsoft-sentinel/kql_033_file_create_sys.kql`, `microsoft-sentinel/kql_071_service_installed.kql`, `microsoft-sentinel/kql_072_service_started.kql`, `microsoft-sentinel/kql_076_service_suspicious_path.kql` ... |
+| `T1543.004` | `microsoft-sentinel/kql_160_macos_launch_daemon_creation.kql` |
 | `T1547` | `microsoft-sentinel/kql_021_reg_mod_run_key.kql` |
 | `T1547.001` | `microsoft-sentinel/kql_021_reg_mod_run_key.kql`, `microsoft-sentinel/kql_022_reg_mod_runonce_key.kql` |
 | `T1547.005` | `microsoft-sentinel/kql_030_reg_mod_lsa.kql` |
 | `T1548` | `microsoft-sentinel/kql_136_abuse_elevation_control_mechanism.kql` |
 | `T1548.002` | `microsoft-sentinel/kql_026_reg_mod_uac.kql` |
+| `T1550` | `microsoft-sentinel/kql_151_cloud_okta_session_hijacking.kql`, `microsoft-sentinel/kql_153_cloud_google_oauth_abuse.kql`, `microsoft-sentinel/kql_157_cloud_api_token_abuse.kql` |
+| `T1550.001` | `microsoft-sentinel/kql_153_cloud_google_oauth_abuse.kql`, `microsoft-sentinel/kql_157_cloud_api_token_abuse.kql` |
+| `T1550.004` | `microsoft-sentinel/kql_151_cloud_okta_session_hijacking.kql` |
 | `T1552` | `microsoft-sentinel/kql_137_unsecured_credentials.kql`, `microsoft-sentinel/kql_138_credentials_in_files.kql` |
 | `T1552.001` | `microsoft-sentinel/kql_138_credentials_in_files.kql` |
-| `T1556` | `microsoft-sentinel/kql_060_logon_cleartext.kql` |
-| `T1556.006` | `microsoft-sentinel/kql_093_misc_cloud_mfa_disabled.kql` |
+| `T1553.001` | `microsoft-sentinel/kql_161_macos_gatekeeper_bypass.kql` |
+| `T1555.001` | `microsoft-sentinel/kql_165_macos_keychain_credential_access.kql` |
+| `T1556` | `microsoft-sentinel/kql_060_logon_cleartext.kql`, `microsoft-sentinel/kql_155_cloud_conditional_access_bypass.kql` |
+| `T1556.006` | `microsoft-sentinel/kql_093_misc_cloud_mfa_disabled.kql`, `microsoft-sentinel/kql_155_cloud_conditional_access_bypass.kql` |
 | `T1560` | `microsoft-sentinel/kql_139_archive_collected_data.kql`, `microsoft-sentinel/kql_140_archive_via_utility.kql` |
 | `T1560.001` | `microsoft-sentinel/kql_140_archive_via_utility.kql` |
 | `T1562` | `microsoft-sentinel/kql_141_impair_defenses.kql` |
-| `T1562.001` | `microsoft-sentinel/kql_025_reg_mod_defender.kql`, `microsoft-sentinel/kql_080_service_disabled.kql` |
+| `T1562.001` | `microsoft-sentinel/kql_025_reg_mod_defender.kql`, `microsoft-sentinel/kql_080_service_disabled.kql`, `microsoft-sentinel/kql_162_macos_tcc_database_modification.kql`, `microsoft-sentinel/kql_164_macos_defaults_security_tampering.kql` |
 | `T1562.002` | `microsoft-sentinel/kql_088_obj_access_audit_policy.kql` |
 | `T1562.004` | `microsoft-sentinel/kql_024_reg_mod_firewall.kql`, `microsoft-sentinel/kql_095_misc_cloud_fw_changed.kql` |
 | `T1562.008` | `microsoft-sentinel/kql_144_disable_or_modify_cloud_logs.kql` |
@@ -586,7 +618,9 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1578` | `microsoft-sentinel/kql_149_modify_cloud_compute_infrastructure.kql` |
 | `T1578.002` | `microsoft-sentinel/kql_096_misc_cloud_vm_created.kql` |
 | `T1578.003` | `microsoft-sentinel/kql_097_misc_cloud_vm_deleted.kql` |
-| `T1621` | `microsoft-sentinel/kql_150_mfa_fatigue___prompt_bombing.kql` |
+| `T1606` | `microsoft-sentinel/kql_158_cloud_saml_token_manipulation.kql` |
+| `T1606.002` | `microsoft-sentinel/kql_158_cloud_saml_token_manipulation.kql` |
+| `T1621` | `microsoft-sentinel/kql_150_mfa_fatigue___prompt_bombing.kql`, `microsoft-sentinel/kql_154_cloud_mfa_push_bombing.kql` |
 
 ### wazuh
 
@@ -611,6 +645,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1056.001` | `wazuh/rules/keylogging.xml` |
 | `T1059` | `wazuh/rules/php_code_injection.xml`, `wazuh/rules/wazuh_auth_bruteforce_many_fail.xml`, `wazuh/rules/wazuh_cloud_aws_stop_logging.xml`, `wazuh/rules/wazuh_lnx_curl_wget_to_shell.xml`, `wazuh/rules/wazuh_lnx_passwd_shadow_read.xml` ... |
 | `T1059.001` | `wazuh/rules/powershell_encoded_command.xml`, `wazuh/rules/win_suspicious_process_cmd_encoded.xml` |
+| `T1059.002` | `wazuh/rules/macos_osascript_abuse.xml` |
 | `T1059.003` | `wazuh/rules/win_suspicious_process_cmd_encoded.xml` |
 | `T1059.004` | `wazuh/rules/netcat_reverse_shell.xml` |
 | `T1059.006` | `wazuh/rules/python.xml` |
@@ -628,7 +663,8 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1087.001` | `wazuh/rules/local_account_discovery.xml` |
 | `T1087.002` | `wazuh/rules/domain_account_discovery.xml` |
 | `T1095` | `wazuh/rules/non_application_layer_protocol.xml` |
-| `T1098` | `wazuh/rules/aws_iam_user_created.xml`, `wazuh/rules/gcp_iam_role_grant.xml`, `wazuh/rules/group_modification.xml`, `wazuh/rules/lnx_passwd_file_modified.xml`, `wazuh/rules/lnx_shadow_file_modified.xml` ... |
+| `T1098` | `wazuh/rules/aws_iam_user_created.xml`, `wazuh/rules/cloud_service_principal_credential_added.xml`, `wazuh/rules/gcp_iam_role_grant.xml`, `wazuh/rules/group_modification.xml`, `wazuh/rules/lnx_passwd_file_modified.xml` ... |
+| `T1098.001` | `wazuh/rules/cloud_service_principal_credential_added.xml` |
 | `T1098.004` | `wazuh/rules/lnx_sshd_config_modified.xml` |
 | `T1098.007` | `wazuh/rules/win_ad_user_added_to_admin_group.xml` |
 | `T1105` | `wazuh/rules/net_suspicious_user_agent_curl.xml`, `wazuh/rules/net_suspicious_user_agent_wget.xml`, `wazuh/rules/suspicious_curl_wget.xml` |
@@ -644,6 +680,7 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1190` | `wazuh/rules/apache_error_log_spike.xml`, `wazuh/rules/directory_traversal.xml`, `wazuh/rules/nginx_error_log_spike.xml`, `wazuh/rules/sql_injection_attempt.xml`, `wazuh/rules/xss_attempt.xml` |
 | `T1205` | `wazuh/rules/traffic_signaling.xml` |
 | `T1205.002` | `wazuh/rules/socket_filters.xml` |
+| `T1218` | `wazuh/rules/macos_xpc_service_abuse.xml` |
 | `T1218.004` | `wazuh/rules/installutil.xml` |
 | `T1219` | `wazuh/rules/remote_access_software.xml` |
 | `T1484.001` | `wazuh/rules/win_ad_group_policy_modified.xml` |
@@ -656,19 +693,24 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1499` | `wazuh/rules/app_apache_crashed.xml`, `wazuh/rules/app_apache_failed.xml`, `wazuh/rules/app_docker_crashed.xml`, `wazuh/rules/app_docker_failed.xml`, `wazuh/rules/app_gitlab_crashed.xml` ... |
 | `T1505` | `wazuh/rules/server_software_component.xml` |
 | `T1505.003` | `wazuh/rules/web_shell_upload.xml` |
+| `T1528` | `wazuh/rules/cloud_azure_illicit_consent_grant.xml`, `wazuh/rules/k8s_service_account_token_access.xml` |
 | `T1531` | `wazuh/rules/win_ad_user_deleted.xml` |
 | `T1543` | `wazuh/rules/app_apache_restarted.xml`, `wazuh/rules/app_apache_started.xml`, `wazuh/rules/app_docker_restarted.xml`, `wazuh/rules/app_docker_started.xml`, `wazuh/rules/app_gitlab_restarted.xml` ... |
+| `T1543.001` | `wazuh/rules/macos_launchagent_persistence.xml` |
 | `T1543.003` | `wazuh/rules/service_creation.xml` |
+| `T1543.004` | `wazuh/rules/macos_launchdaemon_persistence.xml` |
 | `T1547.001` | `wazuh/rules/win_registry_persistence_run.xml`, `wazuh/rules/win_registry_persistence_runonce.xml` |
 | `T1547.006` | `wazuh/rules/kernel_module_loading.xml` |
 | `T1548` | `wazuh/rules/abuse_elevation_control_mechanism.xml` |
 | `T1548.003` | `wazuh/rules/sudo_abuse.xml` |
 | `T1552` | `wazuh/rules/unsecured_credentials.xml` |
 | `T1552.001` | `wazuh/rules/credentials_in_files.xml` |
+| `T1553.001` | `wazuh/rules/macos_gatekeeper_bypass.xml` |
+| `T1555.001` | `wazuh/rules/macos_keychain_credential_access.xml` |
 | `T1556` | `wazuh/rules/lnx_sshd_config_modified.xml` |
 | `T1560` | `wazuh/rules/archive_collected_data.xml` |
 | `T1560.001` | `wazuh/rules/archive_via_utility.xml` |
-| `T1562` | `wazuh/rules/impair_defenses.xml` |
+| `T1562` | `wazuh/rules/impair_defenses.xml`, `wazuh/rules/k8s_admission_webhook_tampering.xml` |
 | `T1562.001` | `wazuh/rules/app_apache_config_changed.xml`, `wazuh/rules/app_docker_config_changed.xml`, `wazuh/rules/app_gitlab_config_changed.xml`, `wazuh/rules/app_jenkins_config_changed.xml`, `wazuh/rules/app_kubernetes_config_changed.xml` ... |
 | `T1562.004` | `wazuh/rules/net_firewall_rule_added.xml`, `wazuh/rules/net_firewall_rule_deleted.xml`, `wazuh/rules/windows_firewall_modified.xml` |
 | `T1562.008` | `wazuh/rules/disable_or_modify_cloud_logs.xml` |
@@ -680,7 +722,10 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 | `T1571` | `wazuh/rules/net_suspicious_port_4444.xml` |
 | `T1572` | `wazuh/rules/net_dns_tunneling_suspicion.xml` |
 | `T1578` | `wazuh/rules/modify_cloud_compute_infrastructure.xml` |
-| `T1621` | `wazuh/rules/mfa_fatigue___prompt_bombing.xml` |
+| `T1606` | `wazuh/rules/cloud_saml_token_manipulation.xml` |
+| `T1606.002` | `wazuh/rules/cloud_saml_token_manipulation.xml` |
+| `T1611` | `wazuh/rules/k8s_hostpath_mount_abuse.xml`, `wazuh/rules/k8s_privileged_pod_creation.xml` |
+| `T1621` | `wazuh/rules/cloud_mfa_push_bombing.xml`, `wazuh/rules/mfa_fatigue___prompt_bombing.xml` |
 
 ### carbonblack
 
@@ -721,20 +766,52 @@ Tanda ✅ = ada minimal satu rule pada platform tersebut yang memetakan teknik.
 
 | Technique | Rule files |
 |---|---|
+| `T1003` | `falcon/win_credential_dumping.fql` |
+| `T1021` | `falcon/win_remote_services.fql` |
+| `T1053` | `falcon/win_scheduled_task_creation.fql` |
+| `T1053.005` | `falcon/win_scheduled_task_creation.fql` |
+| `T1055` | `falcon/win_process_injection.fql` |
+| `T1059` | `falcon/win_command_scripting_abuse.fql` |
 | `T1059.001` | `falcon/win_suspicious_encoded_powershell.fql` |
+| `T1071` | `falcon/net_application_layer_c2.fql` |
+| `T1071.001` | `falcon/net_application_layer_c2.fql` |
+| `T1078` | `falcon/win_valid_account_remote_logon.fql` |
+| `T1098` | `falcon/win_account_manipulation.fql` |
 | `T1105` | `falcon/win_certutil_download.fql` |
+| `T1136` | `falcon/win_account_creation.fql` |
+| `T1136.001` | `falcon/win_account_creation.fql` |
+| `T1486` | `falcon/win_mass_file_encryption.fql` |
 
 ### sentinelone
 
 | Technique | Rule files |
 |---|---|
+| `T1003` | `sentinelone/win_credential_dumping_tools.s1ql` |
 | `T1003.001` | `sentinelone/win_suspicious_lsass_access.s1ql` |
+| `T1021` | `sentinelone/win_remote_services_lateral_movement.s1ql` |
+| `T1053` | `sentinelone/win_scheduled_task_creation.s1ql` |
+| `T1053.005` | `sentinelone/win_scheduled_task_creation.s1ql` |
+| `T1055` | `sentinelone/win_process_injection_remote_thread.s1ql` |
+| `T1059` | `sentinelone/win_suspicious_command_interpreter.s1ql` |
+| `T1071` | `sentinelone/net_application_layer_c2.s1ql` |
+| `T1071.001` | `sentinelone/net_application_layer_c2.s1ql` |
+| `T1078` | `sentinelone/win_valid_account_anomalous_logon.s1ql` |
+| `T1098` | `sentinelone/win_account_privilege_manipulation.s1ql` |
+| `T1136` | `sentinelone/win_local_account_creation.s1ql` |
+| `T1136.001` | `sentinelone/win_local_account_creation.s1ql` |
+| `T1486` | `sentinelone/win_mass_file_encryption.s1ql` |
 | `T1490` | `sentinelone/win_shadow_copy_deletion.s1ql` |
 
 ### falco
 
 | Technique | Rule files |
 |---|---|
-| `T1059.004` | `falco/suspicious_shell_in_container.yaml` |
-| `T1611` | `falco/container_escape_mount_host.yaml` |
+| `T1003` | `falco/lnx_credential_file_read.yaml` |
+| `T1003.008` | `falco/lnx_credential_file_read.yaml` |
+| `T1059` | `falco/k8s_kubectl_exec.yaml`, `falco/lnx_reverse_shell_network_tool.yaml` |
+| `T1059.004` | `falco/k8s_kubectl_exec.yaml`, `falco/lnx_reverse_shell_network_tool.yaml`, `falco/suspicious_shell_in_container.yaml` |
+| `T1528` | `falco/k8s_service_account_token_read.yaml` |
+| `T1562` | `falco/k8s_admission_webhook_tamper.yaml` |
+| `T1562.001` | `falco/k8s_admission_webhook_tamper.yaml` |
+| `T1611` | `falco/container_escape_mount_host.yaml`, `falco/k8s_cap_sys_admin_abuse.yaml`, `falco/k8s_docker_socket_access.yaml`, `falco/k8s_hostpath_sensitive_access.yaml`, `falco/k8s_privileged_container_shell.yaml` ... |
 

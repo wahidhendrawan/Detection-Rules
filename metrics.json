@@ -1,38 +1,72 @@
 {
   "summary": {
-    "total_rules": 533,
-    "average_quality": 58.9,
-    "rules_with_attack_mapping": 451,
-    "rules_without_attack_mapping": 82,
+    "total_rules": 938,
+    "average_quality": 66.8,
+    "rules_with_attack_mapping": 938,
+    "rules_without_attack_mapping": 0,
     "high_fp_risk": 0,
     "per_platform": {
       "sigma": {
-        "count": 105,
-        "avg_quality": 58.9
+        "count": 251,
+        "avg_quality": 77.5
       },
       "elastic": {
-        "count": 58,
-        "avg_quality": 34.1
+        "count": 66,
+        "avg_quality": 41.5
       },
       "splunk": {
-        "count": 18,
-        "avg_quality": 64.7
+        "count": 74,
+        "avg_quality": 74.9
       },
       "microsoft-sentinel": {
-        "count": 102,
-        "avg_quality": 70.3
+        "count": 166,
+        "avg_quality": 73.4
       },
       "wazuh": {
-        "count": 140,
-        "avg_quality": 77.6
+        "count": 203,
+        "avg_quality": 77.5
       },
       "carbonblack": {
-        "count": 110,
-        "avg_quality": 36.5
+        "count": 142,
+        "avg_quality": 33.8
+      },
+      "falcon": {
+        "count": 12,
+        "avg_quality": 76.3
+      },
+      "sentinelone": {
+        "count": 12,
+        "avg_quality": 76.5
+      },
+      "falco": {
+        "count": 12,
+        "avg_quality": 35.3
       }
     }
   },
   "rules": [
+    {
+      "title": "Acquire Access",
+      "severity": "medium",
+      "techniques": [
+        "T1650"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_acquire_access.yml"
+    },
+    {
+      "title": "AWS Console Login Without MFA",
+      "severity": "high",
+      "techniques": [
+        "T1078.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_aws_console_login_without_mfa.yml"
+    },
     {
       "title": "AWS IAM Access Key Created",
       "severity": "medium",
@@ -56,6 +90,138 @@
       "file": "sigma/cloud/cloud_aws_suspicious_disable_cloudtrail.yml"
     },
     {
+      "title": "Azure AD Sign-In from Impossible Travel Location",
+      "severity": "high",
+      "techniques": [
+        "T1078.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_azure_impossible_travel.yml"
+    },
+    {
+      "title": "Cloud Account Compromise",
+      "severity": "medium",
+      "techniques": [
+        "T1586.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_cloud_account_compromise.yml"
+    },
+    {
+      "title": "Cloud Admin Role Assigned",
+      "severity": "high",
+      "techniques": [
+        "T1098.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_cloud_admin_role_assigned.yml"
+    },
+    {
+      "title": "Cloud Instance Created",
+      "severity": "low",
+      "techniques": [
+        "T1578.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_cloud_instance_created.yml"
+    },
+    {
+      "title": "Cloud Instance Deleted",
+      "severity": "low",
+      "techniques": [
+        "T1578.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_cloud_instance_deleted.yml"
+    },
+    {
+      "title": "Compromise Accounts",
+      "severity": "medium",
+      "techniques": [
+        "T1586"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_compromise_accounts.yml"
+    },
+    {
+      "title": "Disable or Modify Cloud Logs",
+      "severity": "medium",
+      "techniques": [
+        "T1562.008"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_disable_or_modify_cloud_logs.yml"
+    },
+    {
+      "title": "Email Account Compromise",
+      "severity": "medium",
+      "techniques": [
+        "T1586.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_email_account_compromise.yml"
+    },
+    {
+      "title": "Gather Victim Host Information",
+      "severity": "medium",
+      "techniques": [
+        "T1592"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_gather_victim_host_information.yml"
+    },
+    {
+      "title": "Gather Victim Identity Information",
+      "severity": "medium",
+      "techniques": [
+        "T1589"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_gather_victim_identity_information.yml"
+    },
+    {
+      "title": "Gather Victim Network Information",
+      "severity": "medium",
+      "techniques": [
+        "T1590"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_gather_victim_network_information.yml"
+    },
+    {
+      "title": "Gather Victim Org Information",
+      "severity": "medium",
+      "techniques": [
+        "T1591"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_gather_victim_org_information.yml"
+    },
+    {
       "title": "GCP IAM Suspicious Role Grant (Owner / Admin)",
       "severity": "high",
       "techniques": [
@@ -67,94 +233,477 @@
       "file": "sigma/cloud/cloud_gcp_iam_suspicious_role_grant.yml"
     },
     {
+      "title": "GCP Service Account Key Created",
+      "severity": "medium",
+      "techniques": [
+        "T1098.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_gcp_service_account_key_created.yml"
+    },
+    {
+      "title": "GitHub Organization External Member Added",
+      "severity": "medium",
+      "techniques": [
+        "T1136.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_github_org_member_added_external.yml"
+    },
+    {
+      "title": "Modify Cloud Compute Infrastructure",
+      "severity": "medium",
+      "techniques": [
+        "T1578"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_modify_cloud_compute_infrastructure.yml"
+    },
+    {
+      "title": "Okta MFA Push Notification Spam (MFA Fatigue)",
+      "severity": "high",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_okta_mfa_fatigue.yml"
+    },
+    {
+      "title": "Phishing for Information",
+      "severity": "medium",
+      "techniques": [
+        "T1598"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_phishing_for_information.yml"
+    },
+    {
+      "title": "Search Closed Sources",
+      "severity": "medium",
+      "techniques": [
+        "T1597"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_search_closed_sources.yml"
+    },
+    {
+      "title": "Search Open Technical Databases",
+      "severity": "medium",
+      "techniques": [
+        "T1596"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_search_open_technical_databases.yml"
+    },
+    {
+      "title": "Search Open Websites/Domains",
+      "severity": "medium",
+      "techniques": [
+        "T1593"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_search_open_websites_domains.yml"
+    },
+    {
+      "title": "Search Victim-Owned Websites",
+      "severity": "medium",
+      "techniques": [
+        "T1594"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_search_victim_owned_websites.yml"
+    },
+    {
+      "title": "Social Media Account Compromise",
+      "severity": "medium",
+      "techniques": [
+        "T1586.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/cloud_social_media_account_compromise.yml"
+    },
+    {
       "title": "Suspicious Cloud Action AuthorizeSecurityGroupIngress",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_AuthorizeSecurityGroupIngress.yml"
     },
     {
       "title": "Suspicious Cloud Action CreateAccessKey",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_CreateAccessKey.yml"
     },
     {
       "title": "Suspicious Cloud Action CreateBucket",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_CreateBucket.yml"
     },
     {
       "title": "Suspicious Cloud Action CreateUser",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_CreateUser.yml"
     },
     {
       "title": "Suspicious Cloud Action DeleteAccessKey",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_DeleteAccessKey.yml"
     },
     {
       "title": "Suspicious Cloud Action DeleteBucket",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_DeleteBucket.yml"
     },
     {
       "title": "Suspicious Cloud Action DeleteUser",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_DeleteUser.yml"
     },
     {
       "title": "Suspicious Cloud Action RevokeSecurityGroupIngress",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_RevokeSecurityGroupIngress.yml"
     },
     {
       "title": "Suspicious Cloud Action RunInstances",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_RunInstances.yml"
     },
     {
       "title": "Suspicious Cloud Action StopInstances",
       "severity": "high",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 56.0,
+      "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/cloud/cloud_susp_StopInstances.yml"
+    },
+    {
+      "title": "Cloud API Token Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1550.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_api_token_abuse.yml"
+    },
+    {
+      "title": "Azure AD Illicit Consent Grant",
+      "severity": "critical",
+      "techniques": [
+        "T1528"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_azure_illicit_consent_grant.yml"
+    },
+    {
+      "title": "Azure Conditional Access Bypass Attempt",
+      "severity": "high",
+      "techniques": [
+        "T1556.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_conditional_access_bypass.yml"
+    },
+    {
+      "title": "Google Workspace OAuth Token Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1550.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_google_workspace_oauth_abuse.yml"
+    },
+    {
+      "title": "Identity Provider MFA Push Bombing",
+      "severity": "high",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_mfa_push_bombing.yml"
+    },
+    {
+      "title": "Okta Session Hijacking Indicators",
+      "severity": "high",
+      "techniques": [
+        "T1550.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_okta_session_hijacking.yml"
+    },
+    {
+      "title": "SAML Token Manipulation Indicators",
+      "severity": "critical",
+      "techniques": [
+        "T1606.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_saml_token_manipulation.yml"
+    },
+    {
+      "title": "Service Principal Credential Added",
+      "severity": "critical",
+      "techniques": [
+        "T1098.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/identity/cloud_service_principal_credential_added.yml"
+    },
+    {
+      "title": "Kubernetes Admission Webhook Tampering",
+      "severity": "high",
+      "techniques": [
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_admission_webhook_tampering.yml"
+    },
+    {
+      "title": "Kubernetes CAP_SYS_ADMIN Added",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_cap_sys_admin_added.yml"
+    },
+    {
+      "title": "Kubernetes Docker Socket Mount",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_docker_socket_mount.yml"
+    },
+    {
+      "title": "Kubernetes Sensitive hostPath Mount",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_hostpath_mount_abuse.yml"
+    },
+    {
+      "title": "Kubernetes Exec into Pod Anomaly",
+      "severity": "high",
+      "techniques": [
+        "T1059.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_kubectl_exec_anomaly.yml"
+    },
+    {
+      "title": "Kubernetes Privileged Pod Created",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_privileged_pod_creation.yml"
+    },
+    {
+      "title": "Kubernetes proc self exe Escape Command",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_proc_self_exe_escape.yml"
+    },
+    {
+      "title": "Kubernetes Service Account Token Exfiltration",
+      "severity": "high",
+      "techniques": [
+        "T1528"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/kubernetes/k8s_service_account_token_exfiltration.yml"
+    },
+    {
+      "title": "Access to Cloud Storage Buckets via CLI",
+      "severity": "low",
+      "techniques": [
+        "T1530"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/win_access_to_cloud_storage_buckets_via_cli.yml"
+    },
+    {
+      "title": "MFA Configuration Disabled or Modified",
+      "severity": "critical",
+      "techniques": [
+        "T1556.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/cloud/win_mfa_configuration_disabled_or_modified.yml"
+    },
+    {
+      "title": "Brute Force Followed by Successful Login",
+      "severity": "high",
+      "techniques": [
+        "T1110.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/correlations/brute_force_then_success.yml"
+    },
+    {
+      "title": "Lateral Movement - Multiple Hosts Accessed by Same User",
+      "severity": "high",
+      "techniques": [
+        "T1021"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/correlations/lateral_movement_spray.yml"
+    },
+    {
+      "title": "MFA Fatigue Attack - Multiple Push Denials",
+      "severity": "high",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/correlations/mfa_fatigue_correlation.yml"
+    },
+    {
+      "title": "Access to /etc/shadow or /etc/passwd for Credential Harvesting",
+      "severity": "high",
+      "techniques": [
+        "T1003.008"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_access_to__etc_shadow_or__etc_passwd_for_credential_har.yml"
+    },
+    {
+      "title": "Authentication Process Modification",
+      "severity": "high",
+      "techniques": [
+        "T1556"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_authentication_process_modification.yml"
     },
     {
       "title": "Base64 Decoding in Shell",
@@ -169,6 +718,28 @@
       "file": "sigma/linux/lnx_base64_decoding.yml"
     },
     {
+      "title": "Shell History File Tampering",
+      "severity": "high",
+      "techniques": [
+        "T1070.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_clear_command_history.yml"
+    },
+    {
+      "title": "Container Escape via Host Filesystem Access",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_container_escape_host_access.yml"
+    },
+    {
       "title": "New User Account Added",
       "severity": "medium",
       "techniques": [
@@ -180,6 +751,17 @@
       "file": "sigma/linux/lnx_new_user_added.yml"
     },
     {
+      "title": "Socket Filter / BPF Program Load",
+      "severity": "medium",
+      "techniques": [
+        "T1205.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_socket_filter___bpf_program_load.yml"
+    },
+    {
       "title": "SSH Authorized Keys Modification",
       "severity": "medium",
       "techniques": [
@@ -189,6 +771,17 @@
       "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_ssh_authorized_keys_modification.yml"
+    },
+    {
+      "title": "SSH Connection to Internal Host (Lateral Movement Indicator)",
+      "severity": "medium",
+      "techniques": [
+        "T1021.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_ssh_lateral_movement.yml"
     },
     {
       "title": "Sudoers File Modification",
@@ -204,180 +797,220 @@
     {
       "title": "Suspicious Usage of curl",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_curl.yml"
     },
     {
       "title": "Suspicious Usage of g++",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_g++.yml"
     },
     {
       "title": "Suspicious Usage of gcc",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_gcc.yml"
     },
     {
       "title": "Suspicious Usage of groupadd",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_groupadd.yml"
     },
     {
       "title": "Suspicious Usage of insmod",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_insmod.yml"
     },
     {
       "title": "Suspicious Usage of lsmod",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_lsmod.yml"
     },
     {
       "title": "Suspicious Usage of make",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_make.yml"
     },
     {
       "title": "Suspicious Usage of modprobe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_modprobe.yml"
     },
     {
       "title": "Suspicious Usage of nc",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_nc.yml"
     },
     {
       "title": "Suspicious Usage of ncat",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_ncat.yml"
     },
     {
       "title": "Suspicious Usage of netcat",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_netcat.yml"
     },
     {
       "title": "Suspicious Usage of passwd",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_passwd.yml"
     },
     {
       "title": "Suspicious Usage of perl",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_perl.yml"
     },
     {
       "title": "Suspicious Usage of python",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_python.yml"
     },
     {
       "title": "Suspicious Usage of rmmod",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_rmmod.yml"
     },
     {
       "title": "Suspicious Usage of ruby",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_ruby.yml"
     },
     {
       "title": "Suspicious Usage of useradd",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_useradd.yml"
     },
     {
       "title": "Suspicious Usage of usermod",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_usermod.yml"
     },
     {
       "title": "Suspicious Usage of visudo",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_visudo.yml"
     },
     {
       "title": "Suspicious Usage of wget",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/linux/lnx_susp_usage_wget.yml"
     },
@@ -404,6 +1037,17 @@
       "file": "sigma/linux/lnx_suspicious_curl_pipe_bash.yml"
     },
     {
+      "title": "Suspicious Kernel Module Load",
+      "severity": "critical",
+      "techniques": [
+        "T1547.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_suspicious_kernel_module_load.yml"
+    },
+    {
       "title": "Linux Suspicious Sudo Without TTY",
       "severity": "medium",
       "techniques": [
@@ -426,6 +1070,116 @@
       "file": "sigma/linux/lnx_suspicious_wget_curl_to_tmp.yml"
     },
     {
+      "title": "Web Application Exploit Indicators in Logs",
+      "severity": "high",
+      "techniques": [
+        "T1190"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/linux/lnx_web_application_exploit_indicators_in_logs.yml"
+    },
+    {
+      "title": "macOS Defaults Security Tampering",
+      "severity": "medium",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_defaults_security_tampering.yml"
+    },
+    {
+      "title": "macOS Gatekeeper Bypass",
+      "severity": "high",
+      "techniques": [
+        "T1553.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_gatekeeper_bypass.yml"
+    },
+    {
+      "title": "macOS Keychain Credential Access",
+      "severity": "high",
+      "techniques": [
+        "T1555.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_keychain_credential_access.yml"
+    },
+    {
+      "title": "macOS LaunchAgent Persistence",
+      "severity": "high",
+      "techniques": [
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_launch_agent_creation.yml"
+    },
+    {
+      "title": "macOS LaunchDaemon Persistence",
+      "severity": "critical",
+      "techniques": [
+        "T1543.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_launch_daemon_creation.yml"
+    },
+    {
+      "title": "macOS osascript Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1059.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_osascript_abuse.yml"
+    },
+    {
+      "title": "macOS TCC Database Modification",
+      "severity": "critical",
+      "techniques": [
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_tcc_database_modification.yml"
+    },
+    {
+      "title": "macOS XPC Service Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/macos/macos_xpc_service_abuse.yml"
+    },
+    {
+      "title": "Traffic Signaling - Port Knocking",
+      "severity": "low",
+      "techniques": [
+        "T1205"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/network/lnx_traffic_signaling___port_knocking.yml"
+    },
+    {
       "title": "Suspicious DNS Tunnel-Like Queries",
       "severity": "high",
       "techniques": [
@@ -436,6 +1190,17 @@
       "quality_score": 84.0,
       "platform": "sigma",
       "file": "sigma/network/net_dns_suspicious_tunnel.yml"
+    },
+    {
+      "title": "External Remote Services Login from Unusual Source",
+      "severity": "medium",
+      "techniques": [
+        "T1133"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/network/net_external_remote_services_anomalous.yml"
     },
     {
       "title": "Nmap Scanning Pattern",
@@ -449,11 +1214,24 @@
       "file": "sigma/network/net_nmap_scan_pattern.yml"
     },
     {
+      "title": "Browser Navigating to Newly Registered Domain",
+      "severity": "medium",
+      "techniques": [
+        "T1566.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/network/net_proxy_newly_registered_domain.yml"
+    },
+    {
       "title": "Suspicious DNS Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_dns.yml"
     },
@@ -471,83 +1249,456 @@
     {
       "title": "Suspicious FTP Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_ftp.yml"
     },
     {
       "title": "Suspicious HTTP Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_http.yml"
     },
     {
       "title": "Suspicious HTTPS Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_https.yml"
     },
     {
       "title": "Suspicious IMAP Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_imap.yml"
     },
     {
       "title": "Suspicious POP3 Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_pop3.yml"
     },
     {
       "title": "Suspicious SMTP Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_smtp.yml"
     },
     {
       "title": "Suspicious SNMP Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_snmp.yml"
     },
     {
       "title": "Suspicious SSH Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_ssh.yml"
     },
     {
       "title": "Suspicious TELNET Traffic",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/network/net_susp_telnet.yml"
+    },
+    {
+      "title": "Connection to Non-Standard Port",
+      "severity": "medium",
+      "techniques": [
+        "T1571"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/network/win_connection_to_non_standard_port.yml"
+    },
+    {
+      "title": "Exfiltration Over Alternative Protocol",
+      "severity": "low",
+      "techniques": [
+        "T1048"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/network/win_exfiltration_over_alternative_protocol.yml"
+    },
+    {
+      "title": "FTP Connection from Non-FTP Client",
+      "severity": "medium",
+      "techniques": [
+        "T1071.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/network/win_ftp_connection_from_non_ftp_client.yml"
+    },
+    {
+      "title": "Non-Application Layer Protocol Communication",
+      "severity": "medium",
+      "techniques": [
+        "T1095"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/network/win_non_application_layer_protocol_communication.yml"
+    },
+    {
+      "title": "Protocol Tunneling via SSH or Chisel",
+      "severity": "medium",
+      "techniques": [
+        "T1572"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/network/win_protocol_tunneling_via_ssh_or_chisel.yml"
+    },
+    {
+      "title": "Suspicious Web Protocol Communication",
+      "severity": "high",
+      "techniques": [
+        "T1071.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/network/win_suspicious_web_protocol_communication.yml"
+    },
+    {
+      "title": "Account Deletion or Disable",
+      "severity": "high",
+      "techniques": [
+        "T1531"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_account_deletion_or_disable.yml"
+    },
+    {
+      "title": "Account and Group Discovery via net.exe",
+      "severity": "low",
+      "techniques": [
+        "T1087",
+        "T1087.001",
+        "T1087.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_account_discovery_net.yml"
+    },
+    {
+      "title": "Suspicious Archive of Sensitive Directories",
+      "severity": "medium",
+      "techniques": [
+        "T1560.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_archive_sensitive_data.yml"
+    },
+    {
+      "title": "At Job Creation",
+      "severity": "medium",
+      "techniques": [
+        "T1053.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_at_job_creation.yml"
+    },
+    {
+      "title": "BITS Job Creation for Download",
+      "severity": "medium",
+      "techniques": [
+        "T1197"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_bits_job_creation_for_download.yml"
+    },
+    {
+      "title": "Failed Windows Login Attempt",
+      "severity": "informational",
+      "techniques": [
+        "T1110.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 68.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_brute_force_failed_login.yml"
+    },
+    {
+      "title": "Credential Dumping Tool Indicators",
+      "severity": "critical",
+      "techniques": [
+        "T1003",
+        "T1003.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_credential_dump_indicators.yml"
+    },
+    {
+      "title": "Credentials in Files - Config File Access",
+      "severity": "medium",
+      "techniques": [
+        "T1552.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_credentials_in_files___config_file_access.yml"
+    },
+    {
+      "title": "Data Exfiltration Over C2 Channel Indicators",
+      "severity": "medium",
+      "techniques": [
+        "T1041"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_data_exfiltration_over_c2_channel_indicators.yml"
+    },
+    {
+      "title": "Data Manipulation",
+      "severity": "medium",
+      "techniques": [
+        "T1565"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_data_manipulation.yml"
+    },
+    {
+      "title": "Denial of Service Indicators",
+      "severity": "critical",
+      "techniques": [
+        "T1499"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_denial_of_service_indicators.yml"
+    },
+    {
+      "title": "Windows Event Logging Disabled",
+      "severity": "high",
+      "techniques": [
+        "T1562.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_disable_event_logging.yml"
+    },
+    {
+      "title": "Potential DLL Search Order Hijacking",
+      "severity": "medium",
+      "techniques": [
+        "T1574.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_dll_search_order_hijack.yml"
+    },
+    {
+      "title": "DLL Side-Loading from Suspicious Directory",
+      "severity": "medium",
+      "techniques": [
+        "T1574"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_dll_side_loading_from_suspicious_directory.yml"
+    },
+    {
+      "title": "Domain Account Creation via Command Line",
+      "severity": "high",
+      "techniques": [
+        "T1136.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_domain_account_creation.yml"
+    },
+    {
+      "title": "Domain Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_domain_account_discovery.yml"
+    },
+    {
+      "title": "Data Exfiltration via Cloud Storage Tool",
+      "severity": "high",
+      "techniques": [
+        "T1567.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_exfil_cloud_storage_tool.yml"
+    },
+    {
+      "title": "File Decode/Deobfuscation via certutil or PowerShell",
+      "severity": "medium",
+      "techniques": [
+        "T1140"
+      ],
+      "fp_risk": 1,
+      "quality_score": 74.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_file_decode_deobfuscation_via_certutil_or_powershell.yml"
+    },
+    {
+      "title": "Firewall Rule Disabled or Modified",
+      "severity": "high",
+      "techniques": [
+        "T1562.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_firewall_rule_disabled_or_modified.yml"
+    },
+    {
+      "title": "Group Policy Object Modification via PowerShell or CLI",
+      "severity": "high",
+      "techniques": [
+        "T1484.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_group_policy_modification.yml"
+    },
+    {
+      "title": "Hidden File or Directory Creation",
+      "severity": "low",
+      "techniques": [
+        "T1564.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_hidden_file_or_directory_creation.yml"
+    },
+    {
+      "title": "Hosts File Modification",
+      "severity": "medium",
+      "techniques": [
+        "T1565.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_hosts_file_modification.yml"
+    },
+    {
+      "title": "Suspicious InstallUtil Execution (LOLBin)",
+      "severity": "high",
+      "techniques": [
+        "T1218.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_installutil_suspicious.yml"
+    },
+    {
+      "title": "Potential Keylogger Installation via SetWindowsHookEx",
+      "severity": "high",
+      "techniques": [
+        "T1056.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_keylogger_setwindowshookex.yml"
+    },
+    {
+      "title": "Local Account Authentication",
+      "severity": "low",
+      "techniques": [
+        "T1078.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_local_account_authentication.yml"
+    },
+    {
+      "title": "Local Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_local_account_discovery.yml"
     },
     {
       "title": "User Added to Local Administrators",
@@ -572,6 +1723,28 @@
       "file": "sigma/windows/win_lsass_dump_via_procdump.yml"
     },
     {
+      "title": "Masquerading - Executable in Suspicious Path",
+      "severity": "high",
+      "techniques": [
+        "T1036"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_masquerading___executable_in_suspicious_path.yml"
+    },
+    {
+      "title": "MFA Fatigue / Prompt Bombing",
+      "severity": "medium",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_mfa_fatigue___prompt_bombing.yml"
+    },
+    {
       "title": "Mimikatz Command Execution",
       "severity": "critical",
       "techniques": [
@@ -581,6 +1754,72 @@
       "quality_score": 84.0,
       "platform": "sigma",
       "file": "sigma/windows/win_mimikatz_command.yml"
+    },
+    {
+      "title": "Suspicious MSBuild Execution (LOLBin)",
+      "severity": "medium",
+      "techniques": [
+        "T1127.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_msbuild_suspicious_execution.yml"
+    },
+    {
+      "title": "Multi-hop Proxy via SSH Tunnel",
+      "severity": "medium",
+      "techniques": [
+        "T1090.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_multi_hop_proxy_via_ssh_tunnel.yml"
+    },
+    {
+      "title": "Multiple Failed Login Attempts",
+      "severity": "informational",
+      "techniques": [
+        "T1110"
+      ],
+      "fp_risk": 0,
+      "quality_score": 68.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_multiple_failed_login_attempts.yml"
+    },
+    {
+      "title": "New System Service Created",
+      "severity": "medium",
+      "techniques": [
+        "T1543"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_new_system_service_created.yml"
+    },
+    {
+      "title": "NTDS.dit Access or Copy Attempt",
+      "severity": "critical",
+      "techniques": [
+        "T1003.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_ntds_dit_access.yml"
+    },
+    {
+      "title": "Office Application Spawning Suspicious Child Process",
+      "severity": "high",
+      "techniques": [
+        "T1566.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_office_macro_spawn_process.yml"
     },
     {
       "title": "RDP Tunneling via Plink",
@@ -617,6 +1856,171 @@
       "file": "sigma/windows/win_powershell_suspicious_encoded_command.yml"
     },
     {
+      "title": "Process Hollowing Indicators",
+      "severity": "high",
+      "techniques": [
+        "T1055.012"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_process_hollowing_indicators.yml"
+    },
+    {
+      "title": "Suspicious CreateRemoteThread into System Process",
+      "severity": "high",
+      "techniques": [
+        "T1055"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_process_injection_createremotethread.yml"
+    },
+    {
+      "title": "Proxy Tool Execution",
+      "severity": "high",
+      "techniques": [
+        "T1090"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_proxy_tool_execution.yml"
+    },
+    {
+      "title": "Query Registry for System Information",
+      "severity": "low",
+      "techniques": [
+        "T1012"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_query_registry_for_system_information.yml"
+    },
+    {
+      "title": "Potential Ransomware Mass File Rename",
+      "severity": "critical",
+      "techniques": [
+        "T1486"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_ransomware_mass_file_rename.yml"
+    },
+    {
+      "title": "Registry Run Key Modification via Command Line",
+      "severity": "medium",
+      "techniques": [
+        "T1547.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_registry_run_key_modification_via_command_line.yml"
+    },
+    {
+      "title": "Regsvr32 Suspicious Network or Script Load",
+      "severity": "high",
+      "techniques": [
+        "T1218.010"
+      ],
+      "fp_risk": 1,
+      "quality_score": 78.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_regsvr32_suspicious_network_or_script_load.yml"
+    },
+    {
+      "title": "Remote Access Tool Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1219"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_remote_access_tool_execution.yml"
+    },
+    {
+      "title": "Rundll32 Suspicious Execution Pattern",
+      "severity": "high",
+      "techniques": [
+        "T1218.011"
+      ],
+      "fp_risk": 1,
+      "quality_score": 78.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_rundll32_suspicious_execution_pattern.yml"
+    },
+    {
+      "title": "SAM Registry Hive Dump via reg.exe",
+      "severity": "critical",
+      "techniques": [
+        "T1003.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_sam_registry_dump.yml"
+    },
+    {
+      "title": "Sandbox Evasion Check",
+      "severity": "low",
+      "techniques": [
+        "T1497"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_sandbox_evasion_check.yml"
+    },
+    {
+      "title": "Sandbox Evasion - System Hardware Checks",
+      "severity": "low",
+      "techniques": [
+        "T1497.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_sandbox_evasion_system_checks.yml"
+    },
+    {
+      "title": "Sandbox Evasion - Time-Based Checks",
+      "severity": "low",
+      "techniques": [
+        "T1497.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_sandbox_evasion_time_based.yml"
+    },
+    {
+      "title": "Sandbox Evasion - User Activity Checks",
+      "severity": "low",
+      "techniques": [
+        "T1497.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_sandbox_evasion_user_activity.yml"
+    },
+    {
+      "title": "Scheduled Data Transfer to External",
+      "severity": "medium",
+      "techniques": [
+        "T1029"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_scheduled_data_transfer_to_external.yml"
+    },
+    {
       "title": "Scheduled Task Creation",
       "severity": "medium",
       "techniques": [
@@ -626,6 +2030,17 @@
       "quality_score": 74.0,
       "platform": "sigma",
       "file": "sigma/windows/win_schtasks_create.yml"
+    },
+    {
+      "title": "Search for Credentials in Files",
+      "severity": "medium",
+      "techniques": [
+        "T1552"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_search_for_credentials_in_files.yml"
     },
     {
       "title": "Security Event Log Cleared",
@@ -639,6 +2054,61 @@
       "file": "sigma/windows/win_security_log_cleared.yml"
     },
     {
+      "title": "Security Support Provider DLL Registration",
+      "severity": "critical",
+      "techniques": [
+        "T1547.005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_security_support_provider_dll_registration.yml"
+    },
+    {
+      "title": "Security Tool Disabled or Killed",
+      "severity": "critical",
+      "techniques": [
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_security_tool_disabled_or_killed.yml"
+    },
+    {
+      "title": "Access to Sensitive Local Files",
+      "severity": "high",
+      "techniques": [
+        "T1005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_sensitive_file_access.yml"
+    },
+    {
+      "title": "Suspicious Service Execution via sc.exe",
+      "severity": "high",
+      "techniques": [
+        "T1569.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_service_execution_suspicious.yml"
+    },
+    {
+      "title": "Service Stop - Critical Services",
+      "severity": "high",
+      "techniques": [
+        "T1489"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_service_stop___critical_services.yml"
+    },
+    {
       "title": "Shadow Copies Deletion",
       "severity": "critical",
       "techniques": [
@@ -650,353 +2120,475 @@
       "file": "sigma/windows/win_shadow_copies_deletion.yml"
     },
     {
+      "title": "SMB/Windows Admin Share Access",
+      "severity": "low",
+      "techniques": [
+        "T1021.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_smb_windows_admin_share_access.yml"
+    },
+    {
+      "title": "Software Deployment Tool Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1072"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_software_deployment_tool_execution.yml"
+    },
+    {
+      "title": "Spearphishing Attachment",
+      "severity": "medium",
+      "techniques": [
+        "T1566.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_spearphishing_attachment.yml"
+    },
+    {
+      "title": "Spearphishing Link",
+      "severity": "medium",
+      "techniques": [
+        "T1566.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_spearphishing_link.yml"
+    },
+    {
       "title": "Suspicious Execution of at.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_at_exe.yml"
     },
     {
       "title": "Suspicious Execution of attrib.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_attrib_exe.yml"
     },
     {
       "title": "Suspicious Execution of bitsadmin.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_bitsadmin_exe.yml"
     },
     {
       "title": "Suspicious Execution of calc.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_calc_exe.yml"
     },
     {
       "title": "Suspicious Execution of certutil.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_certutil_exe.yml"
     },
     {
       "title": "Suspicious Execution of cipher.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_cipher_exe.yml"
     },
     {
       "title": "Suspicious Execution of cmd.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 1,
-      "quality_score": 50.0,
+      "quality_score": 74.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_cmd_exe.yml"
     },
     {
       "title": "Suspicious Execution of cmstp.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_cmstp_exe.yml"
     },
     {
       "title": "Suspicious Execution of csc.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_csc_exe.yml"
     },
     {
       "title": "Suspicious Execution of cscript.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_cscript_exe.yml"
     },
     {
       "title": "Suspicious Execution of fsutil.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_fsutil_exe.yml"
     },
     {
       "title": "Suspicious Execution of hh.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_hh_exe.yml"
     },
     {
       "title": "Suspicious Execution of installutil.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_installutil_exe.yml"
     },
     {
       "title": "Suspicious Execution of ipconfig.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_ipconfig_exe.yml"
     },
     {
       "title": "Suspicious Execution of jsc.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_jsc_exe.yml"
     },
     {
       "title": "Suspicious Execution of msbuild.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_msbuild_exe.yml"
     },
     {
       "title": "Suspicious Execution of mshta.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_mshta_exe.yml"
     },
     {
       "title": "Suspicious Execution of mspaint.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_mspaint_exe.yml"
     },
     {
       "title": "Suspicious Execution of net1.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_net1_exe.yml"
     },
     {
       "title": "Suspicious Execution of net.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_net_exe.yml"
     },
     {
       "title": "Suspicious Execution of notepad.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_notepad_exe.yml"
     },
     {
       "title": "Suspicious Execution of powershell.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 1,
-      "quality_score": 50.0,
+      "quality_score": 74.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_powershell_exe.yml"
     },
     {
       "title": "Suspicious Execution of quser.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_quser_exe.yml"
     },
     {
       "title": "Suspicious Execution of qwinsta.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_qwinsta_exe.yml"
     },
     {
       "title": "Suspicious Execution of regasm.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_regasm_exe.yml"
     },
     {
       "title": "Suspicious Execution of regsvcs.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_regsvcs_exe.yml"
     },
     {
       "title": "Suspicious Execution of regsvr32.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 1,
-      "quality_score": 50.0,
+      "quality_score": 74.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_regsvr32_exe.yml"
     },
     {
       "title": "Suspicious Execution of rundll32.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 1,
-      "quality_score": 50.0,
+      "quality_score": 74.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_rundll32_exe.yml"
     },
     {
       "title": "Suspicious Execution of sc.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_sc_exe.yml"
     },
     {
       "title": "Suspicious Execution of schtasks.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 1,
-      "quality_score": 50.0,
+      "quality_score": 74.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_schtasks_exe.yml"
     },
     {
       "title": "Suspicious Execution of systeminfo.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_systeminfo_exe.yml"
     },
     {
       "title": "Suspicious Execution of taskkill.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_taskkill_exe.yml"
     },
     {
       "title": "Suspicious Execution of tasklist.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_tasklist_exe.yml"
     },
     {
       "title": "Suspicious Execution of vbc.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_vbc_exe.yml"
     },
     {
       "title": "Suspicious Execution of vssadmin.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_vssadmin_exe.yml"
     },
     {
       "title": "Suspicious Execution of wevtutil.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_wevtutil_exe.yml"
     },
     {
       "title": "Suspicious Execution of whoami.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_whoami_exe.yml"
     },
     {
       "title": "Suspicious Execution of wmic.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 1,
-      "quality_score": 50.0,
+      "quality_score": 74.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_wmic_exe.yml"
     },
     {
       "title": "Suspicious Execution of wscript.exe",
       "severity": "medium",
-      "techniques": [],
+      "techniques": [
+        "T1059"
+      ],
       "fp_risk": 0,
-      "quality_score": 52.0,
+      "quality_score": 76.0,
       "platform": "sigma",
       "file": "sigma/windows/win_susp_exec_wscript_exe.yml"
     },
@@ -1010,6 +2602,17 @@
       "quality_score": 80.0,
       "platform": "sigma",
       "file": "sigma/windows/win_suspicious_certutil_download.yml"
+    },
+    {
+      "title": "Suspicious CMD Execution with Chained Commands",
+      "severity": "medium",
+      "techniques": [
+        "T1059.003"
+      ],
+      "fp_risk": 1,
+      "quality_score": 74.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_suspicious_cmd_execution_with_chained_commands.yml"
     },
     {
       "title": "Suspicious Comsvcs DLL MiniDump of LSASS",
@@ -1034,11 +2637,189 @@
       "file": "sigma/windows/win_suspicious_mshta_execution.yml"
     },
     {
+      "title": "Suspicious Python Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1059.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_suspicious_python_execution.yml"
+    },
+    {
+      "title": "Suspicious Registry Modification",
+      "severity": "medium",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_suspicious_registry_modification.yml"
+    },
+    {
+      "title": "Suspicious VBScript Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1059.005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_suspicious_vbscript_execution.yml"
+    },
+    {
+      "title": "Suspicious JavaScript Execution via WScript/CScript",
+      "severity": "high",
+      "techniques": [
+        "T1059.007"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_suspicious_wscript_js.yml"
+    },
+    {
+      "title": "System Information Discovery Commands",
+      "severity": "low",
+      "techniques": [
+        "T1082"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_system_info_discovery.yml"
+    },
+    {
+      "title": "System Network Configuration Discovery",
+      "severity": "low",
+      "techniques": [
+        "T1016"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_system_network_configuration_discovery.yml"
+    },
+    {
+      "title": "System Owner/User Discovery",
+      "severity": "low",
+      "techniques": [
+        "T1033"
+      ],
+      "fp_risk": 0,
+      "quality_score": 72.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_system_owner_user_discovery.yml"
+    },
+    {
+      "title": "System Services Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1569"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_system_services_execution.yml"
+    },
+    {
+      "title": "System Time Discovery",
+      "severity": "informational",
+      "techniques": [
+        "T1124"
+      ],
+      "fp_risk": 0,
+      "quality_score": 68.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_system_time_discovery.yml"
+    },
+    {
+      "title": "File Timestamp Modification (Timestomp)",
+      "severity": "high",
+      "techniques": [
+        "T1070.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_timestomp_file_time_modification.yml"
+    },
+    {
+      "title": "UAC Bypass via Fodhelper or EventViewer",
+      "severity": "high",
+      "techniques": [
+        "T1548.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_uac_bypass_via_fodhelper_or_eventviewer.yml"
+    },
+    {
+      "title": "User Added to Privileged Group",
+      "severity": "high",
+      "techniques": [
+        "T1098"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_user_added_to_privileged_group.yml"
+    },
+    {
+      "title": "Valid Account Login at Unusual Time",
+      "severity": "informational",
+      "techniques": [
+        "T1078"
+      ],
+      "fp_risk": 0,
+      "quality_score": 68.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_valid_account_login_at_unusual_time.yml"
+    },
+    {
+      "title": "Web Shell File Creation",
+      "severity": "critical",
+      "techniques": [
+        "T1505.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_web_shell_file_creation.yml"
+    },
+    {
+      "title": "Windows Service with Suspicious Binary Path",
+      "severity": "high",
+      "techniques": [
+        "T1543.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_windows_service_with_suspicious_binary_path.yml"
+    },
+    {
+      "title": "Process Creation via WMI (WmiPrvSE)",
+      "severity": "medium",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 1,
+      "quality_score": 74.0,
+      "platform": "sigma",
+      "file": "sigma/windows/win_wmi_process_creation.yml"
+    },
+    {
       "title": "Cloud Accounts",
       "severity": null,
-      "techniques": [],
+      "techniques": [
+        "T1078.004"
+      ],
       "fp_risk": 0,
-      "quality_score": 10.0,
+      "quality_score": 34.0,
       "platform": "elastic",
       "file": "elastic/endpoint/general/Cloud Accounts.ndjson"
     },
@@ -1111,9 +2892,11 @@
     {
       "title": "Defense-Evasion-Timestomp-Suspect",
       "severity": null,
-      "techniques": [],
+      "techniques": [
+        "T1070.006"
+      ],
       "fp_risk": 0,
-      "quality_score": 10.0,
+      "quality_score": 34.0,
       "platform": "elastic",
       "file": "elastic/endpoint/general/Defense-Evasion-Timestomp-Suspect.ndjson"
     },
@@ -1213,9 +2996,11 @@
     {
       "title": "IOCs (ip) to detect UNC3944 Targets SaaS Applications",
       "severity": null,
-      "techniques": [],
+      "techniques": [
+        "T1566"
+      ],
       "fp_risk": 0,
-      "quality_score": 10.0,
+      "quality_score": 34.0,
       "platform": "elastic",
       "file": "elastic/endpoint/general/IOCs (ip) to detect UNC3944 Targets SaaS Applications.ndjson"
     },
@@ -1320,10 +3105,11 @@
       "severity": null,
       "techniques": [
         "T1059.003",
-        "T1190"
+        "T1190",
+        "T1505.003"
       ],
       "fp_risk": 0,
-      "quality_score": 38.0,
+      "quality_score": 42.0,
       "platform": "elastic",
       "file": "elastic/endpoint/general/Potential SAP NetWeaver Webshell Creation.ndjson"
     },
@@ -1444,11 +3230,12 @@
       "title": "Suspicious Child Process of SAP NetWeaver - Linux",
       "severity": null,
       "techniques": [
+        "T1059",
         "T1059.003",
         "T1190"
       ],
       "fp_risk": 0,
-      "quality_score": 38.0,
+      "quality_score": 42.0,
       "platform": "elastic",
       "file": "elastic/endpoint/general/Suspicious Child Process of SAP NetWeaver - Linux.ndjson"
     },
@@ -1456,10 +3243,11 @@
       "title": "Suspicious Velociraptor Child Process",
       "severity": null,
       "techniques": [
+        "T1059",
         "T1219"
       ],
       "fp_risk": 0,
-      "quality_score": 34.0,
+      "quality_score": 38.0,
       "platform": "elastic",
       "file": "elastic/endpoint/general/Suspicious Velociraptor Child Process.ndjson"
     },
@@ -1576,13 +3364,109 @@
       "file": "elastic/endpoint/linux/lnx_suspicious_shell_meta.ndjson"
     },
     {
+      "title": "macOS Defaults Security Tampering",
+      "severity": "medium",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_defaults_security_tampering.ndjson"
+    },
+    {
+      "title": "macOS Gatekeeper Bypass",
+      "severity": "high",
+      "techniques": [
+        "T1553",
+        "T1553.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_gatekeeper_bypass.ndjson"
+    },
+    {
+      "title": "macOS Keychain Credential Access",
+      "severity": "high",
+      "techniques": [
+        "T1555",
+        "T1555.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_keychain_credential_access.ndjson"
+    },
+    {
+      "title": "macOS LaunchAgent Persistence",
+      "severity": "high",
+      "techniques": [
+        "T1543",
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_launch_agent_creation.ndjson"
+    },
+    {
+      "title": "macOS LaunchDaemon Persistence",
+      "severity": "critical",
+      "techniques": [
+        "T1543",
+        "T1543.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_launch_daemon_creation.ndjson"
+    },
+    {
+      "title": "macOS osascript Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1059",
+        "T1059.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_osascript_abuse.ndjson"
+    },
+    {
+      "title": "macOS TCC Database Modification",
+      "severity": "critical",
+      "techniques": [
+        "T1562",
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_tcc_database_modification.ndjson"
+    },
+    {
+      "title": "macOS XPC Service Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1543",
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "elastic",
+      "file": "elastic/endpoint/macos/macos_xpc_service_abuse.ndjson"
+    },
+    {
       "title": "net_dns_tunneling_entropy",
       "severity": null,
       "techniques": [
+        "T1048",
         "T1071.004"
       ],
       "fp_risk": 0,
-      "quality_score": 34.0,
+      "quality_score": 38.0,
       "platform": "elastic",
       "file": "elastic/endpoint/network/net_dns_tunneling_entropy.ndjson"
     },
@@ -1679,11 +3563,12 @@
       "title": "network_rules",
       "severity": null,
       "techniques": [
+        "T1048",
         "T1071",
         "T1071.004"
       ],
       "fp_risk": 0,
-      "quality_score": 38.0,
+      "quality_score": 42.0,
       "platform": "elastic",
       "file": "elastic/network/network_rules.ndjson"
     },
@@ -1743,6 +3628,101 @@
       "file": "splunk/linux/lnx_suspicious_wget_curl.spl"
     },
     {
+      "title": "macOS Defaults Security Tampering",
+      "severity": "medium",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_defaults_security_tampering.spl"
+    },
+    {
+      "title": "macOS Gatekeeper Bypass",
+      "severity": "high",
+      "techniques": [
+        "T1553",
+        "T1553.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_gatekeeper_bypass.spl"
+    },
+    {
+      "title": "macOS Keychain Credential Access",
+      "severity": "high",
+      "techniques": [
+        "T1555",
+        "T1555.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_keychain_credential_access.spl"
+    },
+    {
+      "title": "macOS LaunchAgent Persistence",
+      "severity": "high",
+      "techniques": [
+        "T1543",
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_launch_agent_creation.spl"
+    },
+    {
+      "title": "macOS LaunchDaemon Persistence",
+      "severity": "critical",
+      "techniques": [
+        "T1543",
+        "T1543.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_launch_daemon_creation.spl"
+    },
+    {
+      "title": "macOS osascript Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1059",
+        "T1059.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_osascript_abuse.spl"
+    },
+    {
+      "title": "macOS TCC Database Modification",
+      "severity": "critical",
+      "techniques": [
+        "T1562",
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_tcc_database_modification.spl"
+    },
+    {
+      "title": "macOS XPC Service Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1543",
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "splunk",
+      "file": "splunk/macos/macos_xpc_service_abuse.spl"
+    },
+    {
       "title": "net_dns_suspicious_tunnel",
       "severity": "high",
       "techniques": [
@@ -1776,6 +3756,287 @@
       "file": "splunk/network/net_suspicious_user_agent.spl"
     },
     {
+      "title": "Abuse Elevation Control Mechanism",
+      "severity": "medium",
+      "techniques": [
+        "T1548"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_abuse_elevation_control_mechanism.spl"
+    },
+    {
+      "title": "Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_account_discovery.spl"
+    },
+    {
+      "title": "Application Layer Protocol",
+      "severity": "medium",
+      "techniques": [
+        "T1071"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_application_layer_protocol.spl"
+    },
+    {
+      "title": "Archive Collected Data",
+      "severity": "medium",
+      "techniques": [
+        "T1560"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_archive_collected_data.spl"
+    },
+    {
+      "title": "Archive via Utility",
+      "severity": "medium",
+      "techniques": [
+        "T1560",
+        "T1560.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_archive_via_utility.spl"
+    },
+    {
+      "title": "Brute Force Followed by Successful Login",
+      "severity": "high",
+      "techniques": [
+        "T1110.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_brute_force_correlation.spl"
+    },
+    {
+      "title": "Cloud Account",
+      "severity": "medium",
+      "techniques": [
+        "T1136",
+        "T1136.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_cloud_account.spl"
+    },
+    {
+      "title": "Credentials In Files",
+      "severity": "medium",
+      "techniques": [
+        "T1552",
+        "T1552.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_credentials_in_files.spl"
+    },
+    {
+      "title": "Data Encrypted for Impact",
+      "severity": "medium",
+      "techniques": [
+        "T1486"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_data_encrypted_for_impact.spl"
+    },
+    {
+      "title": "Data Manipulation",
+      "severity": "medium",
+      "techniques": [
+        "T1565"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_data_manipulation.spl"
+    },
+    {
+      "title": "Disable or Modify Cloud Logs",
+      "severity": "medium",
+      "techniques": [
+        "T1562.008"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_disable_or_modify_cloud_logs.spl"
+    },
+    {
+      "title": "Domain Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_domain_account_discovery.spl"
+    },
+    {
+      "title": "Exfiltration Over Alternative Protocol",
+      "severity": "medium",
+      "techniques": [
+        "T1048"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_exfiltration_over_alternative_protocol.spl"
+    },
+    {
+      "title": "Exfiltration Over C2 Channel",
+      "severity": "medium",
+      "techniques": [
+        "T1041"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_exfiltration_over_c2_channel.spl"
+    },
+    {
+      "title": "External Remote Services",
+      "severity": "medium",
+      "techniques": [
+        "T1133"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_external_remote_services.spl"
+    },
+    {
+      "title": "Impair Defenses",
+      "severity": "medium",
+      "techniques": [
+        "T1562"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_impair_defenses.spl"
+    },
+    {
+      "title": "Indicator Removal",
+      "severity": "medium",
+      "techniques": [
+        "T1070"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_indicator_removal.spl"
+    },
+    {
+      "title": "Input Capture",
+      "severity": "medium",
+      "techniques": [
+        "T1056"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_input_capture.spl"
+    },
+    {
+      "title": "InstallUtil",
+      "severity": "medium",
+      "techniques": [
+        "T1218",
+        "T1218.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_installutil.spl"
+    },
+    {
+      "title": "Keylogging",
+      "severity": "medium",
+      "techniques": [
+        "T1056",
+        "T1056.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_keylogging.spl"
+    },
+    {
+      "title": "Local Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_local_account_discovery.spl"
+    },
+    {
+      "title": "MFA Fatigue / Prompt Bombing",
+      "severity": "medium",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_mfa_fatigue___prompt_bombing.spl"
+    },
+    {
+      "title": "Modify Cloud Compute Infrastructure",
+      "severity": "medium",
+      "techniques": [
+        "T1578"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_modify_cloud_compute_infrastructure.spl"
+    },
+    {
+      "title": "MSBuild",
+      "severity": "medium",
+      "techniques": [
+        "T1127",
+        "T1127.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_msbuild.spl"
+    },
+    {
+      "title": "Non-Application Layer Protocol",
+      "severity": "medium",
+      "techniques": [
+        "T1095"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_non_application_layer_protocol.spl"
+    },
+    {
       "title": "win_powershell_suspicious_encoded_command",
       "severity": "high",
       "techniques": [
@@ -1788,6 +4049,85 @@
       "file": "splunk/windows/win_powershell_suspicious_encoded_command.spl"
     },
     {
+      "title": "Process Hollowing",
+      "severity": "medium",
+      "techniques": [
+        "T1055",
+        "T1055.012"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_process_hollowing.spl"
+    },
+    {
+      "title": "Process Injection",
+      "severity": "medium",
+      "techniques": [
+        "T1055"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_process_injection.spl"
+    },
+    {
+      "title": "Python",
+      "severity": "medium",
+      "techniques": [
+        "T1059",
+        "T1059.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_python.spl"
+    },
+    {
+      "title": "Remote Access Software",
+      "severity": "medium",
+      "techniques": [
+        "T1219"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_remote_access_software.spl"
+    },
+    {
+      "title": "Scheduled Task/Job",
+      "severity": "medium",
+      "techniques": [
+        "T1053"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_scheduled_task_job.spl"
+    },
+    {
+      "title": "Scheduled Transfer",
+      "severity": "medium",
+      "techniques": [
+        "T1029"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_scheduled_transfer.spl"
+    },
+    {
+      "title": "Server Software Component",
+      "severity": "medium",
+      "techniques": [
+        "T1505"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_server_software_component.spl"
+    },
+    {
       "title": "win_shadow_copies_deletion",
       "severity": "critical",
       "techniques": [
@@ -1797,6 +4137,40 @@
       "quality_score": 69.0,
       "platform": "splunk",
       "file": "splunk/windows/win_shadow_copies_deletion.spl"
+    },
+    {
+      "title": "Socket Filters",
+      "severity": "medium",
+      "techniques": [
+        "T1205",
+        "T1205.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_socket_filters.spl"
+    },
+    {
+      "title": "Spearphishing Attachment",
+      "severity": "medium",
+      "techniques": [
+        "T1566.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_spearphishing_attachment.spl"
+    },
+    {
+      "title": "Spearphishing Link",
+      "severity": "medium",
+      "techniques": [
+        "T1566.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_spearphishing_link.spl"
     },
     {
       "title": "win_suspicious_attrib_hidden",
@@ -1885,6 +4259,153 @@
       "quality_score": 65.0,
       "platform": "splunk",
       "file": "splunk/windows/win_suspicious_whoami.spl"
+    },
+    {
+      "title": "System Checks",
+      "severity": "medium",
+      "techniques": [
+        "T1497",
+        "T1497.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_system_checks.spl"
+    },
+    {
+      "title": "System Information Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1082"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_system_information_discovery.spl"
+    },
+    {
+      "title": "System Network Configuration Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1016"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_system_network_configuration_discovery.spl"
+    },
+    {
+      "title": "System Services Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1569"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_system_services_execution.spl"
+    },
+    {
+      "title": "System Time Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1124"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_system_time_discovery.spl"
+    },
+    {
+      "title": "Time Based Evasion",
+      "severity": "medium",
+      "techniques": [
+        "T1497",
+        "T1497.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_time_based_evasion.spl"
+    },
+    {
+      "title": "Timestomp",
+      "severity": "medium",
+      "techniques": [
+        "T1070",
+        "T1070.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_timestomp.spl"
+    },
+    {
+      "title": "Traffic Signaling",
+      "severity": "medium",
+      "techniques": [
+        "T1205"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_traffic_signaling.spl"
+    },
+    {
+      "title": "Trusted Developer Utilities Proxy Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1127"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_trusted_developer_utilities_proxy_execution.spl"
+    },
+    {
+      "title": "Unsecured Credentials",
+      "severity": "medium",
+      "techniques": [
+        "T1552"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_unsecured_credentials.spl"
+    },
+    {
+      "title": "User Activity Based Checks",
+      "severity": "medium",
+      "techniques": [
+        "T1497",
+        "T1497.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_user_activity_based_checks.spl"
+    },
+    {
+      "title": "Virtualization/Sandbox Evasion",
+      "severity": "medium",
+      "techniques": [
+        "T1497"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_virtualization_sandbox_evasion.spl"
+    },
+    {
+      "title": "Windows Management Instrumentation",
+      "severity": "medium",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "splunk",
+      "file": "splunk/windows/win_windows_management_instrumentation.spl"
     },
     {
       "title": "Proc Exec Cmd",
@@ -3011,6 +5532,729 @@
       "file": "microsoft-sentinel/kql_100_misc_cloud_suspicious_api.kql"
     },
     {
+      "title": "System Network Configuration Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1016"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_104_system_network_configuration_discovery.kql"
+    },
+    {
+      "title": "Scheduled Transfer",
+      "severity": "medium",
+      "techniques": [
+        "T1029"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_105_scheduled_transfer.kql"
+    },
+    {
+      "title": "Exfiltration Over C2 Channel",
+      "severity": "medium",
+      "techniques": [
+        "T1041"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_106_exfiltration_over_c2_channel.kql"
+    },
+    {
+      "title": "Windows Management Instrumentation",
+      "severity": "medium",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_107_windows_management_instrumentation.kql"
+    },
+    {
+      "title": "Exfiltration Over Alternative Protocol",
+      "severity": "medium",
+      "techniques": [
+        "T1048"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_108_exfiltration_over_alternative_protocol.kql"
+    },
+    {
+      "title": "Scheduled Task/Job",
+      "severity": "medium",
+      "techniques": [
+        "T1053"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_109_scheduled_task_job.kql"
+    },
+    {
+      "title": "Process Injection",
+      "severity": "medium",
+      "techniques": [
+        "T1055"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_110_process_injection.kql"
+    },
+    {
+      "title": "Process Hollowing",
+      "severity": "medium",
+      "techniques": [
+        "T1055",
+        "T1055.012"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_111_process_hollowing.kql"
+    },
+    {
+      "title": "Input Capture",
+      "severity": "medium",
+      "techniques": [
+        "T1056"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_112_input_capture.kql"
+    },
+    {
+      "title": "Keylogging",
+      "severity": "medium",
+      "techniques": [
+        "T1056",
+        "T1056.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_113_keylogging.kql"
+    },
+    {
+      "title": "Python",
+      "severity": "medium",
+      "techniques": [
+        "T1059",
+        "T1059.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_114_python.kql"
+    },
+    {
+      "title": "Indicator Removal",
+      "severity": "medium",
+      "techniques": [
+        "T1070"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_115_indicator_removal.kql"
+    },
+    {
+      "title": "Timestomp",
+      "severity": "medium",
+      "techniques": [
+        "T1070",
+        "T1070.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_116_timestomp.kql"
+    },
+    {
+      "title": "Application Layer Protocol",
+      "severity": "medium",
+      "techniques": [
+        "T1071"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_117_application_layer_protocol.kql"
+    },
+    {
+      "title": "System Information Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1082"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_118_system_information_discovery.kql"
+    },
+    {
+      "title": "Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_119_account_discovery.kql"
+    },
+    {
+      "title": "Non-Application Layer Protocol",
+      "severity": "medium",
+      "techniques": [
+        "T1095"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_120_non_application_layer_protocol.kql"
+    },
+    {
+      "title": "System Time Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1124"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_121_system_time_discovery.kql"
+    },
+    {
+      "title": "Trusted Developer Utilities Proxy Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1127"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_122_trusted_developer_utilities_proxy_execut.kql"
+    },
+    {
+      "title": "MSBuild",
+      "severity": "medium",
+      "techniques": [
+        "T1127",
+        "T1127.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_123_msbuild.kql"
+    },
+    {
+      "title": "External Remote Services",
+      "severity": "medium",
+      "techniques": [
+        "T1133"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_124_external_remote_services.kql"
+    },
+    {
+      "title": "Cloud Account",
+      "severity": "medium",
+      "techniques": [
+        "T1136",
+        "T1136.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_125_cloud_account.kql"
+    },
+    {
+      "title": "Traffic Signaling",
+      "severity": "medium",
+      "techniques": [
+        "T1205"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_126_traffic_signaling.kql"
+    },
+    {
+      "title": "Socket Filters",
+      "severity": "medium",
+      "techniques": [
+        "T1205",
+        "T1205.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_127_socket_filters.kql"
+    },
+    {
+      "title": "InstallUtil",
+      "severity": "medium",
+      "techniques": [
+        "T1218",
+        "T1218.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_128_installutil.kql"
+    },
+    {
+      "title": "Remote Access Software",
+      "severity": "medium",
+      "techniques": [
+        "T1219"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_129_remote_access_software.kql"
+    },
+    {
+      "title": "Data Encrypted for Impact",
+      "severity": "medium",
+      "techniques": [
+        "T1486"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_130_data_encrypted_for_impact.kql"
+    },
+    {
+      "title": "Virtualization/Sandbox Evasion",
+      "severity": "medium",
+      "techniques": [
+        "T1497"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_131_virtualization_sandbox_evasion.kql"
+    },
+    {
+      "title": "System Checks",
+      "severity": "medium",
+      "techniques": [
+        "T1497",
+        "T1497.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_132_system_checks.kql"
+    },
+    {
+      "title": "User Activity Based Checks",
+      "severity": "medium",
+      "techniques": [
+        "T1497",
+        "T1497.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_133_user_activity_based_checks.kql"
+    },
+    {
+      "title": "Time Based Evasion",
+      "severity": "medium",
+      "techniques": [
+        "T1497",
+        "T1497.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_134_time_based_evasion.kql"
+    },
+    {
+      "title": "Server Software Component",
+      "severity": "medium",
+      "techniques": [
+        "T1505"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_135_server_software_component.kql"
+    },
+    {
+      "title": "Abuse Elevation Control Mechanism",
+      "severity": "medium",
+      "techniques": [
+        "T1548"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_136_abuse_elevation_control_mechanism.kql"
+    },
+    {
+      "title": "Unsecured Credentials",
+      "severity": "medium",
+      "techniques": [
+        "T1552"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_137_unsecured_credentials.kql"
+    },
+    {
+      "title": "Credentials In Files",
+      "severity": "medium",
+      "techniques": [
+        "T1552",
+        "T1552.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_138_credentials_in_files.kql"
+    },
+    {
+      "title": "Archive Collected Data",
+      "severity": "medium",
+      "techniques": [
+        "T1560"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_139_archive_collected_data.kql"
+    },
+    {
+      "title": "Archive via Utility",
+      "severity": "medium",
+      "techniques": [
+        "T1560",
+        "T1560.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_140_archive_via_utility.kql"
+    },
+    {
+      "title": "Impair Defenses",
+      "severity": "medium",
+      "techniques": [
+        "T1562"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_141_impair_defenses.kql"
+    },
+    {
+      "title": "Local Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_142_local_account_discovery.kql"
+    },
+    {
+      "title": "Domain Account Discovery",
+      "severity": "medium",
+      "techniques": [
+        "T1087.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_143_domain_account_discovery.kql"
+    },
+    {
+      "title": "Disable or Modify Cloud Logs",
+      "severity": "medium",
+      "techniques": [
+        "T1562.008"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_144_disable_or_modify_cloud_logs.kql"
+    },
+    {
+      "title": "Data Manipulation",
+      "severity": "medium",
+      "techniques": [
+        "T1565"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_145_data_manipulation.kql"
+    },
+    {
+      "title": "Spearphishing Attachment",
+      "severity": "medium",
+      "techniques": [
+        "T1566.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_146_spearphishing_attachment.kql"
+    },
+    {
+      "title": "Spearphishing Link",
+      "severity": "medium",
+      "techniques": [
+        "T1566.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_147_spearphishing_link.kql"
+    },
+    {
+      "title": "System Services Execution",
+      "severity": "medium",
+      "techniques": [
+        "T1569"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_148_system_services_execution.kql"
+    },
+    {
+      "title": "Modify Cloud Compute Infrastructure",
+      "severity": "medium",
+      "techniques": [
+        "T1578"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_149_modify_cloud_compute_infrastructure.kql"
+    },
+    {
+      "title": "MFA Fatigue / Prompt Bombing",
+      "severity": "medium",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_150_mfa_fatigue___prompt_bombing.kql"
+    },
+    {
+      "title": "Okta Session Hijacking Indicators",
+      "severity": "high",
+      "techniques": [
+        "T1550",
+        "T1550.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_151_cloud_okta_session_hijacking.kql"
+    },
+    {
+      "title": "Azure AD Illicit Consent Grant",
+      "severity": "critical",
+      "techniques": [
+        "T1528"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_152_cloud_azure_illicit_consent_grant.kql"
+    },
+    {
+      "title": "Google Workspace OAuth Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1550",
+        "T1550.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_153_cloud_google_oauth_abuse.kql"
+    },
+    {
+      "title": "MFA Push Bombing",
+      "severity": "high",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_154_cloud_mfa_push_bombing.kql"
+    },
+    {
+      "title": "Conditional Access Bypass Attempt",
+      "severity": "high",
+      "techniques": [
+        "T1556",
+        "T1556.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_155_cloud_conditional_access_bypass.kql"
+    },
+    {
+      "title": "Service Principal Credential Added",
+      "severity": "critical",
+      "techniques": [
+        "T1098",
+        "T1098.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_156_cloud_service_principal_credential_added.kql"
+    },
+    {
+      "title": "Cloud API Token Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1550",
+        "T1550.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_157_cloud_api_token_abuse.kql"
+    },
+    {
+      "title": "SAML Token Manipulation Indicators",
+      "severity": "critical",
+      "techniques": [
+        "T1606",
+        "T1606.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_158_cloud_saml_token_manipulation.kql"
+    },
+    {
+      "title": "macOS LaunchAgent Persistence",
+      "severity": "high",
+      "techniques": [
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_159_macos_launch_agent_creation.kql"
+    },
+    {
+      "title": "macOS LaunchDaemon Persistence",
+      "severity": "high",
+      "techniques": [
+        "T1543.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_160_macos_launch_daemon_creation.kql"
+    },
+    {
+      "title": "macOS GateKeeper Bypass via xattr",
+      "severity": "high",
+      "techniques": [
+        "T1553.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_161_macos_gatekeeper_bypass.kql"
+    },
+    {
+      "title": "macOS TCC Database Modification",
+      "severity": "high",
+      "techniques": [
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_162_macos_tcc_database_modification.kql"
+    },
+    {
+      "title": "macOS osascript Abuse",
+      "severity": "medium",
+      "techniques": [
+        "T1059.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_163_macos_osascript_abuse.kql"
+    },
+    {
+      "title": "macOS Defaults Security Tampering",
+      "severity": "medium",
+      "techniques": [
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_164_macos_defaults_security_tampering.kql"
+    },
+    {
+      "title": "macOS Keychain Credential Access",
+      "severity": "high",
+      "techniques": [
+        "T1555.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_165_macos_keychain_credential_access.kql"
+    },
+    {
+      "title": "macOS XPC Service Exploitation",
+      "severity": "medium",
+      "techniques": [
+        "T1218"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_166_macos_xpc_service_abuse.kql"
+    },
+    {
+      "title": "Brute Force Followed by Successful Login",
+      "severity": "high",
+      "techniques": [
+        "T1110.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "microsoft-sentinel",
+      "file": "microsoft-sentinel/kql_correlation_brute_force.kql"
+    },
+    {
       "title": "kql_endpoint_win_powershell_suspicious_encoded_command",
       "severity": "low",
       "techniques": [
@@ -3035,6 +6279,17 @@
       "file": "microsoft-sentinel/kql_net_dns_suspicious_tunnel.kql"
     },
     {
+      "title": "Abuse Elevation Control Mechanism (T1548)",
+      "severity": "medium",
+      "techniques": [
+        "T1548"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/abuse_elevation_control_mechanism.xml"
+    },
+    {
       "title": "Detects user account creation.",
       "severity": "medium",
       "techniques": [
@@ -3044,6 +6299,17 @@
       "quality_score": 76.0,
       "platform": "wazuh",
       "file": "wazuh/rules/account_creation.xml"
+    },
+    {
+      "title": "Account Discovery (T1087)",
+      "severity": "medium",
+      "techniques": [
+        "T1087"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/account_discovery.xml"
     },
     {
       "title": "Detects Apache error log entry.",
@@ -3827,6 +7093,39 @@
       "file": "wazuh/rules/app_redis_unauthorized_access.xml"
     },
     {
+      "title": "Application Layer Protocol (T1071)",
+      "severity": "medium",
+      "techniques": [
+        "T1071"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/application_layer_protocol.xml"
+    },
+    {
+      "title": "Archive Collected Data (T1560)",
+      "severity": "medium",
+      "techniques": [
+        "T1560"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/archive_collected_data.xml"
+    },
+    {
+      "title": "Archive via Utility (T1560.001)",
+      "severity": "medium",
+      "techniques": [
+        "T1560.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/archive_via_utility.xml"
+    },
+    {
       "title": "Detects creation of IAM user.",
       "severity": "medium",
       "techniques": [
@@ -3871,6 +7170,74 @@
       "file": "wazuh/rules/clear_linux_history.xml"
     },
     {
+      "title": "Cloud Account (T1136.003)",
+      "severity": "medium",
+      "techniques": [
+        "T1136.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/cloud_account.xml"
+    },
+    {
+      "title": "Azure AD high-risk illicit consent grant detected.",
+      "severity": "critical",
+      "techniques": [
+        "T1528"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/cloud_azure_illicit_consent_grant.xml"
+    },
+    {
+      "title": "Identity provider MFA push bombing detected.",
+      "severity": "high",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/cloud_mfa_push_bombing.xml"
+    },
+    {
+      "title": "Anomalous SAML token issuer detected.",
+      "severity": "critical",
+      "techniques": [
+        "T1606",
+        "T1606.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/cloud_saml_token_manipulation.xml"
+    },
+    {
+      "title": "Service principal credential added.",
+      "severity": "critical",
+      "techniques": [
+        "T1098",
+        "T1098.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/cloud_service_principal_credential_added.xml"
+    },
+    {
+      "title": "Credentials In Files (T1552.001)",
+      "severity": "medium",
+      "techniques": [
+        "T1552.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/credentials_in_files.xml"
+    },
+    {
       "title": "Detects modification of cron jobs.",
       "severity": "medium",
       "techniques": [
@@ -3882,6 +7249,28 @@
       "file": "wazuh/rules/cron_job_modification.xml"
     },
     {
+      "title": "Data Encrypted for Impact (T1486)",
+      "severity": "medium",
+      "techniques": [
+        "T1486"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/data_encrypted_for_impact.xml"
+    },
+    {
+      "title": "Data Manipulation (T1565)",
+      "severity": "medium",
+      "techniques": [
+        "T1565"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/data_manipulation.xml"
+    },
+    {
       "title": "Detects directory traversal attempts.",
       "severity": "high",
       "techniques": [
@@ -3891,6 +7280,61 @@
       "quality_score": 80.0,
       "platform": "wazuh",
       "file": "wazuh/rules/directory_traversal.xml"
+    },
+    {
+      "title": "Disable or Modify Cloud Logs (T1562.008)",
+      "severity": "medium",
+      "techniques": [
+        "T1562.008"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/disable_or_modify_cloud_logs.xml"
+    },
+    {
+      "title": "Domain Account Discovery (T1087.002)",
+      "severity": "medium",
+      "techniques": [
+        "T1087.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/domain_account_discovery.xml"
+    },
+    {
+      "title": "Exfiltration Over Alternative Protocol (T1048)",
+      "severity": "medium",
+      "techniques": [
+        "T1048"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/exfiltration_over_alternative_protocol.xml"
+    },
+    {
+      "title": "Exfiltration Over C2 Channel (T1041)",
+      "severity": "medium",
+      "techniques": [
+        "T1041"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/exfiltration_over_c2_channel.xml"
+    },
+    {
+      "title": "External Remote Services (T1133)",
+      "severity": "medium",
+      "techniques": [
+        "T1133"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/external_remote_services.xml"
     },
     {
       "title": "Detects granting of IAM role.",
@@ -3915,6 +7359,95 @@
       "file": "wazuh/rules/group_modification.xml"
     },
     {
+      "title": "Impair Defenses (T1562)",
+      "severity": "medium",
+      "techniques": [
+        "T1562"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/impair_defenses.xml"
+    },
+    {
+      "title": "Indicator Removal (T1070)",
+      "severity": "medium",
+      "techniques": [
+        "T1070"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/indicator_removal.xml"
+    },
+    {
+      "title": "Input Capture (T1056)",
+      "severity": "medium",
+      "techniques": [
+        "T1056"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/input_capture.xml"
+    },
+    {
+      "title": "InstallUtil (T1218.004)",
+      "severity": "medium",
+      "techniques": [
+        "T1218.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/installutil.xml"
+    },
+    {
+      "title": "Kubernetes admission webhook configuration modified.",
+      "severity": "critical",
+      "techniques": [
+        "T1562",
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 88.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/k8s_admission_webhook_tampering.xml"
+    },
+    {
+      "title": "Kubernetes sensitive hostPath mount detected.",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/k8s_hostpath_mount_abuse.xml"
+    },
+    {
+      "title": "Kubernetes privileged pod creation detected.",
+      "severity": "critical",
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/k8s_privileged_pod_creation.xml"
+    },
+    {
+      "title": "Kubernetes service account token secret accessed.",
+      "severity": "high",
+      "techniques": [
+        "T1528"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/k8s_service_account_token_access.xml"
+    },
+    {
       "title": "Detects kernel module loading.",
       "severity": "critical",
       "techniques": [
@@ -3924,6 +7457,17 @@
       "quality_score": 84.0,
       "platform": "wazuh",
       "file": "wazuh/rules/kernel_module_loading.xml"
+    },
+    {
+      "title": "Keylogging (T1056.001)",
+      "severity": "medium",
+      "techniques": [
+        "T1056.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/keylogging.xml"
     },
     {
       "title": "Package installation via apt-get",
@@ -4041,6 +7585,116 @@
       "file": "wazuh/rules/lnx_yum_install.xml"
     },
     {
+      "title": "Local Account Discovery (T1087.001)",
+      "severity": "medium",
+      "techniques": [
+        "T1087.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/local_account_discovery.xml"
+    },
+    {
+      "title": "macOS security settings tampered: $(audit.process.path) $(audit.process.arguments).",
+      "severity": "medium",
+      "techniques": [
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_defaults_security_tampering.xml"
+    },
+    {
+      "title": "macOS GateKeeper bypass detected: $(audit.process.path) $(audit.process.arguments).",
+      "severity": "medium",
+      "techniques": [
+        "T1553.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_gatekeeper_bypass.xml"
+    },
+    {
+      "title": "macOS Keychain access attempt: $(audit.process.path) $(audit.process.arguments).",
+      "severity": "high",
+      "techniques": [
+        "T1555.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_keychain_credential_access.xml"
+    },
+    {
+      "title": "macOS LaunchAgent plist creation detected: $(audit.file.path).",
+      "severity": "medium",
+      "techniques": [
+        "T1543.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_launchagent_persistence.xml"
+    },
+    {
+      "title": "macOS LaunchDaemon plist creation detected: $(audit.file.path).",
+      "severity": "medium",
+      "techniques": [
+        "T1543.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_launchdaemon_persistence.xml"
+    },
+    {
+      "title": "Suspicious osascript execution: $(audit.process.path) $(audit.process.arguments).",
+      "severity": "medium",
+      "techniques": [
+        "T1059.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_osascript_abuse.xml"
+    },
+    {
+      "title": "macOS TCC database modified: $(audit.process.path) $(audit.process.arguments).",
+      "severity": "high",
+      "techniques": [
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_tcc_database_modification.xml"
+    },
+    {
+      "title": "Suspicious XPC interaction spawning shell: $(audit.process.path) $(audit.process.arguments).",
+      "severity": "medium",
+      "techniques": [
+        "T1218"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/macos_xpc_service_abuse.xml"
+    },
+    {
+      "title": "MFA Fatigue / Prompt Bombing (T1621)",
+      "severity": "medium",
+      "techniques": [
+        "T1621"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/mfa_fatigue___prompt_bombing.xml"
+    },
+    {
       "title": "Detects Mimikatz usage.",
       "severity": "critical",
       "techniques": [
@@ -4050,6 +7704,28 @@
       "quality_score": 84.0,
       "platform": "wazuh",
       "file": "wazuh/rules/mimikatz_usage.xml"
+    },
+    {
+      "title": "Modify Cloud Compute Infrastructure (T1578)",
+      "severity": "medium",
+      "techniques": [
+        "T1578"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/modify_cloud_compute_infrastructure.xml"
+    },
+    {
+      "title": "MSBuild (T1127.001)",
+      "severity": "medium",
+      "techniques": [
+        "T1127.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/msbuild.xml"
     },
     {
       "title": "Possible DNS tunneling: TXT query with long base64/hex-like subdomain",
@@ -4198,6 +7874,17 @@
       "file": "wazuh/rules/nmap_scan_detected.xml"
     },
     {
+      "title": "Non-Application Layer Protocol (T1095)",
+      "severity": "medium",
+      "techniques": [
+        "T1095"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/non_application_layer_protocol.xml"
+    },
+    {
       "title": "Detects PHP code injection.",
       "severity": "critical",
       "techniques": [
@@ -4220,6 +7907,28 @@
       "file": "wazuh/rules/powershell_encoded_command.xml"
     },
     {
+      "title": "Process Hollowing (T1055.012)",
+      "severity": "medium",
+      "techniques": [
+        "T1055.012"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/process_hollowing.xml"
+    },
+    {
+      "title": "Process Injection (T1055)",
+      "severity": "medium",
+      "techniques": [
+        "T1055"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/process_injection.xml"
+    },
+    {
       "title": "Detects PsExec service execution.",
       "severity": "critical",
       "techniques": [
@@ -4229,6 +7938,17 @@
       "quality_score": 84.0,
       "platform": "wazuh",
       "file": "wazuh/rules/psexec_execution.xml"
+    },
+    {
+      "title": "Python (T1059.006)",
+      "severity": "medium",
+      "techniques": [
+        "T1059.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/python.xml"
     },
     {
       "title": "Detects RDP brute force attempts.",
@@ -4242,6 +7962,39 @@
       "file": "wazuh/rules/rdp_brute_force.xml"
     },
     {
+      "title": "Remote Access Software (T1219)",
+      "severity": "medium",
+      "techniques": [
+        "T1219"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/remote_access_software.xml"
+    },
+    {
+      "title": "Scheduled Task/Job (T1053)",
+      "severity": "medium",
+      "techniques": [
+        "T1053"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/scheduled_task_job.xml"
+    },
+    {
+      "title": "Scheduled Transfer (T1029)",
+      "severity": "medium",
+      "techniques": [
+        "T1029"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/scheduled_transfer.xml"
+    },
+    {
       "title": "Detects scheduled task creation.",
       "severity": "medium",
       "techniques": [
@@ -4251,6 +8004,17 @@
       "quality_score": 74.0,
       "platform": "wazuh",
       "file": "wazuh/rules/schtasks_creation.xml"
+    },
+    {
+      "title": "Server Software Component (T1505)",
+      "severity": "medium",
+      "techniques": [
+        "T1505"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/server_software_component.xml"
     },
     {
       "title": "Detects service creation.",
@@ -4273,6 +8037,39 @@
       "quality_score": 84.0,
       "platform": "wazuh",
       "file": "wazuh/rules/shadow_file_access.xml"
+    },
+    {
+      "title": "Socket Filters (T1205.002)",
+      "severity": "medium",
+      "techniques": [
+        "T1205.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/socket_filters.xml"
+    },
+    {
+      "title": "Spearphishing Attachment (T1566.001)",
+      "severity": "medium",
+      "techniques": [
+        "T1566.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/spearphishing_attachment.xml"
+    },
+    {
+      "title": "Spearphishing Link (T1566.002)",
+      "severity": "medium",
+      "techniques": [
+        "T1566.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/spearphishing_link.xml"
     },
     {
       "title": "Detects potential SQL injection patterns.",
@@ -4317,6 +8114,138 @@
       "quality_score": 76.0,
       "platform": "wazuh",
       "file": "wazuh/rules/suspicious_curl_wget.xml"
+    },
+    {
+      "title": "System Checks (T1497.001)",
+      "severity": "medium",
+      "techniques": [
+        "T1497.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/system_checks.xml"
+    },
+    {
+      "title": "System Information Discovery (T1082)",
+      "severity": "medium",
+      "techniques": [
+        "T1082"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/system_information_discovery.xml"
+    },
+    {
+      "title": "System Network Configuration Discovery (T1016)",
+      "severity": "medium",
+      "techniques": [
+        "T1016"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/system_network_configuration_discovery.xml"
+    },
+    {
+      "title": "System Services Execution (T1569)",
+      "severity": "medium",
+      "techniques": [
+        "T1569"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/system_services_execution.xml"
+    },
+    {
+      "title": "System Time Discovery (T1124)",
+      "severity": "medium",
+      "techniques": [
+        "T1124"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/system_time_discovery.xml"
+    },
+    {
+      "title": "Time Based Evasion (T1497.003)",
+      "severity": "medium",
+      "techniques": [
+        "T1497.003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/time_based_evasion.xml"
+    },
+    {
+      "title": "Timestomp (T1070.006)",
+      "severity": "medium",
+      "techniques": [
+        "T1070.006"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/timestomp.xml"
+    },
+    {
+      "title": "Traffic Signaling (T1205)",
+      "severity": "medium",
+      "techniques": [
+        "T1205"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/traffic_signaling.xml"
+    },
+    {
+      "title": "Trusted Developer Utilities Proxy Execution (T1127)",
+      "severity": "medium",
+      "techniques": [
+        "T1127"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/trusted_developer_utilities_proxy_execution.xml"
+    },
+    {
+      "title": "Unsecured Credentials (T1552)",
+      "severity": "medium",
+      "techniques": [
+        "T1552"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/unsecured_credentials.xml"
+    },
+    {
+      "title": "User Activity Based Checks (T1497.002)",
+      "severity": "medium",
+      "techniques": [
+        "T1497.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/user_activity_based_checks.xml"
+    },
+    {
+      "title": "Virtualization/Sandbox Evasion (T1497)",
+      "severity": "medium",
+      "techniques": [
+        "T1497"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/virtualization_sandbox_evasion.xml"
     },
     {
       "title": "Custom detection: wazuh_auth_bruteforce_many_fail",
@@ -4574,6 +8503,17 @@
       "file": "wazuh/rules/windows_firewall_modified.xml"
     },
     {
+      "title": "Windows Management Instrumentation (T1047)",
+      "severity": "medium",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 0,
+      "quality_score": 76.0,
+      "platform": "wazuh",
+      "file": "wazuh/rules/windows_management_instrumentation.xml"
+    },
+    {
       "title": "Detects potential XSS patterns.",
       "severity": "high",
       "techniques": [
@@ -4586,12 +8526,12 @@
     },
     {
       "title": "cb_childproc_creation_7z_exe",
-      "severity": "high",
+      "severity": "4",
       "techniques": [
         "T1560.001"
       ],
       "fp_risk": 0,
-      "quality_score": 65.0,
+      "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_7z_exe.json"
     },
@@ -4619,7 +8559,7 @@
     },
     {
       "title": "cb_childproc_creation_certutil_exe",
-      "severity": "5",
+      "severity": "6",
       "techniques": [
         "T1105",
         "T1140"
@@ -4631,7 +8571,7 @@
     },
     {
       "title": "cb_childproc_creation_cmd_exe",
-      "severity": "5",
+      "severity": "4",
       "techniques": [
         "T1059.003"
       ],
@@ -4653,7 +8593,7 @@
     },
     {
       "title": "cb_childproc_creation_evil_com",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -4664,7 +8604,7 @@
     },
     {
       "title": "cb_childproc_creation_hacker_tool_py",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1059.006"
       ],
@@ -4675,18 +8615,18 @@
     },
     {
       "title": "cb_childproc_creation_installutil_exe",
-      "severity": "high",
+      "severity": "5",
       "techniques": [
         "T1218.004"
       ],
       "fp_risk": 0,
-      "quality_score": 65.0,
+      "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_installutil_exe.json"
     },
     {
       "title": "cb_childproc_creation_malicious-site_org",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -4697,7 +8637,7 @@
     },
     {
       "title": "cb_childproc_creation_malware_dll",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1574.002"
       ],
@@ -4708,7 +8648,7 @@
     },
     {
       "title": "cb_childproc_creation_mimikatz_exe",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1003.001"
       ],
@@ -4730,18 +8670,18 @@
     },
     {
       "title": "cb_childproc_creation_mshta_exe",
-      "severity": "high",
+      "severity": "6",
       "techniques": [
         "T1218.005"
       ],
       "fp_risk": 0,
-      "quality_score": 65.0,
+      "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_mshta_exe.json"
     },
     {
       "title": "cb_childproc_creation_nc_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -4752,7 +8692,7 @@
     },
     {
       "title": "cb_childproc_creation_ncat_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -4763,14 +8703,14 @@
     },
     {
       "title": "cb_childproc_creation_net_exe",
-      "severity": "high",
+      "severity": "4",
       "techniques": [
         "T1087",
         "T1098",
         "T1136"
       ],
       "fp_risk": 0,
-      "quality_score": 73.0,
+      "quality_score": 42.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_net_exe.json"
     },
@@ -4787,7 +8727,7 @@
     },
     {
       "title": "cb_childproc_creation_procdump_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1003.001"
       ],
@@ -4798,34 +8738,34 @@
     },
     {
       "title": "cb_childproc_creation_psexec_exe",
-      "severity": "high",
+      "severity": "6",
       "techniques": [
         "T1021.002"
       ],
       "fp_risk": 0,
-      "quality_score": 65.0,
+      "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_psexec_exe.json"
     },
     {
       "title": "cb_childproc_creation_rclone_exe",
-      "severity": "high",
+      "severity": "7",
       "techniques": [
         "T1567.002"
       ],
       "fp_risk": 0,
-      "quality_score": 65.0,
+      "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_rclone_exe.json"
     },
     {
       "title": "cb_childproc_creation_reg_exe",
-      "severity": "high",
+      "severity": "4",
       "techniques": [
         "T1112"
       ],
       "fp_risk": 0,
-      "quality_score": 65.0,
+      "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_reg_exe.json"
     },
@@ -4876,12 +8816,12 @@
     },
     {
       "title": "cb_childproc_creation_wmic_exe",
-      "severity": "high",
+      "severity": "5",
       "techniques": [
         "T1047"
       ],
       "fp_risk": 1,
-      "quality_score": 63.0,
+      "quality_score": 32.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_wmic_exe.json"
     },
@@ -4895,6 +8835,17 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_childproc_creation_wscript_exe.json"
+    },
+    {
+      "title": "cb_file_modification_7z_exe",
+      "severity": "4",
+      "techniques": [
+        "T1560.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_7z_exe.json"
     },
     {
       "title": "cb_file_modification_at_exe",
@@ -4920,7 +8871,7 @@
     },
     {
       "title": "cb_file_modification_certutil_exe",
-      "severity": "5",
+      "severity": "6",
       "techniques": [
         "T1105",
         "T1140"
@@ -4932,7 +8883,7 @@
     },
     {
       "title": "cb_file_modification_cmd_exe",
-      "severity": "5",
+      "severity": "4",
       "techniques": [
         "T1059.003"
       ],
@@ -4954,7 +8905,7 @@
     },
     {
       "title": "cb_file_modification_evil_com",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -4965,7 +8916,7 @@
     },
     {
       "title": "cb_file_modification_hacker_tool_py",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1059.006"
       ],
@@ -4975,8 +8926,19 @@
       "file": "carbonblack/rules/cb_file_modification_hacker_tool_py.json"
     },
     {
-      "title": "cb_file_modification_malicious-site_org",
+      "title": "cb_file_modification_installutil_exe",
       "severity": "5",
+      "techniques": [
+        "T1218.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_installutil_exe.json"
+    },
+    {
+      "title": "cb_file_modification_malicious-site_org",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -4987,7 +8949,7 @@
     },
     {
       "title": "cb_file_modification_malware_dll",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1574.002"
       ],
@@ -4998,7 +8960,7 @@
     },
     {
       "title": "cb_file_modification_mimikatz_exe",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1003.001"
       ],
@@ -5019,8 +8981,19 @@
       "file": "carbonblack/rules/cb_file_modification_msbuild_exe.json"
     },
     {
+      "title": "cb_file_modification_mshta_exe",
+      "severity": "6",
+      "techniques": [
+        "T1218.005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_mshta_exe.json"
+    },
+    {
       "title": "cb_file_modification_nc_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5031,7 +9004,7 @@
     },
     {
       "title": "cb_file_modification_ncat_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5039,6 +9012,19 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_file_modification_ncat_exe.json"
+    },
+    {
+      "title": "cb_file_modification_net_exe",
+      "severity": "4",
+      "techniques": [
+        "T1087",
+        "T1098",
+        "T1136"
+      ],
+      "fp_risk": 0,
+      "quality_score": 42.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_net_exe.json"
     },
     {
       "title": "cb_file_modification_powershell_exe",
@@ -5053,7 +9039,7 @@
     },
     {
       "title": "cb_file_modification_procdump_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1003.001"
       ],
@@ -5061,6 +9047,39 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_file_modification_procdump_exe.json"
+    },
+    {
+      "title": "cb_file_modification_psexec_exe",
+      "severity": "6",
+      "techniques": [
+        "T1021.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_psexec_exe.json"
+    },
+    {
+      "title": "cb_file_modification_rclone_exe",
+      "severity": "7",
+      "techniques": [
+        "T1567.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_rclone_exe.json"
+    },
+    {
+      "title": "cb_file_modification_reg_exe",
+      "severity": "4",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_reg_exe.json"
     },
     {
       "title": "cb_file_modification_regsvr32_exe",
@@ -5108,6 +9127,17 @@
       "file": "carbonblack/rules/cb_file_modification_suspicious_app_exe.json"
     },
     {
+      "title": "cb_file_modification_wmic_exe",
+      "severity": "5",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_file_modification_wmic_exe.json"
+    },
+    {
       "title": "cb_file_modification_wscript_exe",
       "severity": "5",
       "techniques": [
@@ -5120,26 +9150,37 @@
     },
     {
       "title": "cb_filemod_lsass_dump_dmp",
-      "severity": "high",
+      "severity": "9",
       "techniques": [
         "T1003.001"
       ],
       "fp_risk": 0,
-      "quality_score": 65.0,
+      "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_filemod_lsass_dump_dmp.json"
     },
     {
       "title": "cb_netconn_dns_tunnel_like",
-      "severity": "high",
+      "severity": "6",
       "techniques": [
         "T1071.004",
         "T1572"
       ],
       "fp_risk": 0,
-      "quality_score": 69.0,
+      "quality_score": 38.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_netconn_dns_tunnel_like.json"
+    },
+    {
+      "title": "cb_network_connection_7z_exe",
+      "severity": "4",
+      "techniques": [
+        "T1560.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_7z_exe.json"
     },
     {
       "title": "cb_network_connection_at_exe",
@@ -5165,7 +9206,7 @@
     },
     {
       "title": "cb_network_connection_certutil_exe",
-      "severity": "5",
+      "severity": "6",
       "techniques": [
         "T1105",
         "T1140"
@@ -5177,7 +9218,7 @@
     },
     {
       "title": "cb_network_connection_cmd_exe",
-      "severity": "5",
+      "severity": "4",
       "techniques": [
         "T1059.003"
       ],
@@ -5199,7 +9240,7 @@
     },
     {
       "title": "cb_network_connection_evil_com",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -5210,7 +9251,7 @@
     },
     {
       "title": "cb_network_connection_hacker_tool_py",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1059.006"
       ],
@@ -5220,8 +9261,19 @@
       "file": "carbonblack/rules/cb_network_connection_hacker_tool_py.json"
     },
     {
-      "title": "cb_network_connection_malicious-site_org",
+      "title": "cb_network_connection_installutil_exe",
       "severity": "5",
+      "techniques": [
+        "T1218.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_installutil_exe.json"
+    },
+    {
+      "title": "cb_network_connection_malicious-site_org",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -5232,7 +9284,7 @@
     },
     {
       "title": "cb_network_connection_malware_dll",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1574.002"
       ],
@@ -5243,7 +9295,7 @@
     },
     {
       "title": "cb_network_connection_mimikatz_exe",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1003.001"
       ],
@@ -5264,8 +9316,19 @@
       "file": "carbonblack/rules/cb_network_connection_msbuild_exe.json"
     },
     {
+      "title": "cb_network_connection_mshta_exe",
+      "severity": "6",
+      "techniques": [
+        "T1218.005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_mshta_exe.json"
+    },
+    {
       "title": "cb_network_connection_nc_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5276,7 +9339,7 @@
     },
     {
       "title": "cb_network_connection_ncat_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5284,6 +9347,19 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_network_connection_ncat_exe.json"
+    },
+    {
+      "title": "cb_network_connection_net_exe",
+      "severity": "4",
+      "techniques": [
+        "T1087",
+        "T1098",
+        "T1136"
+      ],
+      "fp_risk": 0,
+      "quality_score": 42.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_net_exe.json"
     },
     {
       "title": "cb_network_connection_powershell_exe",
@@ -5298,7 +9374,7 @@
     },
     {
       "title": "cb_network_connection_procdump_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1003.001"
       ],
@@ -5306,6 +9382,39 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_network_connection_procdump_exe.json"
+    },
+    {
+      "title": "cb_network_connection_psexec_exe",
+      "severity": "6",
+      "techniques": [
+        "T1021.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_psexec_exe.json"
+    },
+    {
+      "title": "cb_network_connection_rclone_exe",
+      "severity": "7",
+      "techniques": [
+        "T1567.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_rclone_exe.json"
+    },
+    {
+      "title": "cb_network_connection_reg_exe",
+      "severity": "4",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_reg_exe.json"
     },
     {
       "title": "cb_network_connection_regsvr32_exe",
@@ -5353,6 +9462,17 @@
       "file": "carbonblack/rules/cb_network_connection_suspicious_app_exe.json"
     },
     {
+      "title": "cb_network_connection_wmic_exe",
+      "severity": "5",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_network_connection_wmic_exe.json"
+    },
+    {
       "title": "cb_network_connection_wscript_exe",
       "severity": "5",
       "techniques": [
@@ -5362,6 +9482,17 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_network_connection_wscript_exe.json"
+    },
+    {
+      "title": "cb_process_creation_7z_exe",
+      "severity": "4",
+      "techniques": [
+        "T1560.001"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_7z_exe.json"
     },
     {
       "title": "cb_process_creation_at_exe",
@@ -5387,7 +9518,7 @@
     },
     {
       "title": "cb_process_creation_certutil_exe",
-      "severity": "5",
+      "severity": "6",
       "techniques": [
         "T1105",
         "T1140"
@@ -5399,7 +9530,7 @@
     },
     {
       "title": "cb_process_creation_cmd_exe",
-      "severity": "5",
+      "severity": "4",
       "techniques": [
         "T1059.003"
       ],
@@ -5421,7 +9552,7 @@
     },
     {
       "title": "cb_process_creation_evil_com",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -5432,7 +9563,7 @@
     },
     {
       "title": "cb_process_creation_hacker_tool_py",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1059.006"
       ],
@@ -5442,8 +9573,19 @@
       "file": "carbonblack/rules/cb_process_creation_hacker_tool_py.json"
     },
     {
-      "title": "cb_process_creation_malicious-site_org",
+      "title": "cb_process_creation_installutil_exe",
       "severity": "5",
+      "techniques": [
+        "T1218.004"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_installutil_exe.json"
+    },
+    {
+      "title": "cb_process_creation_malicious-site_org",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -5454,7 +9596,7 @@
     },
     {
       "title": "cb_process_creation_malware_dll",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1574.002"
       ],
@@ -5465,7 +9607,7 @@
     },
     {
       "title": "cb_process_creation_mimikatz_exe",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1003.001"
       ],
@@ -5486,8 +9628,19 @@
       "file": "carbonblack/rules/cb_process_creation_msbuild_exe.json"
     },
     {
+      "title": "cb_process_creation_mshta_exe",
+      "severity": "6",
+      "techniques": [
+        "T1218.005"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_mshta_exe.json"
+    },
+    {
       "title": "cb_process_creation_nc_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5498,7 +9651,7 @@
     },
     {
       "title": "cb_process_creation_ncat_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5506,6 +9659,19 @@
       "quality_score": 32.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_process_creation_ncat_exe.json"
+    },
+    {
+      "title": "cb_process_creation_net_exe",
+      "severity": "4",
+      "techniques": [
+        "T1087",
+        "T1098",
+        "T1136"
+      ],
+      "fp_risk": 1,
+      "quality_score": 40.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_net_exe.json"
     },
     {
       "title": "cb_process_creation_powershell_exe",
@@ -5520,7 +9686,7 @@
     },
     {
       "title": "cb_process_creation_procdump_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1003.001"
       ],
@@ -5528,6 +9694,39 @@
       "quality_score": 32.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_process_creation_procdump_exe.json"
+    },
+    {
+      "title": "cb_process_creation_psexec_exe",
+      "severity": "6",
+      "techniques": [
+        "T1021.002"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_psexec_exe.json"
+    },
+    {
+      "title": "cb_process_creation_rclone_exe",
+      "severity": "7",
+      "techniques": [
+        "T1567.002"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_rclone_exe.json"
+    },
+    {
+      "title": "cb_process_creation_reg_exe",
+      "severity": "4",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_reg_exe.json"
     },
     {
       "title": "cb_process_creation_regsvr32_exe",
@@ -5575,6 +9774,17 @@
       "file": "carbonblack/rules/cb_process_creation_suspicious_app_exe.json"
     },
     {
+      "title": "cb_process_creation_wmic_exe",
+      "severity": "5",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 2,
+      "quality_score": 30.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_process_creation_wmic_exe.json"
+    },
+    {
       "title": "cb_process_creation_wscript_exe",
       "severity": "5",
       "techniques": [
@@ -5584,6 +9794,17 @@
       "quality_score": 32.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_process_creation_wscript_exe.json"
+    },
+    {
+      "title": "cb_registry_modification_7z_exe",
+      "severity": "4",
+      "techniques": [
+        "T1560.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_7z_exe.json"
     },
     {
       "title": "cb_registry_modification_at_exe",
@@ -5609,7 +9830,7 @@
     },
     {
       "title": "cb_registry_modification_certutil_exe",
-      "severity": "5",
+      "severity": "6",
       "techniques": [
         "T1105",
         "T1140"
@@ -5621,7 +9842,7 @@
     },
     {
       "title": "cb_registry_modification_cmd_exe",
-      "severity": "5",
+      "severity": "4",
       "techniques": [
         "T1059.003"
       ],
@@ -5643,7 +9864,7 @@
     },
     {
       "title": "cb_registry_modification_evil_com",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -5654,7 +9875,7 @@
     },
     {
       "title": "cb_registry_modification_hacker_tool_py",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1059.006"
       ],
@@ -5664,8 +9885,19 @@
       "file": "carbonblack/rules/cb_registry_modification_hacker_tool_py.json"
     },
     {
-      "title": "cb_registry_modification_malicious-site_org",
+      "title": "cb_registry_modification_installutil_exe",
       "severity": "5",
+      "techniques": [
+        "T1218.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_installutil_exe.json"
+    },
+    {
+      "title": "cb_registry_modification_malicious-site_org",
+      "severity": "7",
       "techniques": [
         "T1071.001"
       ],
@@ -5676,7 +9908,7 @@
     },
     {
       "title": "cb_registry_modification_malware_dll",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1574.002"
       ],
@@ -5687,7 +9919,7 @@
     },
     {
       "title": "cb_registry_modification_mimikatz_exe",
-      "severity": "5",
+      "severity": "8",
       "techniques": [
         "T1003.001"
       ],
@@ -5708,8 +9940,19 @@
       "file": "carbonblack/rules/cb_registry_modification_msbuild_exe.json"
     },
     {
+      "title": "cb_registry_modification_mshta_exe",
+      "severity": "6",
+      "techniques": [
+        "T1218.005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_mshta_exe.json"
+    },
+    {
       "title": "cb_registry_modification_nc_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5720,7 +9963,7 @@
     },
     {
       "title": "cb_registry_modification_ncat_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1095"
       ],
@@ -5728,6 +9971,19 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_registry_modification_ncat_exe.json"
+    },
+    {
+      "title": "cb_registry_modification_net_exe",
+      "severity": "4",
+      "techniques": [
+        "T1087",
+        "T1098",
+        "T1136"
+      ],
+      "fp_risk": 0,
+      "quality_score": 42.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_net_exe.json"
     },
     {
       "title": "cb_registry_modification_powershell_exe",
@@ -5742,7 +9998,7 @@
     },
     {
       "title": "cb_registry_modification_procdump_exe",
-      "severity": "5",
+      "severity": "7",
       "techniques": [
         "T1003.001"
       ],
@@ -5750,6 +10006,39 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_registry_modification_procdump_exe.json"
+    },
+    {
+      "title": "cb_registry_modification_psexec_exe",
+      "severity": "6",
+      "techniques": [
+        "T1021.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_psexec_exe.json"
+    },
+    {
+      "title": "cb_registry_modification_rclone_exe",
+      "severity": "7",
+      "techniques": [
+        "T1567.002"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_rclone_exe.json"
+    },
+    {
+      "title": "cb_registry_modification_reg_exe",
+      "severity": "4",
+      "techniques": [
+        "T1112"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_reg_exe.json"
     },
     {
       "title": "cb_registry_modification_regsvr32_exe",
@@ -5797,6 +10086,17 @@
       "file": "carbonblack/rules/cb_registry_modification_suspicious_app_exe.json"
     },
     {
+      "title": "cb_registry_modification_wmic_exe",
+      "severity": "5",
+      "techniques": [
+        "T1047"
+      ],
+      "fp_risk": 1,
+      "quality_score": 32.0,
+      "platform": "carbonblack",
+      "file": "carbonblack/rules/cb_registry_modification_wmic_exe.json"
+    },
+    {
       "title": "cb_registry_modification_wscript_exe",
       "severity": "5",
       "techniques": [
@@ -5806,6 +10106,412 @@
       "quality_score": 34.0,
       "platform": "carbonblack",
       "file": "carbonblack/rules/cb_registry_modification_wscript_exe.json"
+    },
+    {
+      "title": "Application Layer Protocol C2",
+      "severity": "high",
+      "techniques": [
+        "T1071",
+        "T1071.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "falcon",
+      "file": "falcon/net_application_layer_c2.fql"
+    },
+    {
+      "title": "Local Account Creation",
+      "severity": "high",
+      "techniques": [
+        "T1136",
+        "T1136.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "falcon",
+      "file": "falcon/win_account_creation.fql"
+    },
+    {
+      "title": "Privileged Account Manipulation",
+      "severity": "high",
+      "techniques": [
+        "T1098"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "falcon",
+      "file": "falcon/win_account_manipulation.fql"
+    },
+    {
+      "title": "Certutil Used for File Download",
+      "severity": null,
+      "techniques": [
+        "T1105"
+      ],
+      "fp_risk": 0,
+      "quality_score": 49.0,
+      "platform": "falcon",
+      "file": "falcon/win_certutil_download.fql"
+    },
+    {
+      "title": "Command and Scripting Interpreter Abuse",
+      "severity": "high",
+      "techniques": [
+        "T1059"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "falcon",
+      "file": "falcon/win_command_scripting_abuse.fql"
+    },
+    {
+      "title": "Credential Dumping Activity",
+      "severity": "critical",
+      "techniques": [
+        "T1003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "falcon",
+      "file": "falcon/win_credential_dumping.fql"
+    },
+    {
+      "title": "Mass File Encryption",
+      "severity": "critical",
+      "techniques": [
+        "T1486"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "falcon",
+      "file": "falcon/win_mass_file_encryption.fql"
+    },
+    {
+      "title": "Process Injection Indicators",
+      "severity": "high",
+      "techniques": [
+        "T1055"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "falcon",
+      "file": "falcon/win_process_injection.fql"
+    },
+    {
+      "title": "Remote Services Execution",
+      "severity": "high",
+      "techniques": [
+        "T1021"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "falcon",
+      "file": "falcon/win_remote_services.fql"
+    },
+    {
+      "title": "Scheduled Task Creation",
+      "severity": "high",
+      "techniques": [
+        "T1053",
+        "T1053.005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "falcon",
+      "file": "falcon/win_scheduled_task_creation.fql"
+    },
+    {
+      "title": "Suspicious Encoded PowerShell Execution",
+      "severity": null,
+      "techniques": [
+        "T1059.001"
+      ],
+      "fp_risk": 1,
+      "quality_score": 47.0,
+      "platform": "falcon",
+      "file": "falcon/win_suspicious_encoded_powershell.fql"
+    },
+    {
+      "title": "Valid Account Remote Logon",
+      "severity": "high",
+      "techniques": [
+        "T1078"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "falcon",
+      "file": "falcon/win_valid_account_remote_logon.fql"
+    },
+    {
+      "title": "Suspicious Application Layer Protocol",
+      "severity": "high",
+      "techniques": [
+        "T1071",
+        "T1071.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/net_application_layer_c2.s1ql"
+    },
+    {
+      "title": "Account Privilege Manipulation",
+      "severity": "high",
+      "techniques": [
+        "T1098"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_account_privilege_manipulation.s1ql"
+    },
+    {
+      "title": "Credential Dumping Tool Execution",
+      "severity": "critical",
+      "techniques": [
+        "T1003"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_credential_dumping_tools.s1ql"
+    },
+    {
+      "title": "Local Account Creation",
+      "severity": "high",
+      "techniques": [
+        "T1136",
+        "T1136.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_local_account_creation.s1ql"
+    },
+    {
+      "title": "Mass File Encryption Behavior",
+      "severity": "critical",
+      "techniques": [
+        "T1486"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_mass_file_encryption.s1ql"
+    },
+    {
+      "title": "Process Injection via Remote Thread",
+      "severity": "high",
+      "techniques": [
+        "T1055"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_process_injection_remote_thread.s1ql"
+    },
+    {
+      "title": "Remote Services Lateral Movement",
+      "severity": "high",
+      "techniques": [
+        "T1021"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_remote_services_lateral_movement.s1ql"
+    },
+    {
+      "title": "Suspicious Scheduled Task Creation",
+      "severity": "high",
+      "techniques": [
+        "T1053",
+        "T1053.005"
+      ],
+      "fp_risk": 0,
+      "quality_score": 84.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_scheduled_task_creation.s1ql"
+    },
+    {
+      "title": "Shadow Copy Deletion",
+      "severity": null,
+      "techniques": [
+        "T1490"
+      ],
+      "fp_risk": 0,
+      "quality_score": 49.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_shadow_copy_deletion.s1ql"
+    },
+    {
+      "title": "Suspicious Command Interpreter",
+      "severity": "high",
+      "techniques": [
+        "T1059"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_suspicious_command_interpreter.s1ql"
+    },
+    {
+      "title": "Suspicious LSASS Access (Credential Dumping)",
+      "severity": null,
+      "techniques": [
+        "T1003.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 49.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_suspicious_lsass_access.s1ql"
+    },
+    {
+      "title": "Valid Account Anomalous Logon",
+      "severity": "high",
+      "techniques": [
+        "T1078"
+      ],
+      "fp_risk": 0,
+      "quality_score": 80.0,
+      "platform": "sentinelone",
+      "file": "sentinelone/win_valid_account_anomalous_logon.s1ql"
+    },
+    {
+      "title": "container_escape_mount_host",
+      "severity": null,
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/container_escape_mount_host.yaml"
+    },
+    {
+      "title": "k8s_admission_webhook_tamper",
+      "severity": null,
+      "techniques": [
+        "T1562",
+        "T1562.001"
+      ],
+      "fp_risk": 0,
+      "quality_score": 38.0,
+      "platform": "falco",
+      "file": "falco/k8s_admission_webhook_tamper.yaml"
+    },
+    {
+      "title": "k8s_cap_sys_admin_abuse",
+      "severity": null,
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/k8s_cap_sys_admin_abuse.yaml"
+    },
+    {
+      "title": "k8s_docker_socket_access",
+      "severity": null,
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/k8s_docker_socket_access.yaml"
+    },
+    {
+      "title": "k8s_hostpath_sensitive_access",
+      "severity": null,
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/k8s_hostpath_sensitive_access.yaml"
+    },
+    {
+      "title": "k8s_kubectl_exec",
+      "severity": null,
+      "techniques": [
+        "T1059",
+        "T1059.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 38.0,
+      "platform": "falco",
+      "file": "falco/k8s_kubectl_exec.yaml"
+    },
+    {
+      "title": "k8s_privileged_container_shell",
+      "severity": null,
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/k8s_privileged_container_shell.yaml"
+    },
+    {
+      "title": "k8s_proc_self_exe_overwrite",
+      "severity": null,
+      "techniques": [
+        "T1611"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/k8s_proc_self_exe_overwrite.yaml"
+    },
+    {
+      "title": "k8s_service_account_token_read",
+      "severity": null,
+      "techniques": [
+        "T1528"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/k8s_service_account_token_read.yaml"
+    },
+    {
+      "title": "lnx_credential_file_read",
+      "severity": null,
+      "techniques": [
+        "T1003",
+        "T1003.008"
+      ],
+      "fp_risk": 0,
+      "quality_score": 38.0,
+      "platform": "falco",
+      "file": "falco/lnx_credential_file_read.yaml"
+    },
+    {
+      "title": "lnx_reverse_shell_network_tool",
+      "severity": null,
+      "techniques": [
+        "T1059",
+        "T1059.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 38.0,
+      "platform": "falco",
+      "file": "falco/lnx_reverse_shell_network_tool.yaml"
+    },
+    {
+      "title": "suspicious_shell_in_container",
+      "severity": null,
+      "techniques": [
+        "T1059.004"
+      ],
+      "fp_risk": 0,
+      "quality_score": 34.0,
+      "platform": "falco",
+      "file": "falco/suspicious_shell_in_container.yaml"
     }
   ]
 }

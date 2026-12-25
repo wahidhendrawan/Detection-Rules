@@ -1,23 +1,23 @@
 summary:
-  total_techniques: 152
-  total_rules: 836
+  total_techniques: 165
+  total_rules: 938
   rules_per_platform:
-    sigma: 227
-    elastic: 58
-    splunk: 66
-    microsoft-sentinel: 150
-    wazuh: 187
+    sigma: 251
+    elastic: 66
+    splunk: 74
+    microsoft-sentinel: 166
+    wazuh: 203
     carbonblack: 142
-    falcon: 2
-    sentinelone: 2
-    falco: 2
-  fully_covered: 0
+    falcon: 12
+    sentinelone: 12
+    falco: 12
+  fully_covered: 1
   single_platform_only: 0
 techniques:
   T1003:
     name: 'OS Credential Dumping'
     tactic: credential-access
-    coverage_count: 2
+    coverage_count: 5
     detections:
       sigma:
         - 'sigma/linux/lnx_access_to__etc_shadow_or__etc_passwd_for_credential_har.yml'
@@ -30,17 +30,17 @@ techniques:
         - 'microsoft-sentinel/kql_084_obj_access_lsass.kql'
       wazuh: []
       carbonblack: []
-      falcon: []
-      sentinelone: []
-      falco: []
+      falcon:
+        - 'falcon/win_credential_dumping.fql'
+      sentinelone:
+        - 'sentinelone/win_credential_dumping_tools.s1ql'
+      falco:
+        - 'falco/lnx_credential_file_read.yaml'
     gaps:
       - elastic
       - splunk
       - wazuh
       - carbonblack
-      - falcon
-      - sentinelone
-      - falco
   T1003.001:
     name: 'LSASS Memory'
     tactic: credential-access
@@ -131,7 +131,7 @@ techniques:
   T1003.008:
     name: '/etc/passwd and /etc/shadow'
     tactic: credential-access
-    coverage_count: 3
+    coverage_count: 4
     detections:
       sigma:
         - 'sigma/linux/lnx_access_to__etc_shadow_or__etc_passwd_for_credential_har.yml'
@@ -146,14 +146,14 @@ techniques:
       carbonblack: []
       falcon: []
       sentinelone: []
-      falco: []
+      falco:
+        - 'falco/lnx_credential_file_read.yaml'
     gaps:
       - elastic
       - microsoft-sentinel
       - carbonblack
       - falcon
       - sentinelone
-      - falco
   T1005:
     name: 'Data from Local System'
     tactic: collection
@@ -229,7 +229,7 @@ techniques:
   T1021:
     name: 'Remote Services'
     tactic: lateral-movement
-    coverage_count: 3
+    coverage_count: 5
     detections:
       sigma:
         - 'sigma/correlations/lateral_movement_spray.yml'
@@ -244,15 +244,15 @@ techniques:
         - 'microsoft-sentinel/kql_056_logon_network.kql'
       wazuh: []
       carbonblack: []
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_remote_services.fql'
+      sentinelone:
+        - 'sentinelone/win_remote_services_lateral_movement.s1ql'
       falco: []
     gaps:
       - splunk
       - wazuh
       - carbonblack
-      - falcon
-      - sentinelone
       - falco
   T1021.001:
     name: 'Remote Desktop Protocol'
@@ -545,7 +545,7 @@ techniques:
   T1053:
     name: 'Scheduled Task/Job'
     tactic: persistence
-    coverage_count: 4
+    coverage_count: 6
     detections:
       sigma:
         - 'sigma/windows/win_at_job_creation.yml'
@@ -557,14 +557,14 @@ techniques:
       wazuh:
         - 'wazuh/rules/scheduled_task_job.xml'
       carbonblack: []
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_scheduled_task_creation.fql'
+      sentinelone:
+        - 'sentinelone/win_scheduled_task_creation.s1ql'
       falco: []
     gaps:
       - elastic
       - carbonblack
-      - falcon
-      - sentinelone
       - falco
   T1053.002:
     name: 'At'
@@ -622,7 +622,7 @@ techniques:
   T1053.005:
     name: 'Scheduled Task'
     tactic: persistence
-    coverage_count: 4
+    coverage_count: 6
     detections:
       sigma:
         - 'sigma/windows/win_schtasks_create.yml'
@@ -648,19 +648,19 @@ techniques:
         - 'carbonblack/rules/cb_network_connection_schtasks_exe.json'
         - 'carbonblack/rules/cb_process_creation_schtasks_exe.json'
         - 'carbonblack/rules/cb_registry_modification_schtasks_exe.json'
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_scheduled_task_creation.fql'
+      sentinelone:
+        - 'sentinelone/win_scheduled_task_creation.s1ql'
       falco: []
     gaps:
       - elastic
       - splunk
-      - falcon
-      - sentinelone
       - falco
   T1055:
     name: 'Process Injection'
     tactic: privilege-escalation
-    coverage_count: 5
+    coverage_count: 7
     detections:
       sigma:
         - 'sigma/windows/win_process_hollowing_indicators.yml'
@@ -676,13 +676,13 @@ techniques:
       wazuh:
         - 'wazuh/rules/process_injection.xml'
       carbonblack: []
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_process_injection.fql'
+      sentinelone:
+        - 'sentinelone/win_process_injection_remote_thread.s1ql'
       falco: []
     gaps:
       - carbonblack
-      - falcon
-      - sentinelone
       - falco
   T1055.012:
     name: 'Process Hollowing'
@@ -761,11 +761,92 @@ techniques:
   T1059:
     name: 'Command and Scripting Interpreter'
     tactic: execution
-    coverage_count: 6
+    coverage_count: 9
     detections:
       sigma:
+        - 'sigma/cloud/cloud_susp_AuthorizeSecurityGroupIngress.yml'
+        - 'sigma/cloud/cloud_susp_CreateAccessKey.yml'
+        - 'sigma/cloud/cloud_susp_CreateBucket.yml'
+        - 'sigma/cloud/cloud_susp_CreateUser.yml'
+        - 'sigma/cloud/cloud_susp_DeleteAccessKey.yml'
+        - 'sigma/cloud/cloud_susp_DeleteBucket.yml'
+        - 'sigma/cloud/cloud_susp_DeleteUser.yml'
+        - 'sigma/cloud/cloud_susp_RevokeSecurityGroupIngress.yml'
+        - 'sigma/cloud/cloud_susp_RunInstances.yml'
+        - 'sigma/cloud/cloud_susp_StopInstances.yml'
+        - 'sigma/cloud/kubernetes/k8s_kubectl_exec_anomaly.yml'
         - 'sigma/linux/lnx_base64_decoding.yml'
+        - 'sigma/linux/lnx_susp_usage_curl.yml'
+        - 'sigma/linux/lnx_susp_usage_g++.yml'
+        - 'sigma/linux/lnx_susp_usage_gcc.yml'
+        - 'sigma/linux/lnx_susp_usage_groupadd.yml'
+        - 'sigma/linux/lnx_susp_usage_insmod.yml'
+        - 'sigma/linux/lnx_susp_usage_lsmod.yml'
+        - 'sigma/linux/lnx_susp_usage_make.yml'
+        - 'sigma/linux/lnx_susp_usage_modprobe.yml'
+        - 'sigma/linux/lnx_susp_usage_nc.yml'
+        - 'sigma/linux/lnx_susp_usage_ncat.yml'
+        - 'sigma/linux/lnx_susp_usage_netcat.yml'
+        - 'sigma/linux/lnx_susp_usage_passwd.yml'
+        - 'sigma/linux/lnx_susp_usage_perl.yml'
+        - 'sigma/linux/lnx_susp_usage_python.yml'
+        - 'sigma/linux/lnx_susp_usage_rmmod.yml'
+        - 'sigma/linux/lnx_susp_usage_ruby.yml'
+        - 'sigma/linux/lnx_susp_usage_useradd.yml'
+        - 'sigma/linux/lnx_susp_usage_usermod.yml'
+        - 'sigma/linux/lnx_susp_usage_visudo.yml'
+        - 'sigma/linux/lnx_susp_usage_wget.yml'
+        - 'sigma/macos/macos_osascript_abuse.yml'
+        - 'sigma/network/net_susp_dns.yml'
+        - 'sigma/network/net_susp_ftp.yml'
+        - 'sigma/network/net_susp_http.yml'
+        - 'sigma/network/net_susp_https.yml'
+        - 'sigma/network/net_susp_imap.yml'
+        - 'sigma/network/net_susp_pop3.yml'
+        - 'sigma/network/net_susp_smtp.yml'
+        - 'sigma/network/net_susp_snmp.yml'
+        - 'sigma/network/net_susp_ssh.yml'
+        - 'sigma/network/net_susp_telnet.yml'
         - 'sigma/windows/win_powershell_suspicious_encoded_command.yml'
+        - 'sigma/windows/win_susp_exec_at_exe.yml'
+        - 'sigma/windows/win_susp_exec_attrib_exe.yml'
+        - 'sigma/windows/win_susp_exec_bitsadmin_exe.yml'
+        - 'sigma/windows/win_susp_exec_calc_exe.yml'
+        - 'sigma/windows/win_susp_exec_certutil_exe.yml'
+        - 'sigma/windows/win_susp_exec_cipher_exe.yml'
+        - 'sigma/windows/win_susp_exec_cmd_exe.yml'
+        - 'sigma/windows/win_susp_exec_cmstp_exe.yml'
+        - 'sigma/windows/win_susp_exec_csc_exe.yml'
+        - 'sigma/windows/win_susp_exec_cscript_exe.yml'
+        - 'sigma/windows/win_susp_exec_fsutil_exe.yml'
+        - 'sigma/windows/win_susp_exec_hh_exe.yml'
+        - 'sigma/windows/win_susp_exec_installutil_exe.yml'
+        - 'sigma/windows/win_susp_exec_ipconfig_exe.yml'
+        - 'sigma/windows/win_susp_exec_jsc_exe.yml'
+        - 'sigma/windows/win_susp_exec_msbuild_exe.yml'
+        - 'sigma/windows/win_susp_exec_mshta_exe.yml'
+        - 'sigma/windows/win_susp_exec_mspaint_exe.yml'
+        - 'sigma/windows/win_susp_exec_net1_exe.yml'
+        - 'sigma/windows/win_susp_exec_net_exe.yml'
+        - 'sigma/windows/win_susp_exec_notepad_exe.yml'
+        - 'sigma/windows/win_susp_exec_powershell_exe.yml'
+        - 'sigma/windows/win_susp_exec_quser_exe.yml'
+        - 'sigma/windows/win_susp_exec_qwinsta_exe.yml'
+        - 'sigma/windows/win_susp_exec_regasm_exe.yml'
+        - 'sigma/windows/win_susp_exec_regsvcs_exe.yml'
+        - 'sigma/windows/win_susp_exec_regsvr32_exe.yml'
+        - 'sigma/windows/win_susp_exec_rundll32_exe.yml'
+        - 'sigma/windows/win_susp_exec_sc_exe.yml'
+        - 'sigma/windows/win_susp_exec_schtasks_exe.yml'
+        - 'sigma/windows/win_susp_exec_systeminfo_exe.yml'
+        - 'sigma/windows/win_susp_exec_taskkill_exe.yml'
+        - 'sigma/windows/win_susp_exec_tasklist_exe.yml'
+        - 'sigma/windows/win_susp_exec_vbc_exe.yml'
+        - 'sigma/windows/win_susp_exec_vssadmin_exe.yml'
+        - 'sigma/windows/win_susp_exec_wevtutil_exe.yml'
+        - 'sigma/windows/win_susp_exec_whoami_exe.yml'
+        - 'sigma/windows/win_susp_exec_wmic_exe.yml'
+        - 'sigma/windows/win_susp_exec_wscript_exe.yml'
         - 'sigma/windows/win_suspicious_cmd_execution_with_chained_commands.yml'
         - 'sigma/windows/win_suspicious_python_execution.yml'
         - 'sigma/windows/win_suspicious_vbscript_execution.yml'
@@ -778,8 +859,10 @@ techniques:
         - 'elastic/endpoint/general/endpoint_rules.ndjson'
         - 'elastic/endpoint/linux/lnx_suspicious_netcat.ndjson'
         - 'elastic/endpoint/linux/lnx_suspicious_shell_meta.ndjson'
+        - 'elastic/endpoint/macos/macos_osascript_abuse.ndjson'
         - 'elastic/endpoint/windows/win_suspicious_powershell_download.ndjson'
       splunk:
+        - 'splunk/macos/macos_osascript_abuse.spl'
         - 'splunk/windows/win_powershell_suspicious_encoded_command.spl'
         - 'splunk/windows/win_python.spl'
       microsoft-sentinel:
@@ -803,13 +886,14 @@ techniques:
         - 'carbonblack/rules/cb_network_connection_suspicious_app_exe.json'
         - 'carbonblack/rules/cb_process_creation_suspicious_app_exe.json'
         - 'carbonblack/rules/cb_registry_modification_suspicious_app_exe.json'
-      falcon: []
-      sentinelone: []
-      falco: []
-    gaps:
-      - falcon
-      - sentinelone
-      - falco
+      falcon:
+        - 'falcon/win_command_scripting_abuse.fql'
+      sentinelone:
+        - 'sentinelone/win_suspicious_command_interpreter.s1ql'
+      falco:
+        - 'falco/k8s_kubectl_exec.yaml'
+        - 'falco/lnx_reverse_shell_network_tool.yaml'
+    gaps: []
   T1059.001:
     name: 'PowerShell'
     tactic: execution
@@ -843,6 +927,30 @@ techniques:
       sentinelone: []
       falco: []
     gaps:
+      - sentinelone
+      - falco
+  T1059.002:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 5
+    detections:
+      sigma:
+        - 'sigma/macos/macos_osascript_abuse.yml'
+      elastic:
+        - 'elastic/endpoint/macos/macos_osascript_abuse.ndjson'
+      splunk:
+        - 'splunk/macos/macos_osascript_abuse.spl'
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_163_macos_osascript_abuse.kql'
+      wazuh:
+        - 'wazuh/rules/macos_osascript_abuse.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - carbonblack
+      - falcon
       - sentinelone
       - falco
   T1059.003:
@@ -882,6 +990,7 @@ techniques:
     coverage_count: 4
     detections:
       sigma:
+        - 'sigma/cloud/kubernetes/k8s_kubectl_exec_anomaly.yml'
         - 'sigma/linux/lnx_suspicious_curl_pipe_bash.yml'
       elastic:
         - 'elastic/endpoint/linux/lnx_suspicious_curl_wget.ndjson'
@@ -895,6 +1004,8 @@ techniques:
       falcon: []
       sentinelone: []
       falco:
+        - 'falco/k8s_kubectl_exec.yaml'
+        - 'falco/lnx_reverse_shell_network_tool.yaml'
         - 'falco/suspicious_shell_in_container.yaml'
     gaps:
       - splunk
@@ -1119,7 +1230,7 @@ techniques:
   T1071:
     name: 'Application Layer Protocol'
     tactic: command-and-control
-    coverage_count: 5
+    coverage_count: 7
     detections:
       sigma:
         - 'sigma/network/net_dns_suspicious_tunnel.yml'
@@ -1135,18 +1246,18 @@ techniques:
       wazuh:
         - 'wazuh/rules/application_layer_protocol.xml'
       carbonblack: []
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/net_application_layer_c2.fql'
+      sentinelone:
+        - 'sentinelone/net_application_layer_c2.s1ql'
       falco: []
     gaps:
       - carbonblack
-      - falcon
-      - sentinelone
       - falco
   T1071.001:
     name: 'Web Protocols'
     tactic: command-and-control
-    coverage_count: 5
+    coverage_count: 7
     detections:
       sigma:
         - 'sigma/network/win_suspicious_web_protocol_communication.yml'
@@ -1170,13 +1281,13 @@ techniques:
         - 'carbonblack/rules/cb_process_creation_malicious-site_org.json'
         - 'carbonblack/rules/cb_registry_modification_evil_com.json'
         - 'carbonblack/rules/cb_registry_modification_malicious-site_org.json'
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/net_application_layer_c2.fql'
+      sentinelone:
+        - 'sentinelone/net_application_layer_c2.s1ql'
       falco: []
     gaps:
       - elastic
-      - falcon
-      - sentinelone
       - falco
   T1071.002:
     name: 'File Transfer Protocols'
@@ -1257,7 +1368,7 @@ techniques:
   T1078:
     name: 'Valid Accounts'
     tactic: defense-evasion
-    coverage_count: 4
+    coverage_count: 6
     detections:
       sigma:
         - 'sigma/windows/win_local_account_authentication.yml'
@@ -1288,14 +1399,14 @@ techniques:
         - 'wazuh/rules/lnx_failed_su_usage.xml'
         - 'wazuh/rules/net_ftp_anonymous_login.xml'
       carbonblack: []
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_valid_account_remote_logon.fql'
+      sentinelone:
+        - 'sentinelone/win_valid_account_anomalous_logon.s1ql'
       falco: []
     gaps:
       - splunk
       - carbonblack
-      - falcon
-      - sentinelone
       - falco
   T1078.003:
     name: 'Local Accounts'
@@ -1539,12 +1650,13 @@ techniques:
   T1098:
     name: 'Account Manipulation'
     tactic: persistence
-    coverage_count: 5
+    coverage_count: 7
     detections:
       sigma:
         - 'sigma/cloud/cloud_aws_create_access_key.yml'
         - 'sigma/cloud/cloud_cloud_admin_role_assigned.yml'
         - 'sigma/cloud/cloud_gcp_iam_suspicious_role_grant.yml'
+        - 'sigma/cloud/identity/cloud_service_principal_credential_added.yml'
         - 'sigma/windows/win_local_admin_group_add.yml'
         - 'sigma/windows/win_user_added_to_privileged_group.yml'
       elastic: []
@@ -1554,8 +1666,10 @@ techniques:
         - 'microsoft-sentinel/kql_042_acct_mgr_user_enabled.kql'
         - 'microsoft-sentinel/kql_043_acct_mgr_user_pwd_reset.kql'
         - 'microsoft-sentinel/kql_059_logon_unlock.kql'
+        - 'microsoft-sentinel/kql_156_cloud_service_principal_credential_added.kql'
       wazuh:
         - 'wazuh/rules/aws_iam_user_created.xml'
+        - 'wazuh/rules/cloud_service_principal_credential_added.xml'
         - 'wazuh/rules/gcp_iam_role_grant.xml'
         - 'wazuh/rules/group_modification.xml'
         - 'wazuh/rules/lnx_passwd_file_modified.xml'
@@ -1568,26 +1682,29 @@ techniques:
         - 'carbonblack/rules/cb_network_connection_net_exe.json'
         - 'carbonblack/rules/cb_process_creation_net_exe.json'
         - 'carbonblack/rules/cb_registry_modification_net_exe.json'
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_account_manipulation.fql'
+      sentinelone:
+        - 'sentinelone/win_account_privilege_manipulation.s1ql'
       falco: []
     gaps:
       - elastic
-      - falcon
-      - sentinelone
       - falco
   T1098.001:
     name: 'Additional Cloud Credentials'
     tactic: persistence
-    coverage_count: 2
+    coverage_count: 3
     detections:
       sigma:
         - 'sigma/cloud/cloud_gcp_service_account_key_created.yml'
+        - 'sigma/cloud/identity/cloud_service_principal_credential_added.yml'
       elastic: []
       splunk: []
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_099_misc_cloud_api_key_created.kql'
-      wazuh: []
+        - 'microsoft-sentinel/kql_156_cloud_service_principal_credential_added.kql'
+      wazuh:
+        - 'wazuh/rules/cloud_service_principal_credential_added.xml'
       carbonblack: []
       falcon: []
       sentinelone: []
@@ -1595,7 +1712,6 @@ techniques:
     gaps:
       - elastic
       - splunk
-      - wazuh
       - carbonblack
       - falcon
       - sentinelone
@@ -1767,13 +1883,16 @@ techniques:
   T1112:
     name: 'Modify Registry'
     tactic: defense-evasion
-    coverage_count: 4
+    coverage_count: 5
     detections:
       sigma:
+        - 'sigma/macos/macos_defaults_security_tampering.yml'
         - 'sigma/windows/win_suspicious_registry_modification.yml'
       elastic:
         - 'elastic/endpoint/general/Registry Manipulation via WMI Stdregprov.ndjson'
-      splunk: []
+        - 'elastic/endpoint/macos/macos_defaults_security_tampering.ndjson'
+      splunk:
+        - 'splunk/macos/macos_defaults_security_tampering.spl'
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_028_reg_mod_rdp.kql'
         - 'microsoft-sentinel/kql_029_reg_mod_wdigest.kql'
@@ -1788,7 +1907,6 @@ techniques:
       sentinelone: []
       falco: []
     gaps:
-      - splunk
       - wazuh
       - falcon
       - sentinelone
@@ -1898,7 +2016,7 @@ techniques:
   T1136:
     name: 'Create Account'
     tactic: persistence
-    coverage_count: 4
+    coverage_count: 6
     detections:
       sigma:
         - 'sigma/windows/win_domain_account_creation.yml'
@@ -1915,19 +2033,19 @@ techniques:
         - 'carbonblack/rules/cb_network_connection_net_exe.json'
         - 'carbonblack/rules/cb_process_creation_net_exe.json'
         - 'carbonblack/rules/cb_registry_modification_net_exe.json'
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_account_creation.fql'
+      sentinelone:
+        - 'sentinelone/win_local_account_creation.s1ql'
       falco: []
     gaps:
       - elastic
       - wazuh
-      - falcon
-      - sentinelone
       - falco
   T1136.001:
     name: 'Local Account'
     tactic: persistence
-    coverage_count: 3
+    coverage_count: 5
     detections:
       sigma:
         - 'sigma/linux/lnx_new_user_added.yml'
@@ -1938,15 +2056,15 @@ techniques:
       wazuh:
         - 'wazuh/rules/account_creation.xml'
       carbonblack: []
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_account_creation.fql'
+      sentinelone:
+        - 'sentinelone/win_local_account_creation.s1ql'
       falco: []
     gaps:
       - elastic
       - splunk
       - carbonblack
-      - falcon
-      - sentinelone
       - falco
   T1136.002:
     name: 'Domain Account'
@@ -2136,7 +2254,7 @@ techniques:
   T1218:
     name: 'System Binary Proxy Execution'
     tactic: defense-evasion
-    coverage_count: 3
+    coverage_count: 4
     detections:
       sigma:
         - 'sigma/windows/win_installutil_suspicious.yml'
@@ -2150,14 +2268,15 @@ techniques:
         - 'microsoft-sentinel/kql_006_proc_exec_regsvr32.kql'
         - 'microsoft-sentinel/kql_039_file_create_scr.kql'
         - 'microsoft-sentinel/kql_128_installutil.kql'
-      wazuh: []
+        - 'microsoft-sentinel/kql_166_macos_xpc_service_abuse.kql'
+      wazuh:
+        - 'wazuh/rules/macos_xpc_service_abuse.xml'
       carbonblack: []
       falcon: []
       sentinelone: []
       falco: []
     gaps:
       - elastic
-      - wazuh
       - carbonblack
       - falcon
       - sentinelone
@@ -2350,7 +2469,7 @@ techniques:
   T1486:
     name: 'Data Encrypted for Impact'
     tactic: impact
-    coverage_count: 5
+    coverage_count: 7
     detections:
       sigma:
         - 'sigma/windows/win_ransomware_mass_file_rename.yml'
@@ -2363,13 +2482,13 @@ techniques:
       wazuh:
         - 'wazuh/rules/data_encrypted_for_impact.xml'
       carbonblack: []
-      falcon: []
-      sentinelone: []
+      falcon:
+        - 'falcon/win_mass_file_encryption.fql'
+      sentinelone:
+        - 'sentinelone/win_mass_file_encryption.s1ql'
       falco: []
     gaps:
       - carbonblack
-      - falcon
-      - sentinelone
       - falco
   T1489:
     name: 'Service Stop'
@@ -2631,6 +2750,32 @@ techniques:
       - falcon
       - sentinelone
       - falco
+  T1528:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 4
+    detections:
+      sigma:
+        - 'sigma/cloud/identity/cloud_azure_illicit_consent_grant.yml'
+        - 'sigma/cloud/kubernetes/k8s_service_account_token_exfiltration.yml'
+      elastic: []
+      splunk: []
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_152_cloud_azure_illicit_consent_grant.kql'
+      wazuh:
+        - 'wazuh/rules/cloud_azure_illicit_consent_grant.xml'
+        - 'wazuh/rules/k8s_service_account_token_access.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco:
+        - 'falco/k8s_service_account_token_read.yaml'
+    gaps:
+      - elastic
+      - splunk
+      - carbonblack
+      - falcon
+      - sentinelone
   T1530:
     name: 'Data from Cloud Storage'
     tactic: collection
@@ -2684,13 +2829,22 @@ techniques:
   T1543:
     name: 'Create or Modify System Process'
     tactic: persistence
-    coverage_count: 3
+    coverage_count: 5
     detections:
       sigma:
+        - 'sigma/macos/macos_launch_agent_creation.yml'
+        - 'sigma/macos/macos_launch_daemon_creation.yml'
+        - 'sigma/macos/macos_xpc_service_abuse.yml'
         - 'sigma/windows/win_new_system_service_created.yml'
         - 'sigma/windows/win_windows_service_with_suspicious_binary_path.yml'
-      elastic: []
-      splunk: []
+      elastic:
+        - 'elastic/endpoint/macos/macos_launch_agent_creation.ndjson'
+        - 'elastic/endpoint/macos/macos_launch_daemon_creation.ndjson'
+        - 'elastic/endpoint/macos/macos_xpc_service_abuse.ndjson'
+      splunk:
+        - 'splunk/macos/macos_launch_agent_creation.spl'
+        - 'splunk/macos/macos_launch_daemon_creation.spl'
+        - 'splunk/macos/macos_xpc_service_abuse.spl'
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_071_service_installed.kql'
       wazuh:
@@ -2719,8 +2873,33 @@ techniques:
       sentinelone: []
       falco: []
     gaps:
-      - elastic
-      - splunk
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1543.001:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 5
+    detections:
+      sigma:
+        - 'sigma/macos/macos_launch_agent_creation.yml'
+        - 'sigma/macos/macos_xpc_service_abuse.yml'
+      elastic:
+        - 'elastic/endpoint/macos/macos_launch_agent_creation.ndjson'
+        - 'elastic/endpoint/macos/macos_xpc_service_abuse.ndjson'
+      splunk:
+        - 'splunk/macos/macos_launch_agent_creation.spl'
+        - 'splunk/macos/macos_xpc_service_abuse.spl'
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_159_macos_launch_agent_creation.kql'
+      wazuh:
+        - 'wazuh/rules/macos_launchagent_persistence.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
       - carbonblack
       - falcon
       - sentinelone
@@ -2753,6 +2932,30 @@ techniques:
       falco: []
     gaps:
       - elastic
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1543.004:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 5
+    detections:
+      sigma:
+        - 'sigma/macos/macos_launch_daemon_creation.yml'
+      elastic:
+        - 'elastic/endpoint/macos/macos_launch_daemon_creation.ndjson'
+      splunk:
+        - 'splunk/macos/macos_launch_daemon_creation.spl'
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_160_macos_launch_daemon_creation.kql'
+      wazuh:
+        - 'wazuh/rules/macos_launchdaemon_persistence.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
       - carbonblack
       - falcon
       - sentinelone
@@ -2929,6 +3132,84 @@ techniques:
       - falcon
       - sentinelone
       - falco
+  T1550:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 2
+    detections:
+      sigma:
+        - 'sigma/cloud/identity/cloud_api_token_abuse.yml'
+        - 'sigma/cloud/identity/cloud_google_workspace_oauth_abuse.yml'
+        - 'sigma/cloud/identity/cloud_okta_session_hijacking.yml'
+      elastic: []
+      splunk: []
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_151_cloud_okta_session_hijacking.kql'
+        - 'microsoft-sentinel/kql_153_cloud_google_oauth_abuse.kql'
+        - 'microsoft-sentinel/kql_157_cloud_api_token_abuse.kql'
+      wazuh: []
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - elastic
+      - splunk
+      - wazuh
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1550.001:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 2
+    detections:
+      sigma:
+        - 'sigma/cloud/identity/cloud_api_token_abuse.yml'
+        - 'sigma/cloud/identity/cloud_google_workspace_oauth_abuse.yml'
+      elastic: []
+      splunk: []
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_153_cloud_google_oauth_abuse.kql'
+        - 'microsoft-sentinel/kql_157_cloud_api_token_abuse.kql'
+      wazuh: []
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - elastic
+      - splunk
+      - wazuh
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1550.004:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 2
+    detections:
+      sigma:
+        - 'sigma/cloud/identity/cloud_okta_session_hijacking.yml'
+      elastic: []
+      splunk: []
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_151_cloud_okta_session_hijacking.kql'
+      wazuh: []
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - elastic
+      - splunk
+      - wazuh
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
   T1552:
     name: 'Unsecured Credentials'
     tactic: credential-access
@@ -2980,18 +3261,116 @@ techniques:
       - falcon
       - sentinelone
       - falco
+  T1553:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 3
+    detections:
+      sigma:
+        - 'sigma/macos/macos_gatekeeper_bypass.yml'
+      elastic:
+        - 'elastic/endpoint/macos/macos_gatekeeper_bypass.ndjson'
+      splunk:
+        - 'splunk/macos/macos_gatekeeper_bypass.spl'
+      microsoft-sentinel: []
+      wazuh: []
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - microsoft-sentinel
+      - wazuh
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1553.001:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 5
+    detections:
+      sigma:
+        - 'sigma/macos/macos_gatekeeper_bypass.yml'
+      elastic:
+        - 'elastic/endpoint/macos/macos_gatekeeper_bypass.ndjson'
+      splunk:
+        - 'splunk/macos/macos_gatekeeper_bypass.spl'
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_161_macos_gatekeeper_bypass.kql'
+      wazuh:
+        - 'wazuh/rules/macos_gatekeeper_bypass.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1555:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 3
+    detections:
+      sigma:
+        - 'sigma/macos/macos_keychain_credential_access.yml'
+      elastic:
+        - 'elastic/endpoint/macos/macos_keychain_credential_access.ndjson'
+      splunk:
+        - 'splunk/macos/macos_keychain_credential_access.spl'
+      microsoft-sentinel: []
+      wazuh: []
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - microsoft-sentinel
+      - wazuh
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1555.001:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 5
+    detections:
+      sigma:
+        - 'sigma/macos/macos_keychain_credential_access.yml'
+      elastic:
+        - 'elastic/endpoint/macos/macos_keychain_credential_access.ndjson'
+      splunk:
+        - 'splunk/macos/macos_keychain_credential_access.spl'
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_165_macos_keychain_credential_access.kql'
+      wazuh:
+        - 'wazuh/rules/macos_keychain_credential_access.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
   T1556:
     name: 'Modify Authentication Process'
     tactic: credential-access
     coverage_count: 3
     detections:
       sigma:
+        - 'sigma/cloud/identity/cloud_conditional_access_bypass.yml'
         - 'sigma/cloud/win_mfa_configuration_disabled_or_modified.yml'
         - 'sigma/linux/lnx_authentication_process_modification.yml'
       elastic: []
       splunk: []
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_060_logon_cleartext.kql'
+        - 'microsoft-sentinel/kql_155_cloud_conditional_access_bypass.kql'
       wazuh:
         - 'wazuh/rules/lnx_sshd_config_modified.xml'
       carbonblack: []
@@ -3011,11 +3390,13 @@ techniques:
     coverage_count: 2
     detections:
       sigma:
+        - 'sigma/cloud/identity/cloud_conditional_access_bypass.yml'
         - 'sigma/cloud/win_mfa_configuration_disabled_or_modified.yml'
       elastic: []
       splunk: []
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_093_misc_cloud_mfa_disabled.kql'
+        - 'microsoft-sentinel/kql_155_cloud_conditional_access_bypass.kql'
       wazuh: []
       carbonblack: []
       falcon: []
@@ -3086,44 +3467,55 @@ techniques:
   T1562:
     name: 'Impair Defenses'
     tactic: defense-evasion
-    coverage_count: 5
+    coverage_count: 6
     detections:
       sigma:
         - 'sigma/cloud/cloud_disable_or_modify_cloud_logs.yml'
+        - 'sigma/cloud/kubernetes/k8s_admission_webhook_tampering.yml'
+        - 'sigma/macos/macos_tcc_database_modification.yml'
         - 'sigma/windows/win_disable_event_logging.yml'
         - 'sigma/windows/win_firewall_rule_disabled_or_modified.yml'
         - 'sigma/windows/win_security_tool_disabled_or_killed.yml'
       elastic:
+        - 'elastic/endpoint/macos/macos_tcc_database_modification.ndjson'
         - 'elastic/endpoint/windows/win_reg_disable_defender.ndjson'
       splunk:
+        - 'splunk/macos/macos_tcc_database_modification.spl'
         - 'splunk/windows/win_impair_defenses.spl'
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_141_impair_defenses.kql'
       wazuh:
         - 'wazuh/rules/impair_defenses.xml'
+        - 'wazuh/rules/k8s_admission_webhook_tampering.xml'
       carbonblack: []
       falcon: []
       sentinelone: []
-      falco: []
+      falco:
+        - 'falco/k8s_admission_webhook_tamper.yaml'
     gaps:
       - carbonblack
       - falcon
       - sentinelone
-      - falco
   T1562.001:
     name: 'Disable or Modify Tools'
     tactic: defense-evasion
-    coverage_count: 5
+    coverage_count: 6
     detections:
       sigma:
+        - 'sigma/cloud/kubernetes/k8s_admission_webhook_tampering.yml'
+        - 'sigma/macos/macos_tcc_database_modification.yml'
         - 'sigma/windows/win_security_tool_disabled_or_killed.yml'
       elastic:
+        - 'elastic/endpoint/macos/macos_tcc_database_modification.ndjson'
         - 'elastic/endpoint/windows/win_reg_disable_defender.ndjson'
       splunk:
+        - 'splunk/macos/macos_tcc_database_modification.spl'
         - 'splunk/windows/win_suspicious_taskkill.spl'
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_025_reg_mod_defender.kql'
         - 'microsoft-sentinel/kql_080_service_disabled.kql'
+        - 'microsoft-sentinel/kql_162_macos_tcc_database_modification.kql'
+        - 'microsoft-sentinel/kql_164_macos_defaults_security_tampering.kql'
       wazuh:
         - 'wazuh/rules/app_apache_config_changed.xml'
         - 'wazuh/rules/app_docker_config_changed.xml'
@@ -3135,17 +3527,20 @@ techniques:
         - 'wazuh/rules/app_nginx_config_changed.xml'
         - 'wazuh/rules/app_postgres_config_changed.xml'
         - 'wazuh/rules/app_redis_config_changed.xml'
+        - 'wazuh/rules/k8s_admission_webhook_tampering.xml'
         - 'wazuh/rules/lnx_systemctl_disable_service.xml'
+        - 'wazuh/rules/macos_defaults_security_tampering.xml'
+        - 'wazuh/rules/macos_tcc_database_modification.xml'
         - 'wazuh/rules/windows_defender_disabled.xml'
       carbonblack: []
       falcon: []
       sentinelone: []
-      falco: []
+      falco:
+        - 'falco/k8s_admission_webhook_tamper.yaml'
     gaps:
       - carbonblack
       - falcon
       - sentinelone
-      - falco
   T1562.002:
     name: 'Disable Windows Event Logging'
     tactic: defense-evasion
@@ -4020,27 +4415,86 @@ techniques:
       - falcon
       - sentinelone
       - falco
+  T1606:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 3
+    detections:
+      sigma:
+        - 'sigma/cloud/identity/cloud_saml_token_manipulation.yml'
+      elastic: []
+      splunk: []
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_158_cloud_saml_token_manipulation.kql'
+      wazuh:
+        - 'wazuh/rules/cloud_saml_token_manipulation.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - elastic
+      - splunk
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
+  T1606.002:
+    name: 'Unknown / Custom'
+    tactic: uncategorized
+    coverage_count: 3
+    detections:
+      sigma:
+        - 'sigma/cloud/identity/cloud_saml_token_manipulation.yml'
+      elastic: []
+      splunk: []
+      microsoft-sentinel:
+        - 'microsoft-sentinel/kql_158_cloud_saml_token_manipulation.kql'
+      wazuh:
+        - 'wazuh/rules/cloud_saml_token_manipulation.xml'
+      carbonblack: []
+      falcon: []
+      sentinelone: []
+      falco: []
+    gaps:
+      - elastic
+      - splunk
+      - carbonblack
+      - falcon
+      - sentinelone
+      - falco
   T1611:
     name: 'Escape to Host'
     tactic: privilege-escalation
-    coverage_count: 2
+    coverage_count: 3
     detections:
       sigma:
+        - 'sigma/cloud/kubernetes/k8s_cap_sys_admin_added.yml'
+        - 'sigma/cloud/kubernetes/k8s_docker_socket_mount.yml'
+        - 'sigma/cloud/kubernetes/k8s_hostpath_mount_abuse.yml'
+        - 'sigma/cloud/kubernetes/k8s_privileged_pod_creation.yml'
+        - 'sigma/cloud/kubernetes/k8s_proc_self_exe_escape.yml'
         - 'sigma/linux/lnx_container_escape_host_access.yml'
       elastic: []
       splunk: []
       microsoft-sentinel: []
-      wazuh: []
+      wazuh:
+        - 'wazuh/rules/k8s_hostpath_mount_abuse.xml'
+        - 'wazuh/rules/k8s_privileged_pod_creation.xml'
       carbonblack: []
       falcon: []
       sentinelone: []
       falco:
         - 'falco/container_escape_mount_host.yaml'
+        - 'falco/k8s_cap_sys_admin_abuse.yaml'
+        - 'falco/k8s_docker_socket_access.yaml'
+        - 'falco/k8s_hostpath_sensitive_access.yaml'
+        - 'falco/k8s_privileged_container_shell.yaml'
+        - 'falco/k8s_proc_self_exe_overwrite.yaml'
     gaps:
       - elastic
       - splunk
       - microsoft-sentinel
-      - wazuh
       - carbonblack
       - falcon
       - sentinelone
@@ -4051,6 +4505,7 @@ techniques:
     detections:
       sigma:
         - 'sigma/cloud/cloud_okta_mfa_fatigue.yml'
+        - 'sigma/cloud/identity/cloud_mfa_push_bombing.yml'
         - 'sigma/correlations/mfa_fatigue_correlation.yml'
         - 'sigma/windows/win_mfa_fatigue___prompt_bombing.yml'
       elastic: []
@@ -4058,7 +4513,9 @@ techniques:
         - 'splunk/windows/win_mfa_fatigue___prompt_bombing.spl'
       microsoft-sentinel:
         - 'microsoft-sentinel/kql_150_mfa_fatigue___prompt_bombing.kql'
+        - 'microsoft-sentinel/kql_154_cloud_mfa_push_bombing.kql'
       wazuh:
+        - 'wazuh/rules/cloud_mfa_push_bombing.xml'
         - 'wazuh/rules/mfa_fatigue___prompt_bombing.xml'
       carbonblack: []
       falcon: []

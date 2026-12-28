@@ -2,7 +2,7 @@
 # Versions are pinned; update them deliberately.
 
 # Core
-pyyaml==6.0.4
+pyyaml==6.0.5
 
 # Testing
 pytest==9.2.0
@@ -17,8 +17,8 @@ yamllint==1.38.0
 # pySigma < 2 and cannot be installed alongside sigma-cli 4.x, so it is not
 # pinned here.
 sigma-cli==4.2.0
-pysigma-backend-elasticsearch==2.2.1
-pysigma-backend-splunk==3.2.0
+pysigma-backend-elasticsearch==2.3.0
+pysigma-backend-splunk==3.3.0
 
 # Pre-commit (local development)
 pre-commit==4.7.0
